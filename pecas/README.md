@@ -1,0 +1,67 @@
+# Peças para imprimir
+
+Geradas por `blender/pecas.py` a partir do `params.json`. As medidas estão em mm.
+Não edite os STL: mude o `params.json` ou o script e gere de novo.
+
+```bash
+blender -b -P blender/pecas.py              # gera os STL e o relatorio.json
+blender -b -P blender/pecas.py -- --render  # também renderiza a cabeça montada
+```
+
+![Cabeça e pescoço montados na base de bancada](../renders/pecas_cabeca_3q.png)
+
+## Primeiro protótipo: cabeça e pescoço
+
+| Arquivo | Qtd | Como imprimir |
+|---|---|---|
+| `cabeca/cabeca_frente.stl` | 1 | frente do visor na mesa; suporte só nos furos dos olhos |
+| `cabeca/cabeca_traseira.stl` | 1 | abertura para cima |
+| `cabeca/antena.stl` | 2 | em pé, base na mesa |
+| `pescoco/pescoco.stl` | 1 | deitado, com o garfo na mesa |
+| `pescoco/suporte_roll.stl` | 1 | com o piso na mesa |
+| `pescoco/prato_yaw.stl` | 1 | com o prato de cima na mesa |
+| `bancada/base_bancada.stl` | 1 | base na mesa |
+
+## Quadril (para depois, com as pernas)
+
+| Arquivo | Qtd | O que faz |
+|---|---|---|
+| `quadril/quadril_A_dir.stl`, `quadril_A_esq.stl` | 1 de cada | aparafusa no disco do yaw e segura o servo de roll deitado |
+| `quadril/quadril_B_dir.stl`, `quadril_B_esq.stl` | 1 de cada | aparafusa no disco do roll e abraça o servo de pitch |
+
+## Material e configuração
+
+PETG, camada de 0,2 mm, 3 perímetros, 25% de preenchimento giroide. Os suportes e o
+pescoço levam carga dos servos: use 4 perímetros neles. Tudo junto gasta ~350 g de
+filamento.
+
+## Montagem
+
+- **Parafusos:** M2 × 6 nos discos dos servos (4 por disco no STS3215, 2 no SCS0009).
+- **Pinos:** M3 × 10, com porca, nos eixos traseiros (idler) dos servos de pescoço e de acenar.
+- **Telas:** entram por trás no bolso de cada olho. Prenda com uma gota de cola quente.
+- **Frente e traseira da cabeça:** encaixam pelo rebaixo. Na v0, cola; na v1, ímãs.
+
+## Folgas conferidas
+
+O `relatorio.json` mostra, para cada peça, se a malha fecha, as medidas e o volume. Na
+chave `_folgas`, ele diz até onde cada junta gira sem as peças baterem:
+
+| Junta | Livre | Pedido |
+|---|---|---|
+| Pescoço (servo da base) | 49° para trás, 90° para a frente | ±35° |
+| Acenar | 90° para cada lado | ±40° |
+| Roll do quadril | 30° para dentro, 23° para fora | 10° para dentro, 20° para fora |
+
+O `blender/fit_check.py` confere o resto: peças dentro da carcaça, o quadril girando
+contra a eletrônica do tronco e a base de carga entre as pernas.
+
+## Conferir com as peças na mão
+
+Antes de imprimir tudo, imprima só o `prato_yaw` (rápido) e confira:
+
+1. os furos do disco do STS3215 (4 × Ø2,2 em raio de 8 mm) e do SCS0009 (2 × Ø1,6 em raio de 4,5 mm);
+2. a folga do berço do servo (0,3 mm por lado);
+3. o diâmetro do pino traseiro do STS3215 (Ø3).
+
+Se algo não bater, ajuste `HORN_STS`, `HORN_SCS` ou `FIT` no topo do `blender/pecas.py` e gere de novo.

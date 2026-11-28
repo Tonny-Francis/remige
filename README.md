@@ -20,13 +20,16 @@ blender/fit_check.py   confere se as peças reais cabem, se colidem e se a base 
 blender/animate_droid.py  animações de conferência (movimentos, caminhada)
 anim/                  animação de prova de conceito numa sala realista, com voz
 ficha/                 ficha técnica em HTML (medidas, componentes, ligações)
+pecas/                 STL para imprimir: cabeça, pescoço, base de bancada, quadril
+pcb/v0/                placa base de desenvolvimento: pinagem, conectores, energia
+orcamento/             peças, preços e impostos; calcular.py soma tudo em reais
 firmware/face/         firmware dos olhos (ESP32-S3 + GC9A01) e simulador no Mac
 docs/                  protocolo MQTT do rosto
 versions/              versões salvas do desenho (v4 a v7), com medidas e imagens
 assets/polyhaven/      móveis e texturas CC0 do Poly Haven, usados na sala
 ```
 
-Estado: só simulação. Nenhuma peça foi comprada ainda. O andar de verdade vai sair de
+Estado: simulação e as primeiras peças para imprimir. Nenhuma peça foi comprada ainda. O andar de verdade vai sair de
 treino em simulação; as animações daqui são feitas à mão.
 
 ## Gerar o droid
@@ -56,6 +59,26 @@ sensores, telas, servos) dentro da carcaça e diz:
 4. se a base de carga passa entre as pernas com ele sentado, e qual o maior raio de bobina que cabe.
 
 O resultado vai para `fit/relatorio.json`. Com `-- --render`, renderiza a vista por dentro.
+
+## Imprimir
+
+```bash
+blender -b -P blender/pecas.py
+```
+
+Gera os STL do primeiro protótipo (cabeça e pescoço numa base de bancada) e os suportes
+do quadril, e confere até onde cada junta gira sem as peças baterem. Lista, material e
+montagem em [pecas/README.md](pecas/README.md).
+
+## Quanto custa
+
+```bash
+python3 orcamento/calcular.py
+```
+
+Soma [orcamento/itens.json](orcamento/itens.json) em reais, com o imposto de importação de
+2026. Hoje dá ~R$ 3.900 pelo robô completo e ~R$ 1.500 pelo protótipo da cabeça. Vários
+preços ainda são estimativa; cada item diz de onde veio.
 
 ## Animar
 

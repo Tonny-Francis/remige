@@ -1,0 +1,154 @@
+{
+  "cabeca_frente": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 29.2,
+    "medidas_mm": [
+      98.0,
+      35.0,
+      68.0
+    ],
+    "arquivo": "pecas/cabeca/cabeca_frente.stl",
+    "nota": "Imprimir com a frente do visor na mesa. Telas entram por trás no bolso; lente fina de acrílico opcional."
+  },
+  "cabeca_traseira": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 52.7,
+    "medidas_mm": [
+      98.0,
+      69.0,
+      68.0
+    ],
+    "arquivo": "pecas/cabeca/cabeca_traseira.stl",
+    "nota": "Imprimir com a abertura para cima. O servo de yaw entra no berço com o disco para baixo."
+  },
+  "pescoco": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 23.6,
+    "medidas_mm": [
+      44.5,
+      49.8,
+      76.7
+    ],
+    "arquivo": "pecas/pescoco/pescoco.stl",
+    "nota": "Garfo no servo da base (disco em +x, pino no eixo traseiro em -x); no topo, o servo de acenar entra de lado no berço."
+  },
+  "suporte_roll": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 9.0,
+    "medidas_mm": [
+      44.5,
+      57.1,
+      27.0
+    ],
+    "arquivo": "pecas/pescoco/suporte_roll.stl",
+    "nota": "Aparafusa no disco do servo de acenar (+x) e gira no pino traseiro (-x); o microservo de roll deita no berço com o disco para a frente."
+  },
+  "prato_yaw": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 3.7,
+    "medidas_mm": [
+      28.0,
+      38.6,
+      22.3
+    ],
+    "arquivo": "pecas/pescoco/prato_yaw.stl",
+    "nota": "Liga o disco do microservo de roll (frente) ao disco do servo de yaw da cabeça (em cima, inclinado como a cabeça)."
+  },
+  "base_bancada": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 136.0,
+    "medidas_mm": [
+      80.0,
+      100.0,
+      44.0
+    ],
+    "arquivo": "pecas/bancada/base_bancada.stl",
+    "nota": "Protótipo da cabeça: segura o servo da base do pescoço deitado de lado, com o disco em +x. 4 furos para parafusar na mesa."
+  },
+  "antena": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 1.9,
+    "medidas_mm": [
+      16.0,
+      16.0,
+      55.5
+    ],
+    "arquivo": "pecas/cabeca/antena.stl",
+    "nota": "Imprimir 2. A base aparafusa no disco do microservo; a ponta pode levar um LED de 3 mm."
+  },
+  "_folgas": {
+    "pescoco_graus": {
+      "para_tras": 49,
+      "para_frente": 90
+    },
+    "acenar_graus": {
+      "para_tras": 90,
+      "para_frente": 90
+    },
+    "nota": "Giro livre de cada peça em volta do eixo do seu servo antes de encostar no corpo dele (90 = sem limite até 90°).",
+    "quadril_roll_graus": {
+      "para_dentro": 30,
+      "para_fora": 23,
+      "pedido": {
+        "para_dentro": 10,
+        "para_fora": 20
+      },
+      "nota": "Cada lado testado até 45°."
+    }
+  },
+  "quadril_A_dir": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 13.1,
+    "medidas_mm": [
+      50.8,
+      38.0,
+      28.3
+    ],
+    "arquivo": "pecas/quadril/quadril_A_dir.stl",
+    "nota": "Aparafusa por cima no disco do servo de yaw; o servo de roll entra deitado e trava nas abas de baixo. Lado direito."
+  },
+  "quadril_A_esq": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 13.1,
+    "medidas_mm": [
+      50.8,
+      38.0,
+      28.3
+    ],
+    "arquivo": "pecas/quadril/quadril_A_esq.stl",
+    "nota": "Aparafusa por cima no disco do servo de yaw; o servo de roll entra deitado e trava nas abas de baixo. Lado esquerdo (espelhado)."
+  },
+  "quadril_B_dir": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 16.8,
+    "medidas_mm": [
+      33.0,
+      65.2,
+      62.7
+    ],
+    "arquivo": "pecas/quadril/quadril_B_dir.stl",
+    "nota": "Aparafusa no disco do servo de roll (frente) e abraça o servo de pitch por cima, por baixo e por trás. Lado direito."
+  },
+  "quadril_B_esq": {
+    "malha_fechada": true,
+    "arestas_abertas": 0,
+    "volume_cm3": 16.8,
+    "medidas_mm": [
+      33.0,
+      65.2,
+      62.7
+    ],
+    "arquivo": "pecas/quadril/quadril_B_esq.stl",
+    "nota": "Aparafusa no disco do servo de roll (frente) e abraça o servo de pitch por cima, por baixo e por trás. Lado esquerdo (espelhado)."
+  }
+}
