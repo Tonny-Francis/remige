@@ -116,6 +116,37 @@ def head() -> str:
     </body>"""
 
 
+def visual(xml: str) -> str:
+    """Põe as malhas do render (sim/malhas, de blender/exportar_malhas.py) nos corpos.
+
+    As malhas estão na pose de referência, em coordenadas do mundo; cada uma entra no seu
+    corpo deslocada pela posição dele nessa pose (os corpos não têm rotação nela)."""
+    man_path = HERE / "malhas" / "manifesto.json"
+    if not man_path.exists():
+        return xml.replace("MALHAS_ASSET", "")
+    import mujoco
+
+    m = mujoco.MjModel.from_xml_string(xml.replace("MALHAS_ASSET", ""))
+    d = mujoco.MjData(m)
+    mujoco.mj_kinematics(m, d)
+    man = json.loads(man_path.read_text())
+    assets = "".join(f'    <mesh name="v{i}" file="malhas/{e["arquivo"]}" inertia="shell"/>\n' for i, e in enumerate(man))
+    xml = xml.replace("MALHAS_ASSET", assets)
+    for i, e in enumerate(man):
+        b = m.body(e["corpo"]).id
+        pos = -d.xpos[b]
+        geom = f'<geom class="visual" mesh="v{i}" pos="{f(*pos)}" rgba="{f(*e["rgba"])}"/>'
+        tag = f'<body name="{e["corpo"]}"'
+        at = xml.index(tag)
+        end = xml.index(">", at) + 1
+        nl = xml.index("\n", end)
+        # depois da linha do joint (ou do próprio body, no tronco)
+        nxt = xml.index("\n", nl + 1) if "<joint" in xml[nl:xml.index("\n", nl + 1)] or "<freejoint" in xml[nl:xml.index("\n", nl + 1)] else nl
+        indent = " " * (len(xml[xml.rindex("\n", 0, at) + 1:at]) + 2)
+        xml = xml[:nxt + 1] + indent + geom + "\n" + xml[nxt + 1:]
+    return xml
+
+
 def main() -> None:
     B = P["body"]
     secs = B["sections"]
@@ -139,7 +170,10 @@ def main() -> None:
   <compiler angle="degree" autolimits="true"/>
   <option timestep="0.002" integrator="implicitfast"/>
   <default>
-    <geom contype="0" conaffinity="0" condim="3" solref="0.005 1"/>
+    <geom contype="0" conaffinity="0" condim="3" solref="0.005 1" group="3"/>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" mass="0" density="0" group="1"/>
+    </default>
     <default class="contato">
       <geom contype="1" conaffinity="1"/>
     </default>
@@ -151,9 +185,9 @@ def main() -> None:
   <asset>
     <texture name="chao" type="2d" builtin="checker" rgb1="0.82 0.82 0.84" rgb2="0.72 0.72 0.75" width="512" height="512"/>
     <material name="chao" texture="chao" texrepeat="20 20"/>
-  </asset>
+MALHAS_ASSET  </asset>
   <worldbody>
-    <geom name="chao" type="plane" size="3 3 0.05" material="chao" contype="1" conaffinity="1" friction="1.0 0.02 0.001"/>
+    <geom name="chao" type="plane" size="3 3 0.05" material="chao" contype="1" conaffinity="1" friction="1.0 0.02 0.001" group="0"/>
     <light pos="0.5 -0.5 1.5" dir="-0.3 0.3 -1" diffuse="0.6 0.6 0.6"/>
     <body name="tronco" pos="0 0 0">
       <freejoint name="raiz"/>
@@ -180,6 +214,7 @@ def main() -> None:
   </sensor>
 </mujoco>
 """
+    xml = visual(xml)
     out = HERE / "remige.xml"
     out.write_text(xml)
     print(f"{out.relative_to(ROOT)}")

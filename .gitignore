@@ -25,3 +25,6 @@ renders/sala/folha*.png
 renders/sala/teste_*.png
 *.kicad_prl
 *-backups/
+sim/treino/andar/
+sim/treino/politica*.zip
+sim/treino/resultado.json

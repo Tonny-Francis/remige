@@ -1,0 +1,541 @@
+[
+ {
+  "arquivo": "cabeca__00.stl",
+  "corpo": "cabeca",
+  "material": "Carcaca",
+  "rgba": [
+   0.843,
+   0.74,
+   0.552,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__01.stl",
+  "corpo": "cabeca",
+  "material": "Destaque",
+  "rgba": [
+   0.875,
+   0.344,
+   0.142,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__02.stl",
+  "corpo": "cabeca",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__03.stl",
+  "corpo": "cabeca",
+  "material": "Grade",
+  "rgba": [
+   0.105,
+   0.112,
+   0.125,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__04.stl",
+  "corpo": "cabeca",
+  "material": "Junta",
+  "rgba": [
+   0.181,
+   0.191,
+   0.209,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__05.stl",
+  "corpo": "cabeca",
+  "material": "LED",
+  "rgba": [
+   0.875,
+   0.344,
+   0.142,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__06.stl",
+  "corpo": "cabeca",
+  "material": "Lente",
+  "rgba": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__07.stl",
+  "corpo": "cabeca",
+  "material": "Luz",
+  "rgba": [
+   0.259,
+   0.859,
+   0.779,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__08.stl",
+  "corpo": "cabeca",
+  "material": "Metal",
+  "rgba": [
+   0.252,
+   0.27,
+   0.292,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__09.stl",
+  "corpo": "cabeca",
+  "material": "Olho neutra L",
+  "rgba": [
+   0.904,
+   0.904,
+   0.904,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__10.stl",
+  "corpo": "cabeca",
+  "material": "Olho neutra R",
+  "rgba": [
+   0.904,
+   0.904,
+   0.904,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "cabeca__11.stl",
+  "corpo": "cabeca",
+  "material": "Visor",
+  "rgba": [
+   0.125,
+   0.132,
+   0.146,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "canela_L__12.stl",
+  "corpo": "canela_L",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "canela_L__13.stl",
+  "corpo": "canela_L",
+  "material": "Metal",
+  "rgba": [
+   0.252,
+   0.27,
+   0.292,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "canela_L__14.stl",
+  "corpo": "canela_L",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "canela_R__15.stl",
+  "corpo": "canela_R",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "canela_R__16.stl",
+  "corpo": "canela_R",
+  "material": "Metal",
+  "rgba": [
+   0.252,
+   0.27,
+   0.292,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "canela_R__17.stl",
+  "corpo": "canela_R",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "coxa_L__18.stl",
+  "corpo": "coxa_L",
+  "material": "Carcaca",
+  "rgba": [
+   0.843,
+   0.74,
+   0.552,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "coxa_L__19.stl",
+  "corpo": "coxa_L",
+  "material": "Carcaca escura",
+  "rgba": [
+   0.606,
+   0.513,
+   0.377,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "coxa_R__20.stl",
+  "corpo": "coxa_R",
+  "material": "Carcaca",
+  "rgba": [
+   0.843,
+   0.74,
+   0.552,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "coxa_R__21.stl",
+  "corpo": "coxa_R",
+  "material": "Carcaca escura",
+  "rgba": [
+   0.606,
+   0.513,
+   0.377,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_L__22.stl",
+  "corpo": "pe_L",
+  "material": "Carcaca escura",
+  "rgba": [
+   0.606,
+   0.513,
+   0.377,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_L__23.stl",
+  "corpo": "pe_L",
+  "material": "Destaque",
+  "rgba": [
+   0.875,
+   0.344,
+   0.142,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_L__24.stl",
+  "corpo": "pe_L",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_L__25.stl",
+  "corpo": "pe_L",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_R__26.stl",
+  "corpo": "pe_R",
+  "material": "Carcaca escura",
+  "rgba": [
+   0.606,
+   0.513,
+   0.377,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_R__27.stl",
+  "corpo": "pe_R",
+  "material": "Destaque",
+  "rgba": [
+   0.875,
+   0.344,
+   0.142,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_R__28.stl",
+  "corpo": "pe_R",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_R__29.stl",
+  "corpo": "pe_R",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_roll_L__30.stl",
+  "corpo": "pelve_roll_L",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_roll_L__31.stl",
+  "corpo": "pelve_roll_L",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_roll_R__32.stl",
+  "corpo": "pelve_roll_R",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_roll_R__33.stl",
+  "corpo": "pelve_roll_R",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_yaw_L__34.stl",
+  "corpo": "pelve_yaw_L",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_yaw_L__35.stl",
+  "corpo": "pelve_yaw_L",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_yaw_R__36.stl",
+  "corpo": "pelve_yaw_R",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pelve_yaw_R__37.stl",
+  "corpo": "pelve_yaw_R",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pescoco__38.stl",
+  "corpo": "pescoco",
+  "material": "Carcaca",
+  "rgba": [
+   0.843,
+   0.74,
+   0.552,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pescoco__39.stl",
+  "corpo": "pescoco",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pescoco__40.stl",
+  "corpo": "pescoco",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__41.stl",
+  "corpo": "tronco",
+  "material": "Carcaca",
+  "rgba": [
+   0.843,
+   0.74,
+   0.552,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__42.stl",
+  "corpo": "tronco",
+  "material": "Destaque",
+  "rgba": [
+   0.875,
+   0.344,
+   0.142,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__43.stl",
+  "corpo": "tronco",
+  "material": "Disco do servo",
+  "rgba": [
+   0.72,
+   0.74,
+   0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__44.stl",
+  "corpo": "tronco",
+  "material": "Junta",
+  "rgba": [
+   0.181,
+   0.191,
+   0.209,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__45.stl",
+  "corpo": "tronco",
+  "material": "LED",
+  "rgba": [
+   0.875,
+   0.344,
+   0.142,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__46.stl",
+  "corpo": "tronco",
+  "material": "Metal",
+  "rgba": [
+   0.252,
+   0.27,
+   0.292,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__47.stl",
+  "corpo": "tronco",
+  "material": "Servo",
+  "rgba": [
+   0.146,
+   0.156,
+   0.174,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "tronco__48.stl",
+  "corpo": "tronco",
+  "material": "Visor",
+  "rgba": [
+   0.125,
+   0.132,
+   0.146,
+   1.0
+  ]
+ }
+]
