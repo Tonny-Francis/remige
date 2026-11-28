@@ -72,12 +72,12 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
 
 <div class="wrap">
 <header>
-  <span class="eyebrow">B-cad · versão v8 · pato-droid · 28 nov 2026</span>
+  <span class="eyebrow">B-cad · versão v8.1 · pato-droid · 28 nov 2026</span>
   <h1>Ficha do Droid Valentina</h1>
   <p class="lead">O corpo próprio da Valentina: um bípede de 40 cm, com pernas de ave, cabeça expressiva com dois olhos de tela e carregamento por indução numa base. É um projeto em desenho: as medidas saem do modelo, e as peças são referências ainda não compradas.</p>
   <div class="stats">
-    <div class="stat"><b>415 mm</b><span>altura até o topo da cabeça</span></div>
-    <div class="stat"><b>465 mm</b><span>altura com as antenas</span></div>
+    <div class="stat"><b>423 mm</b><span>altura até o topo da cabeça</span></div>
+    <div class="stat"><b>473 mm</b><span>altura com as antenas</span></div>
     <div class="stat"><b>138 × 236</b><span>largura × comprimento (mm)</span></div>
     <div class="stat"><b>16</b><span>juntas com motor (13 servos + 3 micro)</span></div>
     <div class="stat"><b>~1,4 kg</b><span>massa estimada</span></div>
@@ -86,7 +86,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
   <nav class="toc" aria-label="Seções">
     <a href="#visao">Vistas</a><a href="#anatomia">Onde fica cada coisa</a><a href="#capacidades">O que ela faz</a>
     <a href="#componentes">Lista de componentes</a><a href="#eletrica">Ligações</a><a href="#juntas">Juntas</a>
-    <a href="#expressoes">Expressões</a><a href="#carga">Carga e base</a><a href="#orcamento">Massa e energia</a><a href="#aberto">Em aberto</a>
+    <a href="#expressoes">Expressões</a><a href="#carga">Carga e base</a><a href="#orcamento">Massa e energia</a><a href="#preco">Preço</a><a href="#aberto">Em aberto</a>
   </nav>
 </header>
 
@@ -111,10 +111,10 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
   <div class="tbl"><table>
     <thead><tr><th>Parte</th><th>L × C × A (mm)</th><th>Altura do chão</th><th>O que tem</th></tr></thead>
     <tbody>
-      <tr><td>Cabeça</td><td class="num">102 × 110 × 79</td><td class="num">336–415</td><td>Visor com 2 olhos de tela redonda sob lente, câmera entre os olhos, faixa de luz sob o visor, grade de som nas duas laterais, microfones no topo, toque no topo, base das 2 antenas</td></tr>
+      <tr><td>Cabeça</td><td class="num">102 × 110 × 79</td><td class="num">344–423</td><td>Visor com 2 olhos de tela redonda sob lente, câmera entre os olhos, faixa de luz sob o visor, grade de som nas duas laterais, microfones no topo, toque no topo, base das 2 antenas</td></tr>
       <tr><td>Visor</td><td class="num">92 × 15 × 49</td><td class="num">333–382</td><td>Os dois GC9A01 de 1,28" (área visível de ~32 mm cada), lentes abauladas, aro de metal</td></tr>
-      <tr><td>Antenas</td><td class="num">17 × 16 × 57 cada</td><td class="num">407–465</td><td>Haste com ponta (uma com LED), microservo na base para mexer como orelha</td></tr>
-      <tr><td>Pescoço</td><td class="num">43 × 75 × 82</td><td class="num">268–349</td><td>Dois segmentos em S com 4 servos: inclinar o pescoço, e na cabeça girar, acenar e inclinar de lado</td></tr>
+      <tr><td>Antenas</td><td class="num">17 × 16 × 57 cada</td><td class="num">415–473</td><td>Haste com ponta (uma com LED), microservo na base para mexer como orelha</td></tr>
+      <tr><td>Pescoço</td><td class="num">45 × 50 × 77</td><td class="num">268–341</td><td>Garfo no servo da base (inclinar o pescoço) e berço no topo para o servo de acenar, com o corpo para trás. Embaixo da cabeça, um microservo deitado inclina de lado; o servo de girar fica dentro da cabeça</td></tr>
       <tr><td>Tronco</td><td class="num">127 × 158 × 122</td><td class="num">174–296</td><td>Casco facetado com fundo plano. Dentro: servos de yaw do quadril, bateria em pé no meio, placa base (PCB própria) com o computador encaixado por cima, bobina na barriga. 1 cm mais alto por cima que a v7. Fora: janela do sensor de profundidade no peito, LED de estado, tampa da bateria na lateral, ventilação embaixo, USB-C de reserva atrás</td></tr>
       <tr><td>Bateria (dentro)</td><td class="num">19 × 70 × 38</td><td class="num">207–245</td><td>2 células 18650 em série, uma sobre a outra, com BMS, no meio do tronco entre os quadris (fica acima do espaço que os servos do quadril varrem)</td></tr>
       <tr><td>Computador (dentro)</td><td class="num">65 × 56 × 16</td><td class="num">232–248</td><td>Volume de referência da placa principal</td></tr>
@@ -157,7 +157,7 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
       <tr><td>Computador principal</td><td class="num">1</td><td>Orange Pi Zero 3W Pro (RK3576, NPU 6 TOPS, 4–8 GB), formato Pi Zero; alternativas: Orange Pi Zero 3W (A733) ou Radxa Zero 3W</td><td>tronco, encaixada sobre a placa base</td><td>Wi-Fi até o homelab</td><td>Política de andar (ONNX, 50 Hz), câmera, áudio, sensores, cliente do cérebro</td></tr>
       <tr><td>Microcontrolador do rosto</td><td class="num">1</td><td>ESP32-S3 com PSRAM (o firmware já existe)</td><td>cabeça, atrás do visor</td><td>UART ao computador (ou MQTT)</td><td>Desenha os dois olhos, faixa de luz e LEDs</td></tr>
       <tr><td class="group" colspan="6">Sensores</td></tr>
-      <tr><td>Câmera grande-angular</td><td class="num">1</td><td>câmera MIPI de cabeça pequena (~8,5 mm, tipo spy cam), grande-angular; a Camera Module 3 (25 mm) bate nos olhos. Confirmar o que a Orange Pi aceita</td><td>testa, entre os olhos</td><td>MIPI CSI</td><td>Rostos, contato visual, marcador da base</td></tr>
+      <tr><td>Câmera grande-angular</td><td class="num">1</td><td>câmera USB de cabeça fina (Ø8 mm, tipo endoscópio, UVC): funciona em qualquer Linux. A Camera Module 3 (25 mm) bate nos olhos, e o suporte a câmeras MIPI no RK3576 ainda não está confirmado</td><td>testa, entre os olhos</td><td>USB</td><td>Rostos, contato visual, marcador da base</td></tr>
       <tr><td>Sensor de profundidade ToF 8×8</td><td class="num">1</td><td>ST VL53L8CX</td><td>peito, atrás de janela escura, 30° para baixo</td><td>I2C</td><td>Obstáculos e beira de mesa ou escada</td></tr>
       <tr><td>IMU</td><td class="num">1–2</td><td>BNO085, ICM-42688 ou LSM6DSV16X</td><td>tronco, no centro de massa (2ª opcional na cabeça)</td><td>I2C ou SPI</td><td>Equilíbrio e orientação</td></tr>
       <tr><td>Microfones</td><td class="num">2–4</td><td>MEMS I2S (ex.: INMP441) ou placa de array</td><td>topo da cabeça, longe das grades de som</td><td>I2S</td><td>Ouvir, saber de onde vem a voz</td></tr>
@@ -280,16 +280,28 @@ flowchart LR
   </ul>
 </section>
 
+<section id="preco">
+  <h2>Preço</h2>
+  <p>Somado por <code>orcamento/calcular.py</code> com o dólar a R$ 5,80 e as regras de importação de 2026 (pedido de até US$ 50 em plataforma certificada: só ICMS, ~25% sobre o preço; fora do programa, 60% mais ICMS). Vários preços ainda são estimativa: cada item diz de onde veio em <code>orcamento/itens.json</code>.</p>
+  <div class="stats">
+    <div class="stat"><b>~R$ 3.900</b><span>robô completo</span></div>
+    <div class="stat"><b>~R$ 1.500</b><span>protótipo da cabeça e pescoço</span></div>
+  </div>
+  <p class="note">Os 13 servos STS3215 são ~37% do total. Dividir as compras em pedidos de até US$ 50 evita os 60% de imposto. O ToF da Pololu e a PCB não entram no programa e pagam o imposto cheio.</p>
+  <figure style="max-width: 640px"><img alt="Peças impressas da cabeça e do pescoço montadas" src="{{img:pecas_cabeca_3q}}"><figcaption>Primeiro protótipo: cabeça e pescoço numa base de bancada (pecas/)</figcaption></figure>
+</section>
+
 <section id="aberto">
   <h2>Em aberto</h2>
   <ul>
-    <li><b>Suportes do quadril:</b> o arranjo da pelve (v8) passou no fit_check com yaw ±25°, roll 10° para dentro e 20° para fora, folga mínima de 1,8 mm; falta desenhar os suportes impressos e abrir na carcaça o vão dos servos de roll.</li><li><b>Câmera:</b> confirmar uma câmera pequena compatível com a Orange Pi Zero 3W Pro.</li>
-    <li><b>Computador:</b> Raspberry Pi 5 / CM5 ou RK3566; define peso, consumo e onde roda a política de andar.</li>
+    <li><b>Medidas dos servos na mão:</b> furos dos discos, eixo traseiro e folga dos berços; imprimir primeiro o prato_yaw para conferir.</li>
+    <li><b>Placa base v0:</b> pinagem e conectores prontos (pcb/v0); falta o esquema e o layout no KiCad.</li>
+    <li><b>Firmware das duas telas:</b> hoje o rosto desenha um olho; com um CS por tela, desenha os dois.</li>
+    <li><b>Carcaça do quadril:</b> abrir no tronco o vão dos servos de roll.</li>
+    <li><b>Orange Pi Zero 3W Pro:</b> anunciada em nov/2026, ainda sem preço nem estoque confirmados.</li>
     <li><b>Servos:</b> confirmar torque, folga e aquecimento do STS3215 para 1,4 kg; ou um servo mais forte só no quadril.</li>
-    <li><b>Aperto no tronco:</b> servos do quadril e do pescoço disputam espaço com o computador.</li>
     <li><b>Cor final:</b> areia e laranja ou grafite e amarelo.</li>
     <li><b>Andar de verdade:</b> treinar a política em simulação com GPU (B-3.0) com as massas reais.</li>
-    <li><b>Preços e frete no Brasil:</b> lista acima ainda sem pesquisa de preço (B-p).</li>
   </ul>
 </section>
 

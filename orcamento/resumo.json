@@ -1,0 +1,154 @@
+{
+  "cambio": 5.8,
+  "robo_brl": 3860.0,
+  "cabeca_brl": 1490.0,
+  "linhas": [
+    {
+      "item": "Servo STS3215 7,4 V (19 kg·cm)",
+      "qtd": 13,
+      "robo_brl": 1414,
+      "cabeca_brl": 326,
+      "fonte": "https://rcdrone.top/pt/collections/footech-servos (US$ 14,99); eBay US$ 25–31"
+    },
+    {
+      "item": "Microservo de barramento SCS0009",
+      "qtd": 3,
+      "robo_brl": 326,
+      "cabeca_brl": 326,
+      "fonte": "https://aifitlab.com/products/feetech-scs0009-servo-motor (US$ 15); lotes de 10 saem US$ 5–9"
+    },
+    {
+      "item": "Orange Pi Zero 3W Pro 4 GB",
+      "qtd": 1,
+      "robo_brl": 508,
+      "cabeca_brl": 0,
+      "fonte": "estimativa: anunciada em nov/2026 sem preço; a Zero 3W 4 GB sai US$ 55–82 (xda-developers, AliExpress)"
+    },
+    {
+      "item": "ESP32-S3 em placa mínima (rosto e placa base)",
+      "qtd": 2,
+      "robo_brl": 87,
+      "cabeca_brl": 44,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Tela redonda GC9A01 1,28\"",
+      "qtd": 2,
+      "robo_brl": 125,
+      "cabeca_brl": 125,
+      "fonte": "https://www.elecrow.com/1-28-inch-round-lcd-module-gc9a01-240x240-lcd-display.html"
+    },
+    {
+      "item": "Câmera USB de cabeça fina (tipo endoscópio, UVC)",
+      "qtd": 1,
+      "robo_brl": 72,
+      "cabeca_brl": 72,
+      "fonte": "estimativa; funciona em qualquer Linux, sem depender do driver MIPI da Orange Pi"
+    },
+    {
+      "item": "ToF 8×8 VL53L8CX (Pololu 3419)",
+      "qtd": 1,
+      "robo_brl": 289,
+      "cabeca_brl": 0,
+      "fonte": "https://www.pololu.com/product/3419"
+    },
+    {
+      "item": "IMU (ICM-42688 ou BNO085)",
+      "qtd": 1,
+      "robo_brl": 72,
+      "cabeca_brl": 0,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Microfone MEMS I2S INMP441",
+      "qtd": 2,
+      "robo_brl": 44,
+      "cabeca_brl": 44,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Amplificador MAX98357A",
+      "qtd": 1,
+      "robo_brl": 22,
+      "cabeca_brl": 22,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Alto-falante Ø28 mm 8 Ω 1 W",
+      "qtd": 2,
+      "robo_brl": 22,
+      "cabeca_brl": 22,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Receptor Qi 15 W com bobina até Ø44 mm",
+      "qtd": 1,
+      "robo_brl": 58,
+      "cabeca_brl": 0,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Transmissor Qi 15 W (base)",
+      "qtd": 1,
+      "robo_brl": 87,
+      "cabeca_brl": 0,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Carregador 2S (IP2326) + BMS 2S",
+      "qtd": 1,
+      "robo_brl": 29,
+      "cabeca_brl": 0,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Conversor buck 5 V 5 A",
+      "qtd": 1,
+      "robo_brl": 29,
+      "cabeca_brl": 29,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Anel de ímãs + ímãs de neodímio",
+      "qtd": 1,
+      "robo_brl": 36,
+      "cabeca_brl": 0,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "Cabos JST-GH, conectores, parafusos M2/M3, rolamentos",
+      "qtd": 1,
+      "robo_brl": 145,
+      "cabeca_brl": 72,
+      "fonte": "estimativa"
+    },
+    {
+      "item": "PCB v0 (5 placas + frete)",
+      "qtd": 1,
+      "robo_brl": 290,
+      "cabeca_brl": 290,
+      "fonte": "estimativa: placa US$ 5 + frete ~US$ 20"
+    },
+    {
+      "item": "Célula 18650 boa (Samsung/Molicel/LG)",
+      "qtd": 2,
+      "robo_brl": 90,
+      "cabeca_brl": 0,
+      "fonte": "estimativa, loja nacional"
+    },
+    {
+      "item": "Fonte de bancada 7,4 V / 5 A (só para o protótipo da cabeça)",
+      "qtd": 1,
+      "robo_brl": 0,
+      "cabeca_brl": 80,
+      "fonte": "estimativa, loja nacional"
+    },
+    {
+      "item": "Filamento PETG 1 kg",
+      "qtd": 1,
+      "robo_brl": 120,
+      "cabeca_brl": 36,
+      "fonte": "estimativa, loja nacional"
+    }
+  ]
+}

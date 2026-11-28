@@ -1,0 +1,32 @@
+{
+  "_doc": "Orçamento do Rémige v8 (2026-11-28). Preço unitário em US$ de lojas internacionais (o preço em reais quase não aparece nas lojas do Brasil) ou em R$ para o que se compra aqui. fonte: url quando pesquisado; 'estimativa' quando não. cabeca=true: entra no protótipo da cabeça e pescoço.",
+  "cambio": 5.8,
+  "imposto": {
+    "_doc": "Regras de 2026 para pessoa física em plataforma certificada (Remessa Conforme, ex.: AliExpress): até US$ 50 por pedido o imposto federal é zero e fica o ICMS (17–20% por dentro, ~25% sobre o preço); acima de US$ 50, 60% com desconto de US$ 30, mais ICMS. Fora do programa (ex.: Pololu, PCBWay): 60% sem desconto, mais ICMS. Fonte: forbes.com.br, set/2026; dhl.com (Remessa Conforme).",
+    "ate_50": 1.25,
+    "fora_programa": 2.0
+  },
+  "itens": [
+    {"item": "Servo STS3215 7,4 V (19 kg·cm)", "qtd": 13, "usd": 15.0, "via": "aliexpress", "cabeca": 3, "fonte": "https://rcdrone.top/pt/collections/footech-servos (US$ 14,99); eBay US$ 25–31"},
+    {"item": "Microservo de barramento SCS0009", "qtd": 3, "usd": 15.0, "via": "aliexpress", "cabeca": 3, "fonte": "https://aifitlab.com/products/feetech-scs0009-servo-motor (US$ 15); lotes de 10 saem US$ 5–9"},
+    {"item": "Orange Pi Zero 3W Pro 4 GB", "qtd": 1, "usd": 70.0, "via": "aliexpress", "cabeca": 0, "fonte": "estimativa: anunciada em nov/2026 sem preço; a Zero 3W 4 GB sai US$ 55–82 (xda-developers, AliExpress)"},
+    {"item": "ESP32-S3 em placa mínima (rosto e placa base)", "qtd": 2, "usd": 6.0, "via": "aliexpress", "cabeca": 1, "fonte": "estimativa"},
+    {"item": "Tela redonda GC9A01 1,28\"", "qtd": 2, "usd": 8.6, "via": "aliexpress", "cabeca": 2, "fonte": "https://www.elecrow.com/1-28-inch-round-lcd-module-gc9a01-240x240-lcd-display.html"},
+    {"item": "Câmera USB de cabeça fina (tipo endoscópio, UVC)", "qtd": 1, "usd": 10.0, "via": "aliexpress", "cabeca": 1, "fonte": "estimativa; funciona em qualquer Linux, sem depender do driver MIPI da Orange Pi"},
+    {"item": "ToF 8×8 VL53L8CX (Pololu 3419)", "qtd": 1, "usd": 24.95, "via": "fora_programa", "cabeca": 0, "fonte": "https://www.pololu.com/product/3419"},
+    {"item": "IMU (ICM-42688 ou BNO085)", "qtd": 1, "usd": 10.0, "via": "aliexpress", "cabeca": 0, "fonte": "estimativa"},
+    {"item": "Microfone MEMS I2S INMP441", "qtd": 2, "usd": 3.0, "via": "aliexpress", "cabeca": 2, "fonte": "estimativa"},
+    {"item": "Amplificador MAX98357A", "qtd": 1, "usd": 3.0, "via": "aliexpress", "cabeca": 1, "fonte": "estimativa"},
+    {"item": "Alto-falante Ø28 mm 8 Ω 1 W", "qtd": 2, "usd": 1.5, "via": "aliexpress", "cabeca": 2, "fonte": "estimativa"},
+    {"item": "Receptor Qi 15 W com bobina até Ø44 mm", "qtd": 1, "usd": 8.0, "via": "aliexpress", "cabeca": 0, "fonte": "estimativa"},
+    {"item": "Transmissor Qi 15 W (base)", "qtd": 1, "usd": 12.0, "via": "aliexpress", "cabeca": 0, "fonte": "estimativa"},
+    {"item": "Carregador 2S (IP2326) + BMS 2S", "qtd": 1, "usd": 4.0, "via": "aliexpress", "cabeca": 0, "fonte": "estimativa"},
+    {"item": "Conversor buck 5 V 5 A", "qtd": 1, "usd": 4.0, "via": "aliexpress", "cabeca": 1, "fonte": "estimativa"},
+    {"item": "Anel de ímãs + ímãs de neodímio", "qtd": 1, "usd": 5.0, "via": "aliexpress", "cabeca": 0, "fonte": "estimativa"},
+    {"item": "Cabos JST-GH, conectores, parafusos M2/M3, rolamentos", "qtd": 1, "usd": 20.0, "via": "aliexpress", "cabeca": 0.5, "fonte": "estimativa"},
+    {"item": "PCB v0 (5 placas + frete)", "qtd": 1, "usd": 25.0, "via": "fora_programa", "cabeca": 1, "fonte": "estimativa: placa US$ 5 + frete ~US$ 20"},
+    {"item": "Célula 18650 boa (Samsung/Molicel/LG)", "qtd": 2, "brl": 45.0, "via": "brasil", "cabeca": 0, "fonte": "estimativa, loja nacional"},
+    {"item": "Fonte de bancada 7,4 V / 5 A (só para o protótipo da cabeça)", "qtd": 1, "brl": 80.0, "via": "brasil", "cabeca": 1, "fonte": "estimativa, loja nacional", "so_cabeca": true},
+    {"item": "Filamento PETG 1 kg", "qtd": 1, "brl": 120.0, "via": "brasil", "cabeca": 0.3, "fonte": "estimativa, loja nacional"}
+  ]
+}
