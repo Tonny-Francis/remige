@@ -1,0 +1,52 @@
+{
+  "massa_total_kg": 1.389,
+  "em_pe": {
+    "altura_barriga_m": 0.1877,
+    "inclinacao_graus": 3.0,
+    "torque_nm": {
+      "hip_yaw_L": 0.0,
+      "hip_roll_L": 0.0,
+      "hip_pitch_L": 0.156,
+      "knee_L": 0.411,
+      "ankle_L": 0.071,
+      "hip_yaw_R": 0.0,
+      "hip_roll_R": 0.0,
+      "hip_pitch_R": 0.156,
+      "knee_R": 0.411,
+      "ankle_R": 0.071,
+      "neck_pitch": 0.108,
+      "head_pitch": 0.051,
+      "head_yaw": 0.0,
+      "head_roll": 0.0
+    },
+    "pior_junta": "knee_L",
+    "pior_fracao_do_maximo": 0.22
+  },
+  "agachada": {
+    "altura_barriga_m": 0.1349,
+    "inclinacao_graus": 3.6,
+    "torque_nm": {
+      "hip_yaw_L": 0.0,
+      "hip_roll_L": 0.0,
+      "hip_pitch_L": 0.163,
+      "knee_L": 0.547,
+      "ankle_L": 0.053,
+      "hip_yaw_R": 0.0,
+      "hip_roll_R": 0.0,
+      "hip_pitch_R": 0.163,
+      "knee_R": 0.547,
+      "ankle_R": 0.053,
+      "neck_pitch": 0.111,
+      "head_pitch": 0.052,
+      "head_yaw": 0.0,
+      "head_roll": 0.0
+    },
+    "pior_junta": "knee_L",
+    "pior_fracao_do_maximo": 0.29,
+    "alvo_graus": {
+      "hip_pitch": -23.7,
+      "knee": 44.4,
+      "ankle": -20.7
+    }
+  }
+}
