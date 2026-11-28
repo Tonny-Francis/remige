@@ -23,3 +23,5 @@ firmware/face/include/face_config.h
 __pycache__/
 renders/sala/folha*.png
 renders/sala/teste_*.png
+*.kicad_prl
+*-backups/

@@ -84,11 +84,27 @@ módulos INA219 prontos medem só até ~3 A, e os servos da cabeça passam de 6 
 | XT30, JST-XH, JST-SH, JST-GH, JST-PH | conforme tabela | |
 | Resistores e capacitores 0805 | 7 | pull-ups do I2C e do barramento, desacoplamento, 330 Ω do LED |
 
+## Placa no KiCad
+
+```bash
+"/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3" pcb/v0/gerar_pcb.py
+```
+
+Gera `remige_v0.kicad_pcb` a partir do `pinos.json`: 33 componentes, 31 redes,
+contorno de 100 × 70 mm, 4 furos M3 e plano de terra nas duas faces. O DRC do KiCad
+passa sem sobreposição nem curto. Sobram dois avisos de serigrafia no XT30, que fica de
+propósito na borda.
+
+![Placa v0 com os componentes posicionados](../../renders/pcb_v0.png)
+
 ## O que falta
 
-- **Esquema e layout no KiCad.** O KiCad ainda não está instalado neste Mac.
-  Com ele, o esquema sai desta tabela, e o arquivo para a fábrica (Gerber) sai do layout.
-- **Firmware das duas telas.** O firmware atual desenha uma tela; com o CS separado
-  por olho, ele passa a desenhar os dois olhos no mesmo barramento SPI.
-- **Nível do barramento dos servos.** Conferir com o servo na mão se ele aceita 3,3 V no
-  dado. Se não aceitar, alimentar os dois buffers em 5 V.
+- **Trilhas.** As ligações estão definidas (ratsnest), mas ainda não roteadas: são
+  98 ligações. Dá para rotear à mão no KiCad ou com o Freerouting, um autorroteador
+  aberto que precisa de Java. Depois disso saem os Gerbers para a fábrica.
+- **Conferir na mão:** a distância entre as barras do ESP32-S3-DevKitC-1 (22,86 mm) e a
+  ordem dos pinos dele, a ordem dos fios do cabo Feetech (GND, V+, dados) e o nível do
+  dado dos servos (3,3 V). Se o servo não aceitar 3,3 V, os dois buffers passam a ser
+  alimentados em 5 V.
+- **Esquema.** A v0 sai direto da tabela para a placa, sem esquema. Para a v1, com os
+  componentes integrados, vale ter o esquema e o ERC.
