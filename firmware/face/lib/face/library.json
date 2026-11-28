@@ -1,0 +1,8 @@
+{
+  "name": "face",
+  "version": "0.1.0",
+  "description": "Rosto da Valentina: estado e volume da fala viram olhos e boca",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": { "flags": "-DLGFX_USE_V1" }
+}
