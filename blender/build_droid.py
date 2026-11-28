@@ -519,7 +519,8 @@ def build() -> dict[str, list[bpy.types.Object]]:
     add("neck", prism("Pescoco baixo", nb, nm, N["radius"]),
         *servo("Servo pescoco", nb + X * (N["radius"] + 0.004), X, -Y, M))
     add("neck2", prism("Pescoco alto", nm, nt, N["radius"] * 0.9))
-    add("head", *servo("Servo cabeca pitch", nt + X * (N["radius"] + 0.004), X, Y, M))
+    # O servo de acenar fica preso ao topo do pescoço (o disco move a cabeça).
+    add("neck2", *servo("Servo cabeca pitch", nt + X * (N["radius"] + 0.004), X, Y * N.get("head_pitch_along", 1), M))
 
     # Cabeça expressiva: visor com dois olhos de 1,28" sob lentes, faixa de luz, câmera,
     # grades de som e antenas-orelhas articuladas.
@@ -585,6 +586,11 @@ def build() -> dict[str, list[bpy.types.Object]]:
     tilt = Matrix.Translation(hc) @ Matrix.Rotation(math.radians(H["tilt_deg"]), 4, "X") @ Matrix.Translation(-hc)
     pivot(head, hc, "X", H["tilt_deg"])
     add("head", *head)
+    free = [real_part(sp, M) for sp in P["parts"]["list"] if sp["frame"] == "free"]
+    for o in free:
+        o.hide_render = True
+    P["_inner"] += free
+    add("head", *free)
 
     # Antenas-orelhas: cada uma tem seu osso; o microservo fica dentro da cabeça.
     A = P["antenna"]

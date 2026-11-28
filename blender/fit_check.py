@@ -115,13 +115,17 @@ def main() -> None:
     # 1. dentro da carcaça, com parede
     opening = {sp["id"] for sp in P["parts"]["list"] if sp.get("abertura")}
     for o in real:
+        if frame_of[o["part_id"]] == "free":
+            continue
         vs, _ = world_mesh(o, dg)
         wall = 0.0 if o["part_id"] in opening else WALL
         worst = max(min(outside_by(v, pl) for pl in shell_pl[frame_of[o["part_id"]]]) for v in vs) + wall
         report["dentro"].append({"peca": o["part_id"], "passa_mm": round(worst * 1000, 1), "ok": worst <= 1e-4})
 
     # 2. colisões (peças convexas: um vértice dentro do outro, ou faces que se cruzam)
-    solids = real + inner_servos + [objs["Bobina"]]
+    # Servos do pescoço e da cabeça também entram: ficam colados na cabeça e nas peças dela.
+    neck_servos = [o for n, o in objs.items() if n in ("Servo pescoco", "Servo cabeca pitch") and o not in inner_servos]
+    solids = real + inner_servos + neck_servos + [objs["Bobina"]]
     data = {}
     for o in solids:
         vs, ps = world_mesh(o, dg)

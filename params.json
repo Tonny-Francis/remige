@@ -97,16 +97,17 @@
     ],
     "top": [
       0.072,
-      0.348
+      0.328
     ],
     "radius": 0.02,
-    "_doc": "Pescoço em S, coberto pela carcaça. A base inclina o pescoço; no topo a cabeça gira, acena e inclina.",
-    "sides": 8
+    "_doc": "Pescoço em S, coberto pela carcaça. A base inclina o pescoço; no topo a cabeça gira, acena e inclina. v8.1: o topo desce para 0,328 e o servo de acenar (head_pitch) fica no topo do pescoço com o corpo para trás; embaixo da cabeça, um microservo deitado faz o roll; o servo de girar (yaw) fica dentro da cabeça, com o disco para baixo.",
+    "sides": 8,
+    "head_pitch_along": -1
   },
   "head": {
     "center": [
       0.094,
-      0.376
+      0.384
     ],
     "size": [
       0.098,
@@ -152,7 +153,7 @@
     "x": 0.03,
     "hub": [
       0.07,
-      0.411
+      0.419
     ],
     "length": 0.046,
     "rest_deg": [
@@ -350,10 +351,10 @@
     "coil": {
       "radius": 0.022,
       "thickness": 0.003,
-      "forward": 0.018,
+      "forward": 0.03,
       "wall": 0.002,
       "magnet_ring_radius": 0.028,
-      "_doc": "Bobina receptora de até Ø44 mm: é o que cabe no topo da base com ela sentada (fit_check: raio livre de 25,5 mm entre as pernas, menos a parede da base)."
+      "_doc": "Bobina receptora de até Ø44 mm: é o que cabe no topo da base com ela sentada (fit_check: raio livre de 25,5 mm entre as pernas, menos a parede da base). v8.1: centro 30 mm à frente (antes 18), para a placa do suporte B do quadril não passar por cima dela quando o yaw gira."
     },
     "dock": {
       "size": [
@@ -369,7 +370,7 @@
     }
   },
   "parts": {
-    "_doc": "v8 (2026-11-28): peças reais com medidas de catálogo, no lugar das caixas genéricas. frame body = coordenadas do droid (x direita, y frente, z cima); frame head = deslocamento do centro da cabeça, antes da inclinação. cyl: size = [raio, espessura]. O verificador blender/fit_check.py confere se cabem e se não se tocam. abertura=true: a peça fica numa janela da carcaça (tela, lente, sensor), então encosta na face de fora sem parede.",
+    "_doc": "v8 (2026-11-28): peças reais com medidas de catálogo, no lugar das caixas genéricas. frame body = coordenadas do droid (x direita, y frente, z cima); frame head = deslocamento do centro da cabeça, antes da inclinação. cyl: size = [raio, espessura]. O verificador blender/fit_check.py confere se cabem e se não se tocam. abertura=true: a peça fica numa janela da carcaça (tela, lente, sensor), então encosta na face de fora sem parede. frame free = coordenadas do droid, sem carcaça (peças entre o pescoço e a cabeça).",
     "list": [
       {
         "id": "bateria",
@@ -511,22 +512,22 @@
       {
         "id": "camera",
         "nome": "Câmera",
-        "peca": "câmera MIPI de cabeça pequena (tipo spy cam, ~8,5 mm) com lente grande-angular",
+        "peca": "câmera USB de cabeça fina (tipo endoscópio, Ø8 mm, UVC)",
         "frame": "head",
-        "shape": "box",
+        "shape": "cyl",
         "size": [
-          0.0085,
-          0.01,
-          0.0085
+          0.004,
+          0.02
         ],
         "center": [
           0,
-          0.044,
+          0.039,
           0.015
         ],
         "massa_g": 3,
         "fonte": "medida de catálogo, conferir na compra",
-        "abertura": true
+        "abertura": true,
+        "axis": "y"
       },
       {
         "id": "esp_rosto",
@@ -568,22 +569,23 @@
       },
       {
         "id": "servo_roll",
-        "nome": "Servo da cabeça (inclinar de lado)",
+        "nome": "Microservo de roll (embaixo da cabeça)",
         "peca": "microservo de barramento (classe SCS0009)",
-        "frame": "head",
+        "frame": "free",
         "shape": "box",
         "size": [
           0.023,
-          0.0122,
-          0.0225
+          0.0225,
+          0.0122
         ],
         "center": [
           0,
-          -0.036,
-          -0.012
+          0.1043,
+          0.3346
         ],
         "massa_g": 10,
-        "fonte": "medida de catálogo, conferir na compra"
+        "fonte": "medida de catálogo, conferir na compra",
+        "_doc": "Deitado sob a cabeça, eixo para a frente: o disco segura o prato onde o servo de yaw da cabeça se apoia."
       },
       {
         "id": "ant_L",
