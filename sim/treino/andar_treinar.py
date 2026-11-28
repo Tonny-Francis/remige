@@ -2,8 +2,9 @@
 
     D="--no-project --with mujoco --with gymnasium --with stable-baselines3"
     caffeinate -i uv run $D python -I sim/treino/andar_treinar.py treinar      # começa ou continua
-    uv run $D python -I sim/treino/andar_treinar.py avaliar                    # segue o comando?
-    uv run $D mjpython -I sim/treino/andar_treinar.py ver                      # janela 3D ao vivo
+    uv run $D python -I sim/treino/andar_treinar.py avaliar [pesos.npz]        # segue o comando?
+    uv run $D mjpython -I sim/treino/andar_treinar.py ver [pesos.npz]          # janela 3D ao vivo
+    (com um .npz do gpu/saida, mostra a política que veio da GPU)
 
 Roda até você parar (Ctrl+C salva antes de sair). Rodar de novo continua de onde parou.
 Saídas em sim/treino/andar/:
@@ -115,10 +116,31 @@ def train() -> None:
     env.close()
 
 
-def evaluate() -> None:
+class PesosNumpy:
+    """Política salva como pesos (.npz do gpu/): mesma rede, só numpy. Mesma interface do SB3."""
+
+    def __init__(self, path: Path):
+        z = np.load(path)
+        self.L = [(z[f"p_W{i}"], z[f"p_b{i}"]) for i in range(3)]
+
+    def predict(self, obs, deterministic=True):
+        h = np.asarray(obs, dtype=np.float32)
+        for i, (W, b) in enumerate(self.L):
+            h = h @ W + b
+            if i < 2:
+                h = np.where(h > 0, h, np.expm1(h))  # ELU
+        return np.clip(h, -1, 1), None
+
+
+def load_policy(path: Path | None = None):
     from stable_baselines3 import PPO
 
-    pol = PPO.load(POLICY, device="cpu")
+    path = path or POLICY
+    return PesosNumpy(path) if path.suffix == ".npz" else PPO.load(path, device="cpu")
+
+
+def evaluate(path: Path | None = None) -> None:
+    pol = load_policy(path)
     out = []
     for fwd, yaw in ((0.0, 0.0), (0.05, 0.0), (0.10, 0.0), (0.15, 0.0), (0.08, 0.4)):
         env = Andar(seed=7, randomize=False)
@@ -140,10 +162,11 @@ def evaluate() -> None:
     (OUT / "avaliacao.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
 
 
-def watch() -> None:
+def watch(path: Path | None = None) -> None:
     """Janela 3D: anda, para, vira, troca de comando a cada 5 s; recarrega a política nova."""
     import mujoco.viewer
-    from stable_baselines3 import PPO
+
+    src = path or POLICY
 
     env = Andar(seed=3, randomize=False)
     plan = [(0.10, 0.0), (0.0, 0.0), (0.12, 0.0), (0.08, 0.4), (0.08, -0.4), (0.15, 0.0)]
@@ -152,11 +175,11 @@ def watch() -> None:
         v.cam.distance, v.cam.elevation = 1.3, -15
         k = 0
         while v.is_running():
-            if POLICY.exists() and POLICY.stat().st_mtime != stamp:
+            if src.exists() and src.stat().st_mtime != stamp:
                 try:
-                    pol = PPO.load(POLICY, device="cpu")
-                    stamp = POLICY.stat().st_mtime
-                    print(f"política nova ({pol.num_timesteps:,} passos)", flush=True)
+                    pol = load_policy(src)
+                    stamp = src.stat().st_mtime
+                    print(f"política nova ({getattr(pol, 'num_timesteps', 'pesos da GPU')})", flush=True)
                 except Exception:
                     pass
             env.fixed_cmd = np.array([plan[k % len(plan)][0], 0.0, plan[k % len(plan)][1]])
@@ -178,4 +201,8 @@ def watch() -> None:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "treinar"
-    {"treinar": train, "avaliar": evaluate, "ver": watch}[cmd]()
+    path = Path(sys.argv[2]) if len(sys.argv) > 2 else None  # ex.: gpu/saida/politica_gpu.npz
+    if cmd == "treinar":
+        train()
+    else:
+        {"avaliar": evaluate, "ver": watch}[cmd](path)

@@ -1,0 +1,122 @@
+<!-- GERADO por sim/gerar_mjcf.py a partir do params.json. Não edite à mão. -->
+<mujoco model="remige">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <default>
+    <geom contype="0" conaffinity="0" condim="3" solref="0.005 1" group="3"/>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" mass="0" density="0" group="1"/>
+    </default>
+    <default class="contato">
+      <geom contype="1" conaffinity="1"/>
+    </default>
+  </default>
+  <visual>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.6 0.6 0.6"/>
+    <global offwidth="1200" offheight="900"/>
+  </visual>
+  <asset>
+    <texture name="chao" type="2d" builtin="checker" rgb1="0.82 0.82 0.84" rgb2="0.72 0.72 0.75" width="512" height="512"/>
+    <material name="chao" texture="chao" texrepeat="20 20"/>
+  </asset>
+  <worldbody>
+    <geom name="chao" type="plane" size="3 3 0.05" material="chao" contype="1" conaffinity="1" friction="1.0 0.02 0.001" group="0"/>
+    <light pos="0.5 -0.5 1.5" dir="-0.3 0.3 -1" diffuse="0.6 0.6 0.6"/>
+    <body name="tronco" pos="0 0 0">
+      <freejoint name="raiz"/>
+      <site name="imu" pos="0.0000 -0.0080 0.2430"/>
+      <geom name="tronco" type="box" size="0.0630 0.0760 0.0530" pos="0.0000 -0.0080 0.2430" mass="0.4880" rgba="0.85 0.6 0.4 1"/>
+
+    <body name="pelve_yaw_L" pos="-0.0400 -0.0070 0.2215">
+      <joint name="hip_yaw_L" axis="0 0 1" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
+      <geom name="servo_roll_L" type="box" size="0.0226 0.0175 0.0123" pos="-0.0111 0.0000 0.0000" mass="0.068" rgba="0.12 0.12 0.14 1"/>
+      <body name="pelve_roll_L">
+        <joint name="hip_roll_L" axis="0 -1 0" range="-10 20" damping="0.08" armature="0.005" frictionloss="0.02"/>
+        <geom name="servo_pitch_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
+        <body name="coxa_L" pos="0.0000 -0.0050 -0.0335">
+          <joint name="hip_pitch_L" axis="1 0 0" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
+          <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
+          <geom name="servo_joelho_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
+          <body name="canela_L" pos="0.0000 -0.0460 -0.0760">
+            <joint name="knee_L" axis="1 0 0" range="-30 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
+            <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
+            <geom name="servo_tornozelo_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0580 -0.0860" mass="0.055" rgba="0.12 0.12 0.14 1"/>
+            <body name="pe_L" pos="0.0000 0.0580 -0.0860">
+              <joint name="ankle_L" axis="1 0 0" range="-50 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
+              <geom name="pe_L" type="box" size="0.0290 0.0425 0.0050" pos="0.0000 0.0160 -0.0210" mass="0.03" friction="1.0 0.02 0.001" rgba="0.3 0.3 0.33 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="pelve_yaw_R" pos="0.0400 -0.0070 0.2215">
+      <joint name="hip_yaw_R" axis="0 0 1" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
+      <geom name="servo_roll_R" type="box" size="0.0226 0.0175 0.0123" pos="0.0111 0.0000 0.0000" mass="0.068" rgba="0.12 0.12 0.14 1"/>
+      <body name="pelve_roll_R">
+        <joint name="hip_roll_R" axis="0 1 0" range="-20 10" damping="0.08" armature="0.005" frictionloss="0.02"/>
+        <geom name="servo_pitch_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
+        <body name="coxa_R" pos="0.0000 -0.0050 -0.0335">
+          <joint name="hip_pitch_R" axis="1 0 0" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
+          <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
+          <geom name="servo_joelho_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
+          <body name="canela_R" pos="0.0000 -0.0460 -0.0760">
+            <joint name="knee_R" axis="1 0 0" range="-30 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
+            <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
+            <geom name="servo_tornozelo_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0580 -0.0860" mass="0.055" rgba="0.12 0.12 0.14 1"/>
+            <body name="pe_R" pos="0.0000 0.0580 -0.0860">
+              <joint name="ankle_R" axis="1 0 0" range="-50 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
+              <geom name="pe_R" type="box" size="0.0290 0.0425 0.0050" pos="0.0000 0.0160 -0.0210" mass="0.03" friction="1.0 0.02 0.001" rgba="0.3 0.3 0.33 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="pescoco" pos="0.0000 0.0500 0.2800">
+      <joint name="neck_pitch" axis="1 0 0" range="-35 35" damping="0.08" armature="0.005" frictionloss="0.02"/>
+      <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0220 0.0480" size="0.016" mass="0.025" rgba="0.85 0.6 0.4 1"/>
+      <geom name="servo_acenar" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0110 0.0480" mass="0.055" rgba="0.12 0.12 0.14 1"/>
+      <body name="acenar" pos="0.0000 0.0220 0.0480">
+        <joint name="head_pitch" axis="-1 0 0" range="-40 40" damping="0.08" armature="0.005" frictionloss="0.02"/>
+        <geom type="box" size="0.02 0.015 0.003" pos="0.0000 0.0323 -0.0014" mass="0.009" rgba="0.85 0.6 0.4 1"/>
+        <body name="roll_cabeca" pos="0.0000 0.0323 0.0066">
+          <joint name="head_roll" axis="0 1 0" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
+          <geom type="box" size="0.0115 0.0061 0.0113" mass="0.014" rgba="0.12 0.12 0.14 1"/>
+          <body name="cabeca" pos="0.0000 -0.0068 0.0148">
+            <joint name="head_yaw" axis="0 0 1" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
+            <geom name="cabeca" type="box" size="0.0490 0.0490 0.0340" pos="0.0000 -0.0035 0.0346" euler="-6 0 0" mass="0.1680" rgba="0.85 0.6 0.4 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- só os pés tocam o chão; o resto do corpo não colide (forma simplificada) -->
+    <pair geom1="pe_L" geom2="chao"/>
+    <pair geom1="pe_R" geom2="chao"/>
+    <pair geom1="tronco" geom2="chao"/>
+  </contact>
+  <actuator>
+    <position name="hip_yaw_L" joint="hip_yaw_L" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="hip_roll_L" joint="hip_roll_L" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="hip_pitch_L" joint="hip_pitch_L" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="knee_L" joint="knee_L" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="ankle_L" joint="ankle_L" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="hip_yaw_R" joint="hip_yaw_R" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="hip_roll_R" joint="hip_roll_R" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="hip_pitch_R" joint="hip_pitch_R" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="knee_R" joint="knee_R" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="ankle_R" joint="ankle_R" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="neck_pitch" joint="neck_pitch" kp="6.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="head_pitch" joint="head_pitch" kp="6.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="head_yaw" joint="head_yaw" kp="6.0" forcerange="-1.9 1.9" inheritrange="1"/>
+    <position name="head_roll" joint="head_roll" kp="1.5" forcerange="-0.22 0.22" inheritrange="1"/>
+  </actuator>
+  <sensor>
+    <framequat name="orientacao" objtype="site" objname="imu"/>
+    <gyro name="giro" site="imu"/>
+    <accelerometer name="acel" site="imu"/>
+  </sensor>
+</mujoco>

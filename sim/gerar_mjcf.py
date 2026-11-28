@@ -214,6 +214,8 @@ MALHAS_ASSET  </asset>
   </sensor>
 </mujoco>
 """
+    # Só física (sem as malhas do render): é o que o treino na GPU (MJX) usa.
+    (HERE / "remige_fisica.xml").write_text(xml.replace("MALHAS_ASSET", ""))
     xml = visual(xml)
     out = HERE / "remige.xml"
     out.write_text(xml)
