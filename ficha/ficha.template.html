@@ -1,0 +1,297 @@
+<title>Ficha do Droid Valentina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ficha técnica de engenharia; coluna de leitura com tabelas largas que rolam dentro de si, números em fonte mono */
+:root {
+  --bg: #f3f4f6; --paper: #ffffff; --ink: #1b1f24; --muted: #5b6470; --line: #d9dde3; --soft: #eceef1;
+  --accent: #d4541c; --accent-ink: #9a3a10; --sand: #e9dcc3; --sand-ink: #5c4a2a;
+  --ok: #2f7d4f; --ok-bg: #e3f2e9; --wait: #8a6a12; --wait-bg: #fbf1d6; --plan: #4d5a8a; --plan-bg: #e6e9f6;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #13161a; --paper: #1b1f25; --ink: #e8ebee; --muted: #9aa3ad; --line: #2d333b; --soft: #232830;
+  --accent: #f07a45; --accent-ink: #f7a27a; --sand: #3a3224; --sand-ink: #e7d3ad;
+  --ok: #7fd3a0; --ok-bg: #1d3327; --wait: #f0cd6c; --wait-bg: #3a3118; --plan: #aab6ee; --plan-bg: #262b45; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #13161a; --paper: #1b1f25; --ink: #e8ebee; --muted: #9aa3ad; --line: #2d333b; --soft: #232830;
+  --accent: #f07a45; --accent-ink: #f7a27a; --sand: #3a3224; --sand-ink: #e7d3ad;
+  --ok: #7fd3a0; --ok-bg: #1d3327; --wait: #f0cd6c; --wait-bg: #3a3118; --plan: #aab6ee; --plan-bg: #262b45; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15.5px; line-height: 1.6; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; }
+h2 { font-size: 1.45rem; display: flex; align-items: baseline; gap: 10px; }
+h2 .code { font-family: var(--mono); font-size: .8rem; color: var(--accent-ink); font-weight: 500; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: grid; gap: 16px; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); font-size: 1.05rem; }
+header { display: grid; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 22px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { background: var(--paper); padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.stat b { font-family: var(--mono); font-size: 1.35rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .82rem; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gallery.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gallery.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .gallery, .gallery.five, .gallery.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); }
+.gallery.three figure img { aspect-ratio: 16 / 9; }
+figcaption { font-size: .82rem; color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: .9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--soft); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.group { background: var(--sand); color: var(--sand-ink); font-family: var(--display); font-weight: 600; letter-spacing: .02em; }
+.pill { display: inline-block; font-size: .72rem; font-family: var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.sim { background: var(--plan-bg); color: var(--plan); }
+.pill.wait { background: var(--wait-bg); color: var(--wait); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.card h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card p { font-size: .92rem; color: var(--muted); }
+.card .how { font-size: .82rem; font-family: var(--mono); color: var(--ink); }
+.note { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: var(--muted); max-width: 75ch; }
+pre.mermaid { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; margin: 0; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 75ch; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; }
+nav.toc a { color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid transparent; }
+nav.toc a:hover { border-bottom-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">B-cad · versão v8 · pato-droid · 28 nov 2026</span>
+  <h1>Ficha do Droid Valentina</h1>
+  <p class="lead">O corpo próprio da Valentina: um bípede de 40 cm, com pernas de ave, cabeça expressiva com dois olhos de tela e carregamento por indução numa base. É um projeto em desenho: as medidas saem do modelo, e as peças são referências ainda não compradas.</p>
+  <div class="stats">
+    <div class="stat"><b>415 mm</b><span>altura até o topo da cabeça</span></div>
+    <div class="stat"><b>465 mm</b><span>altura com as antenas</span></div>
+    <div class="stat"><b>138 × 236</b><span>largura × comprimento (mm)</span></div>
+    <div class="stat"><b>16</b><span>juntas com motor (13 servos + 3 micro)</span></div>
+    <div class="stat"><b>~1,4 kg</b><span>massa estimada</span></div>
+    <div class="stat"><b>~22 Wh</b><span>bateria 2S de 18650</span></div>
+  </div>
+  <nav class="toc" aria-label="Seções">
+    <a href="#visao">Vistas</a><a href="#anatomia">Onde fica cada coisa</a><a href="#capacidades">O que ela faz</a>
+    <a href="#componentes">Lista de componentes</a><a href="#eletrica">Ligações</a><a href="#juntas">Juntas</a>
+    <a href="#expressoes">Expressões</a><a href="#carga">Carga e base</a><a href="#orcamento">Massa e energia</a><a href="#aberto">Em aberto</a>
+  </nav>
+</header>
+
+<section id="visao">
+  <h2>Vistas</h2>
+  <div class="gallery">
+    <figure><img alt="Droid em vista 3/4" src="{{img:tres_quartos}}"><figcaption>3/4 · paleta areia e laranja</figcaption></figure>
+    <figure><img alt="Droid de lado" src="{{img:lado}}"><figcaption>Lado: pernas dobram para trás</figcaption></figure>
+    <figure><img alt="Droid de frente" src="{{img:frente}}"><figcaption>Frente</figcaption></figure>
+    <figure><img alt="Droid sem a carcaça do tronco" src="{{img:pecas_por_dentro}}"><figcaption>Por dentro (v8): peças reais nas medidas de catálogo, conferidas pelo fit_check</figcaption></figure>
+  </div>
+  <div class="gallery three">
+    <figure><img alt="Droid na base, na sala" src="{{img:anim_00130}}"><figcaption>Na base de carga, na sala</figcaption></figure>
+    <figure><img alt="Droid falando, olhando para cima" src="{{img:anim_00760}}"><figcaption>Falando com quem está no sofá</figcaption></figure>
+    <figure><img alt="Droid visto do sofá" src="{{img:anim_01060}}"><figcaption>Vista de quem está sentado</figcaption></figure>
+  </div>
+</section>
+
+<section id="anatomia">
+  <h2>Onde fica cada coisa</h2>
+  <p>Medidas tiradas do modelo 3D (caixa que envolve cada parte, em milímetros). Eixos: largura (lado a lado), comprimento (frente e trás) e altura.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Parte</th><th>L × C × A (mm)</th><th>Altura do chão</th><th>O que tem</th></tr></thead>
+    <tbody>
+      <tr><td>Cabeça</td><td class="num">102 × 110 × 79</td><td class="num">336–415</td><td>Visor com 2 olhos de tela redonda sob lente, câmera entre os olhos, faixa de luz sob o visor, grade de som nas duas laterais, microfones no topo, toque no topo, base das 2 antenas</td></tr>
+      <tr><td>Visor</td><td class="num">92 × 15 × 49</td><td class="num">333–382</td><td>Os dois GC9A01 de 1,28" (área visível de ~32 mm cada), lentes abauladas, aro de metal</td></tr>
+      <tr><td>Antenas</td><td class="num">17 × 16 × 57 cada</td><td class="num">407–465</td><td>Haste com ponta (uma com LED), microservo na base para mexer como orelha</td></tr>
+      <tr><td>Pescoço</td><td class="num">43 × 75 × 82</td><td class="num">268–349</td><td>Dois segmentos em S com 4 servos: inclinar o pescoço, e na cabeça girar, acenar e inclinar de lado</td></tr>
+      <tr><td>Tronco</td><td class="num">127 × 158 × 122</td><td class="num">174–296</td><td>Casco facetado com fundo plano. Dentro: servos de yaw do quadril, bateria em pé no meio, placa base (PCB própria) com o computador encaixado por cima, bobina na barriga. 1 cm mais alto por cima que a v7. Fora: janela do sensor de profundidade no peito, LED de estado, tampa da bateria na lateral, ventilação embaixo, USB-C de reserva atrás</td></tr>
+      <tr><td>Bateria (dentro)</td><td class="num">19 × 70 × 38</td><td class="num">207–245</td><td>2 células 18650 em série, uma sobre a outra, com BMS, no meio do tronco entre os quadris (fica acima do espaço que os servos do quadril varrem)</td></tr>
+      <tr><td>Computador (dentro)</td><td class="num">65 × 56 × 16</td><td class="num">232–248</td><td>Volume de referência da placa principal</td></tr>
+      <tr><td>Bobina (dentro)</td><td class="num">Ø 44 × 3</td><td class="num">192–195</td><td>Receptor de indução sobre a placa da barriga, com anel de ímãs</td></tr>
+      <tr><td>Coxa</td><td class="num">53 × 72 × 96</td><td class="num">104–201</td><td>Servo do quadril (pitch) e placas laterais até o calcanhar. Pelve (v8): o yaw fica dentro do tronco; o roll fica deitado embaixo dele, com o corpo para fora (à vista, como um ombro do quadril)</td></tr>
+      <tr><td>Canela</td><td class="num">51 × 81 × 126</td><td class="num">22–147</td><td>Servo do "calcanhar" (dobra para trás, como ave) e placas de metal</td></tr>
+      <tr><td>Pé</td><td class="num">58 × 88 × 61</td><td class="num">0–61</td><td>Servo do tornozelo, sola larga de pato com ponta em destaque; sensor de pisada opcional na sola</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="capacidades">
+  <h2>O que ela faz</h2>
+  <p>Cada capacidade com o hardware que ela usa e onde está hoje: <span class="pill ok">feito</span> já roda, <span class="pill sim">simulado</span> testado em simulação ou animação, <span class="pill wait">planejado</span> ainda no papel.</p>
+  <div class="cards">
+    <div class="card"><h3>Expressões no rosto <span class="pill ok">feito</span></h3><p>9 humores (neutra, feliz, triste, surpresa, brava, curiosa, orgulhosa, preocupada, sonolenta) com pálpebras procedurais, piscar e olhar à toa.</p><div class="how">ESP32-S3 + GC9A01 · MQTT</div></div>
+    <div class="card"><h3>Reagir à conversa <span class="pill ok">feito</span></h3><p>O rosto mostra repouso, ouvindo, pensando e falando; a boca e a luz seguem o volume da voz.</p><div class="how">laço de voz → valentina/face</div></div>
+    <div class="card"><h3>Falar e ouvir <span class="pill sim">simulado</span></h3><p>Voz própria (clone argentino), gerada localmente pelo OmniVoice; ouve pelos microfones do topo da cabeça.</p><div class="how">alto-falante + amp I2S · mics I2S</div></div>
+    <div class="card"><h3>Linguagem corporal <span class="pill sim">simulado</span></h3><p>Inclinar a cabeça (curiosa), quicar (feliz), murchar (triste), recuar (susto), acenar sim e não; antenas como orelhas.</p><div class="how">4 servos no pescoço · 2 micro nas antenas</div></div>
+    <div class="card"><h3>Andar e virar <span class="pill sim">simulado</span></h3><p>Passos curtos de ave, com o corpo balançando para a perna de apoio. Animado à mão; o andar real precisa ser treinado em GPU (B-3.0).</p><div class="how">10 servos nas pernas · IMU</div></div>
+    <div class="card"><h3>Voltar sozinha e carregar <span class="pill sim">simulado</span></h3><p>Acha a base pelo marcador, entra com o poleiro entre as pernas, vira de frente para a sala e senta com a barriga na bobina.</p><div class="how">câmera · AprilTag · ímãs · bobina</div></div>
+    <div class="card"><h3>Olhar e reconhecer <span class="pill wait">planejado</span></h3><p>Achar rostos, fazer contato visual, seguir quem fala, ver o marcador da base.</p><div class="how">câmera grande-angular na testa</div></div>
+    <div class="card"><h3>Não cair da mesa <span class="pill wait">planejado</span></h3><p>Ver obstáculos à frente e a beira de mesa ou escada antes de pisar.</p><div class="how">ToF 8×8 no peito, inclinado 30°</div></div>
+    <div class="card"><h3>Sentir carinho <span class="pill wait">planejado</span></h3><p>Toque no topo da cabeça e nas costas, para reagir a afago.</p><div class="how">toque capacitivo</div></div>
+    <div class="card"><h3>Equilíbrio <span class="pill wait">planejado</span></h3><p>Saber a inclinação do corpo a todo momento e quando cada pé tocou o chão.</p><div class="how">IMU no centro de massa · sensor de pisada</div></div>
+  </div>
+</section>
+
+<section id="componentes">
+  <h2>Lista de componentes <span class="code">referências, nada comprado</span></h2>
+  <p>Tudo o que entra no robô e na base. A coluna "referência" traz uma peça que serve de base para medidas e escolha; a escolha final e os preços no Brasil ainda vão ser pesquisados (item B-p do roadmap).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Qtd</th><th>Referência (a confirmar)</th><th>Onde fica</th><th>Liga em</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td class="group" colspan="6">Movimento</td></tr>
+      <tr><td>Servo de barramento serial</td><td class="num">13</td><td>Feetech STS3215, 7,4 V, ~45 × 25 × 35 mm</td><td>10 nas pernas; no pescoço, cabeça acenar e girar (o de girar fica dentro da cabeça)</td><td>barramento serial (UART meio-duplex)</td><td>Juntas que sustentam peso; leem posição, temperatura e carga</td></tr>
+      <tr><td>Microservo</td><td class="num">3</td><td>de barramento, classe Feetech SCS0009 (~23 × 12 × 23 mm)</td><td>base das antenas e inclinar a cabeça de lado, na cabeça</td><td>barramento serial ou PWM</td><td>Antenas-orelhas</td></tr>
+      <tr><td>Adaptador do barramento de servos</td><td class="num">1</td><td>placa de servos de barramento (ex.: Waveshare Bus Servo Adapter)</td><td>tronco</td><td>USB ou UART do computador</td><td>Fala com os 16 servos num cabo só</td></tr>
+      <tr><td class="group" colspan="6">Computação</td></tr>
+      <tr><td>Computador principal</td><td class="num">1</td><td>Orange Pi Zero 3W Pro (RK3576, NPU 6 TOPS, 4–8 GB), formato Pi Zero; alternativas: Orange Pi Zero 3W (A733) ou Radxa Zero 3W</td><td>tronco, encaixada sobre a placa base</td><td>Wi-Fi até o homelab</td><td>Política de andar (ONNX, 50 Hz), câmera, áudio, sensores, cliente do cérebro</td></tr>
+      <tr><td>Microcontrolador do rosto</td><td class="num">1</td><td>ESP32-S3 com PSRAM (o firmware já existe)</td><td>cabeça, atrás do visor</td><td>UART ao computador (ou MQTT)</td><td>Desenha os dois olhos, faixa de luz e LEDs</td></tr>
+      <tr><td class="group" colspan="6">Sensores</td></tr>
+      <tr><td>Câmera grande-angular</td><td class="num">1</td><td>câmera MIPI de cabeça pequena (~8,5 mm, tipo spy cam), grande-angular; a Camera Module 3 (25 mm) bate nos olhos. Confirmar o que a Orange Pi aceita</td><td>testa, entre os olhos</td><td>MIPI CSI</td><td>Rostos, contato visual, marcador da base</td></tr>
+      <tr><td>Sensor de profundidade ToF 8×8</td><td class="num">1</td><td>ST VL53L8CX</td><td>peito, atrás de janela escura, 30° para baixo</td><td>I2C</td><td>Obstáculos e beira de mesa ou escada</td></tr>
+      <tr><td>IMU</td><td class="num">1–2</td><td>BNO085, ICM-42688 ou LSM6DSV16X</td><td>tronco, no centro de massa (2ª opcional na cabeça)</td><td>I2C ou SPI</td><td>Equilíbrio e orientação</td></tr>
+      <tr><td>Microfones</td><td class="num">2–4</td><td>MEMS I2S (ex.: INMP441) ou placa de array</td><td>topo da cabeça, longe das grades de som</td><td>I2S</td><td>Ouvir, saber de onde vem a voz</td></tr>
+      <tr><td>Toque capacitivo</td><td class="num">1</td><td>MPR121 ou os pinos de toque do ESP32-S3</td><td>topo da cabeça e costas, por dentro da carcaça</td><td>I2C</td><td>Afago</td></tr>
+      <tr><td>Sensor de pisada</td><td class="num">2</td><td>FSR fino + conversor ADC (opcional)</td><td>solas</td><td>ADC / I2C</td><td>Saber quando cada pé tocou o chão</td></tr>
+      <tr><td>Medidor de bateria</td><td class="num">1</td><td>INA219 ou INA226</td><td>tronco, na saída da bateria</td><td>I2C</td><td>Carga restante, corrente de carga (confirma o encaixe na base)</td></tr>
+      <tr><td class="group" colspan="6">Rosto, luz e som</td></tr>
+      <tr><td>Tela redonda 1,28"</td><td class="num">2</td><td>GC9A01, 240 × 240</td><td>visor, um por olho</td><td>SPI no ESP32-S3</td><td>Olhos e expressões</td></tr>
+      <tr><td>Lente abaulada</td><td class="num">2</td><td>acrílico transparente, Ø ~34 mm</td><td>sobre cada tela</td><td>—</td><td>Brilho e profundidade no olhar</td></tr>
+      <tr><td>Faixa de LED endereçável</td><td class="num">1</td><td>SK6812 / WS2812B mini, ~60 mm</td><td>sob o visor</td><td>ESP32-S3</td><td>"Boca" de luz e cor do humor</td></tr>
+      <tr><td>LEDs pontuais</td><td class="num">2</td><td>LED endereçável 2020</td><td>ponta de uma antena, LED de estado no peito</td><td>ESP32-S3</td><td>Ouvindo, carregando, erro</td></tr>
+      <tr><td>Alto-falante</td><td class="num">2</td><td>Ø 28 mm, 8 Ω, 1 W, os dois em paralelo (4 Ω)</td><td>atrás das duas grades laterais da cabeça</td><td>amplificador</td><td>Voz e bipes</td></tr>
+      <tr><td>Amplificador</td><td class="num">1</td><td>MAX98357A (I2S, classe D)</td><td>cabeça</td><td>I2S</td><td>Tocar o som</td></tr>
+      <tr><td class="group" colspan="6">Energia</td></tr>
+      <tr><td>Bateria</td><td class="num">1</td><td>2 × 18650 em série (2S, 7,4 V, ~22 Wh)</td><td>tronco, no centro, células uma sobre a outra</td><td>BMS</td><td>Servos direto; o resto por conversores</td></tr>
+      <tr><td>BMS 2S</td><td class="num">1</td><td>placa de proteção 2S com balanceamento</td><td>junto da bateria</td><td>—</td><td>Protege contra sobrecarga, descarga e curto</td></tr>
+      <tr><td>Receptor de carga sem fio</td><td class="num">1</td><td>receptor Qi / Qi2 com bobina de até Ø 44 mm (o que cabe no topo do poleiro com ela sentada)</td><td>barriga, sobre a placa plana</td><td>carregador 2S</td><td>Recebe energia da base</td></tr>
+      <tr><td>Carregador 2S</td><td class="num">1</td><td>CI carregador de 2 células a partir de 5–15 V (ex.: família IP2326 / BQ25887)</td><td>tronco</td><td>receptor e USB-C</td><td>Carrega a bateria pela indução ou pelo cabo</td></tr>
+      <tr><td>Conversor 5 V</td><td class="num">1</td><td>buck de 5 V, ≥ 5 A</td><td>tronco</td><td>bateria</td><td>Computador, câmera, rosto, áudio</td></tr>
+      <tr><td>USB-C de reserva</td><td class="num">1</td><td>conector com gatilho USB-PD</td><td>traseira do tronco</td><td>carregador 2S</td><td>Carregar por cabo se a base falhar; acesso de manutenção</td></tr>
+      <tr><td>Chave e parada de emergência</td><td class="num">1 + 1</td><td>chave liga/desliga + botão de parada</td><td>traseira e topo do tronco</td><td>corta a alimentação dos servos</td><td>Segurança na bancada</td></tr>
+      <tr><td>Ímãs de alinhamento</td><td class="num">1 anel</td><td>anel magnético (como no Qi2)</td><td>em volta da bobina</td><td>—</td><td>Centraliza a barriga na base</td></tr>
+      <tr><td class="group" colspan="6">Base de carga</td></tr>
+      <tr><td>Transmissor de indução</td><td class="num">1</td><td>módulo transmissor Qi / Qi2</td><td>topo do poleiro</td><td>fonte USB-C</td><td>Envia a energia</td></tr>
+      <tr><td>Fonte</td><td class="num">1</td><td>USB-C PD, 20–30 W</td><td>tomada</td><td>—</td><td>Alimenta a base</td></tr>
+      <tr><td>Poleiro</td><td class="num">1</td><td>peça impressa: disco Ø 280 mm, haste Ø 16 mm, topo Ø 48 mm a ~136 mm do chão</td><td>no chão da sala</td><td>—</td><td>Leva a bobina até a barriga com ela sentada</td></tr>
+      <tr><td>Marcador</td><td class="num">1</td><td>AprilTag impresso, ~50 mm</td><td>plaquinha atrás da base</td><td>—</td><td>A câmera acha a base de longe</td></tr>
+      <tr><td>Farol infravermelho</td><td class="num">1</td><td>LEDs IR (opcional)</td><td>base</td><td>—</td><td>Achar a base no escuro</td></tr>
+      <tr><td class="group" colspan="6">Mecânica</td></tr>
+      <tr><td>Carcaça e suportes</td><td class="num">—</td><td>impressão 3D em PLA ou PETG; TPU nos pés</td><td>corpo todo</td><td>—</td><td>Estrutura e casca</td></tr>
+      <tr><td>Fixação</td><td class="num">—</td><td>parafusos M2, M2,5 e M3, insertos de latão, trava-rosca</td><td>corpo todo</td><td>—</td><td>Montagem e manutenção</td></tr>
+      <tr><td>Cabos</td><td class="num">—</td><td>cabos de servo em cadeia, silicone fino</td><td>pernas e pescoço</td><td>—</td><td>Passam pelas juntas sem prender</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="eletrica">
+  <h2>Ligações</h2>
+  <p>Como as peças conversam. Os servos puxam direto da bateria; o resto passa pelo conversor de 5 V.</p>
+<pre class="mermaid">
+flowchart LR
+  BAT["Bateria 2S + BMS"] -->|7,4 V| SB["Adaptador de servos"]
+  SB -->|barramento| SV["16 servos"]
+  BAT --> BUCK["Conversor 5 V"]
+  BUCK --> PC["Computador principal"]
+  BUCK --> ESP["ESP32-S3 do rosto"]
+  QI["Receptor de indução"] --> CH["Carregador 2S"]
+  USB["USB-C de reserva"] --> CH
+  CH --> BAT
+  PC -->|USB / UART| SB
+  PC -->|CSI| CAM["Câmera"]
+  PC -->|I2C| SENS["IMU · ToF · medidor · toque"]
+  PC -->|I2S| AUD["Microfones · amplificador + alto-falante"]
+  PC <-->|UART| ESP
+  ESP -->|SPI| EYES["2 telas GC9A01"]
+  ESP --> LED["Faixa de luz · LEDs"]
+  PC <-.->|Wi-Fi| HOME["Cérebro no homelab"]
+</pre>
+</section>
+
+<section id="juntas">
+  <h2>Juntas</h2>
+  <p>Cada junta é um osso no esqueleto do Blender com o mesmo nome. Faixas de giro aproximadas; as reais dependem do servo escolhido.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Junta</th><th>Qtd</th><th>Onde</th><th>Movimento</th><th>Faixa aprox.</th></tr></thead>
+    <tbody>
+      <tr><td>Quadril, giro (yaw)</td><td class="num">2</td><td>sob o tronco</td><td>vira a perna para dentro e fora</td><td class="num">±30°</td></tr>
+      <tr><td>Quadril, lado (roll)</td><td class="num">2</td><td>sob o tronco</td><td>abre e fecha a perna</td><td class="num">±25°</td></tr>
+      <tr><td>Quadril, frente (pitch)</td><td class="num">2</td><td>topo da coxa</td><td>leva a perna à frente e atrás</td><td class="num">±60°</td></tr>
+      <tr><td>Calcanhar</td><td class="num">2</td><td>entre coxa e canela</td><td>dobra para trás, como ave</td><td class="num">−5° a 120°</td></tr>
+      <tr><td>Tornozelo</td><td class="num">2</td><td>acima do pé</td><td>inclina o pé</td><td class="num">±45°</td></tr>
+      <tr><td>Pescoço</td><td class="num">1</td><td>base do pescoço</td><td>inclina o pescoço inteiro</td><td class="num">±35°</td></tr>
+      <tr><td>Cabeça, acenar</td><td class="num">1</td><td>topo do pescoço</td><td>olha para cima e para baixo</td><td class="num">±40°</td></tr>
+      <tr><td>Cabeça, girar</td><td class="num">1</td><td>topo do pescoço</td><td>olha para os lados</td><td class="num">±60°</td></tr>
+      <tr><td>Cabeça, inclinar</td><td class="num">1</td><td>topo do pescoço</td><td>inclina de lado (curiosa)</td><td class="num">±30°</td></tr>
+      <tr><td>Antenas</td><td class="num">2</td><td>topo da cabeça</td><td>para trás, para a frente, para os lados</td><td class="num">±90°</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="expressoes">
+  <h2>Expressões</h2>
+  <p>Cada humor combina olhos (pálpebras do firmware), antenas, pescoço e a cor da luz. Para trás nas antenas é alegria ou surpresa; caídas para a frente, tristeza.</p>
+  <div class="gallery five">
+    <figure><img alt="Neutra" src="{{img:cabeca_neutra}}"><figcaption>Neutra · luz verde-água</figcaption></figure>
+    <figure><img alt="Feliz" src="{{img:cabeca_feliz}}"><figcaption>Feliz · olhos sorrindo, luz âmbar</figcaption></figure>
+    <figure><img alt="Curiosa" src="{{img:cabeca_curiosa}}"><figcaption>Curiosa · cabeça de lado</figcaption></figure>
+    <figure><img alt="Triste" src="{{img:cabeca_triste}}"><figcaption>Triste · antenas caídas, luz azul</figcaption></figure>
+    <figure><img alt="Surpresa" src="{{img:cabeca_surpresa}}"><figcaption>Surpresa · olhos grandes</figcaption></figure>
+  </div>
+</section>
+
+<section id="carga">
+  <h2>Carga e base</h2>
+  <p>Ela anda até a base, entra com o poleiro entre as pernas, vira de frente para a sala e senta. A barriga plana encosta no topo do poleiro, os ímãs centralizam e a corrente de carga confirma o encaixe.</p>
+  <figure style="max-width: 520px"><img alt="Droid e a base com o marcador" src="{{img:com_base}}" style="aspect-ratio: 1"><figcaption>Base com área de carga e marcador para a câmera</figcaption></figure>
+  <p class="note">Medido na v8 pelo fit_check: com ela sentada, a haste de 16 mm passa entre as pernas com 3 mm de folga, e o topo pode ter até 51 mm (25,5 mm de raio). Fica um topo de 48 mm e uma bobina de até 44 mm.</p>
+</section>
+
+<section id="orcamento">
+  <h2>Massa e energia</h2>
+  <p>Estimativas para dimensionar servos e bateria. Massas de catálogo das peças de referência ou chutes da carcaça; tudo a confirmar quando as peças forem escolhidas.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Parte</th><th>Massa estimada</th><th>Base da estimativa</th></tr></thead>
+    <tbody>
+      <tr><td>14 servos de barramento</td><td class="num">~770 g</td><td>~55 g cada</td></tr>
+      <tr><td>2 microservos</td><td class="num">~20 g</td><td>~9–10 g cada</td></tr>
+      <tr><td>Bateria 2S + BMS</td><td class="num">~110 g</td><td>2 × ~47 g + placa</td></tr>
+      <tr><td>Computador + ESP32-S3</td><td class="num">~60 g</td><td>placas de referência</td></tr>
+      <tr><td>Telas, câmera, sensores, som</td><td class="num">~50 g</td><td>módulos pequenos</td></tr>
+      <tr><td>Carcaça, suportes e pés</td><td class="num">~350 g</td><td>impressão 3D, chute</td></tr>
+      <tr><td>Cabos, conversores, bobina</td><td class="num">~60 g</td><td>chute</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>~1,4 kg</b></td><td>os servos são mais da metade do peso</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Parada, falando e olhando: o computador domina, alguns watts; com ~20 Wh, algumas horas.</li>
+    <li>Andando: os servos das pernas puxam bem mais; a autonomia andando direto deve ficar perto de uma hora.</li>
+    <li>Os números de consumo só fecham com o computador e os servos escolhidos e medidos.</li>
+  </ul>
+</section>
+
+<section id="aberto">
+  <h2>Em aberto</h2>
+  <ul>
+    <li><b>Suportes do quadril:</b> o arranjo da pelve (v8) passou no fit_check com yaw ±25°, roll 10° para dentro e 20° para fora, folga mínima de 1,8 mm; falta desenhar os suportes impressos e abrir na carcaça o vão dos servos de roll.</li><li><b>Câmera:</b> confirmar uma câmera pequena compatível com a Orange Pi Zero 3W Pro.</li>
+    <li><b>Computador:</b> Raspberry Pi 5 / CM5 ou RK3566; define peso, consumo e onde roda a política de andar.</li>
+    <li><b>Servos:</b> confirmar torque, folga e aquecimento do STS3215 para 1,4 kg; ou um servo mais forte só no quadril.</li>
+    <li><b>Aperto no tronco:</b> servos do quadril e do pescoço disputam espaço com o computador.</li>
+    <li><b>Cor final:</b> areia e laranja ou grafite e amarelo.</li>
+    <li><b>Andar de verdade:</b> treinar a política em simulação com GPU (B-3.0) com as massas reais.</li>
+    <li><b>Preços e frete no Brasil:</b> lista acima ainda sem pesquisa de preço (B-p).</li>
+  </ul>
+</section>
+
+<footer>Fonte: params.json (medidas e decisões), modelo em blender, versões salvas em versions, animação em anim. Itens do roadmap: B-cad, B-sens, B-face.</footer>
+</div>

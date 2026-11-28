@@ -1,0 +1,25 @@
+# Blender: tudo é gerado a partir do params.json e dos scripts
+*.blend
+*.blend1
+
+# Quadros e vídeos de animação (pesados; ficam fora do git)
+renders/animacao_quadros/
+renders/andando_quadros/
+renders/sala/quadros_*/
+renders/*.mp4
+
+# Áudio: falas geradas com clone de voz e mixagens
+anim/audio/*.wav
+renders/sala/*.wav
+
+# Ficha com as imagens embutidas: gerada por ficha/montar_ficha.py
+ficha/ficha.html
+
+# Firmware
+firmware/face/.pio/
+firmware/face/include/face_config.h
+
+.DS_Store
+__pycache__/
+renders/sala/folha*.png
+renders/sala/teste_*.png

@@ -1,0 +1,824 @@
+{
+  "_doc": "Medidas do droid da Valentina (B-cad), em metros. Fonte única: o Blender, as peças e o modelo do MuJoCo saem daqui. Eixos: x para a direita do droid, y para a frente, z para cima; z=0 é o chão. Pontos [frente, altura] ficam no plano do meio. v4 (2026-11-28): pato-droid, na linha dos bípedes da Disney e do Microduck sem copiar nenhum: corpo de ovo com rabinho, pescoço em S coberto, cabeça comprida com visor e dois olhos de tela redonda, pés de pato, braços opcionais. v5 (2026-11-28): sem braços; tronco facetado montado por cortes transversais; juntas viram servos visíveis (caixa do servo de referência com o disco de saída no eixo de cada junta); cabeça e pescoço chanfrados. v6 (2026-11-28): cabeça expressiva: olhos maiores (dois GC9A01 de 1,28\") com lente abaulada, antenas articuladas como orelhas (microservo na base), faixa de LED sob o visor, grade de som nas laterais e câmera entre os olhos. v7 (2026-11-28): tronco de droid sem rabinho, fundo plano com a bobina, janela do ToF no peito e volumes internos.",
+  "version": 8,
+  "leg": {
+    "hip_x": 0.04,
+    "hip": [
+      -0.012,
+      0.188
+    ],
+    "knee": [
+      -0.058,
+      0.112
+    ],
+    "ankle": [
+      0.0,
+      0.026
+    ],
+    "_knee": "A junta visível dobra para trás, como o calcanhar de uma ave.",
+    "thigh_size": [
+      0.022,
+      0.03
+    ],
+    "shin_radius": 0.0095,
+    "foot": {
+      "length": 0.085,
+      "width": 0.058,
+      "height": 0.01,
+      "forward": 0.016
+    },
+    "hip_stack": {
+      "_doc": "v8 (2026-11-28): pelve. Em cada lado, de cima para baixo: servo de yaw dentro do tronco (disco para baixo), servo de roll deitado embaixo dele com o eixo para a frente e o corpo para fora (fica à vista, como um ombro do quadril), servo de pitch preso ao roll, com o disco no eixo da coxa. Medidas relativas ao ponto 'hip' [frente, altura]. Faixas em graus, usadas pelo fit_check para o espaço de movimento. roll_range = [para dentro, para fora].",
+      "yaw_horn": [
+        0.005,
+        0.05
+      ],
+      "roll_horn": [
+        0.0255,
+        0.0335
+      ],
+      "yaw_range": 25,
+      "roll_range": [
+        10,
+        20
+      ]
+    }
+  },
+  "body": {
+    "_doc": "v7 (2026-11-28): tronco de droid, não de ave: casco convexo de cortes octogonais com o fundo plano (para a bobina e para sentar na base), sem rabinho, peito quase vertical com a janela do ToF. Cada corte é [frente, altura do centro, meia largura, meia altura]. v8: 1 cm mais alto por cima (o fundo não muda), para caber o computador sobre a placa base.",
+    "bottom": 0.19,
+    "sections": [
+      [
+        -0.084,
+        0.225,
+        0.05,
+        0.035
+      ],
+      [
+        -0.062,
+        0.235,
+        0.06,
+        0.045
+      ],
+      [
+        -0.01,
+        0.241,
+        0.063,
+        0.051
+      ],
+      [
+        0.04,
+        0.243,
+        0.059,
+        0.053
+      ],
+      [
+        0.068,
+        0.239,
+        0.048,
+        0.049
+      ]
+    ],
+    "chamfer": 0.38,
+    "bevel": 0.0015,
+    "center": [
+      -0.008,
+      0.241
+    ]
+  },
+  "neck": {
+    "base": [
+      0.05,
+      0.28
+    ],
+    "mid": [
+      0.074,
+      0.316
+    ],
+    "top": [
+      0.072,
+      0.348
+    ],
+    "radius": 0.02,
+    "_doc": "Pescoço em S, coberto pela carcaça. A base inclina o pescoço; no topo a cabeça gira, acena e inclina.",
+    "sides": 8
+  },
+  "head": {
+    "center": [
+      0.094,
+      0.376
+    ],
+    "size": [
+      0.098,
+      0.098,
+      0.068
+    ],
+    "bevel": 0.013,
+    "tilt_deg": -6,
+    "visor": {
+      "size": [
+        0.092,
+        0.01,
+        0.048
+      ]
+    },
+    "eye": {
+      "radius": 0.0162,
+      "x": 0.0222,
+      "bezel": 0.0035,
+      "lens_bulge": 0.005,
+      "_doc": "Dois GC9A01 de 1,28\" (área visível ~32 mm de diâmetro), um por olho, com lente abaulada na frente."
+    },
+    "bevel_segments": 1,
+    "led_strip": {
+      "size": [
+        0.06,
+        0.003,
+        0.0035
+      ],
+      "below_visor": 0.004
+    },
+    "speaker": {
+      "radius": 0.014,
+      "rings": 3,
+      "_doc": "Duas grades nas laterais da cabeça. Por dentro (a dimensionar): alto-falante de faixa cheia de 28 a 40 mm atrás de uma grade, com amplificador I2S (tipo MAX98357); microfones no topo, longe das grades."
+    },
+    "camera": {
+      "radius": 0.0035,
+      "above_eyes": 0.019
+    }
+  },
+  "antenna": {
+    "x": 0.03,
+    "hub": [
+      0.07,
+      0.411
+    ],
+    "length": 0.046,
+    "rest_deg": [
+      -20,
+      12
+    ],
+    "radius": 0.002,
+    "tip_radius": 0.0055,
+    "micro_servo": [
+      0.023,
+      0.0122,
+      0.0225
+    ],
+    "_doc": "Antenas-orelhas: cada uma gira na base (hub) por um microservo. rest_deg = [inclinação para trás, abertura para o lado]."
+  },
+  "arm": {
+    "enabled": false,
+    "shoulder": [
+      0.046,
+      0.05,
+      0.215
+    ],
+    "upper_len": 0.038,
+    "fore_len": 0.034,
+    "upper_size": [
+      0.018,
+      0.02
+    ],
+    "fore_radius": 0.0065,
+    "hand_radius": 0.01,
+    "_doc": "Opcional: os patos-robô de referência não têm braços. enabled=true liga no render principal."
+  },
+  "colors": {
+    "shell": "#E9E5DC",
+    "shell_dark": "#CFC9BD",
+    "metal": "#4A4F57",
+    "joint": "#2F3339",
+    "accent": "#D9653B",
+    "bezel": "#1C1F24",
+    "face": "#40DCC8"
+  },
+  "servos": {
+    "_doc": "Juntas que viram servo. Cada uma é um osso no esqueleto do Blender com o mesmo nome.",
+    "per_leg": [
+      "hip_yaw",
+      "hip_roll",
+      "hip_pitch",
+      "knee",
+      "ankle"
+    ],
+    "neck": [
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll"
+    ],
+    "per_arm": [
+      "shoulder",
+      "elbow"
+    ],
+    "_total": "5 por perna + 4 no pescoço + 2 antenas (micro) = 16",
+    "head_extra": [
+      "antenna.L",
+      "antenna.R"
+    ]
+  },
+  "servo_model": {
+    "_doc": "Servo de referência para o render, pelas medidas de catálogo do Feetech STS3215 (a confirmar). Ainda não é o servo escolhido.",
+    "name": "Feetech STS3215 (referência)",
+    "length": 0.0452,
+    "width": 0.0247,
+    "height": 0.035,
+    "shaft_from_end": 0.0115,
+    "horn_radius": 0.0125,
+    "horn_thickness": 0.003,
+    "color": "#202328",
+    "horn_color": "#B9BEC5"
+  },
+  "moods": {
+    "_doc": "Expressões de referência: olhos (mesmos parâmetros do firmware), antenas [para trás, para fora] em graus, pescoço e cabeça [abaixar, inclinar] e cor da luz. Antenas para trás = alegria/surpresa; caídas para a frente = tristeza (estudos com orelhas de bicho em robôs).",
+    "neutra": {
+      "eye": {
+        "lid_top": 0.0,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.0
+      },
+      "antenna": [
+        0,
+        8
+      ],
+      "neck": 0,
+      "head": [
+        0,
+        0
+      ],
+      "led": "#40DCC8"
+    },
+    "feliz": {
+      "eye": {
+        "lid_top": 0.0,
+        "tilt": 0.0,
+        "lid_bottom": 0.5,
+        "scale": 1.05
+      },
+      "antenna": [
+        40,
+        22
+      ],
+      "neck": -6,
+      "head": [
+        -12,
+        0
+      ],
+      "led": "#FFC27A"
+    },
+    "curiosa": {
+      "eye": {
+        "lid_top": 0.1,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.1,
+        "asym": 0.25
+      },
+      "antenna": [
+        -10,
+        4
+      ],
+      "neck": 8,
+      "head": [
+        -4,
+        26
+      ],
+      "led": "#40DCC8"
+    },
+    "triste": {
+      "eye": {
+        "lid_top": 0.35,
+        "tilt": -0.6,
+        "lid_bottom": 0.0,
+        "scale": 0.95
+      },
+      "antenna": [
+        -40,
+        38
+      ],
+      "neck": 12,
+      "head": [
+        10,
+        0
+      ],
+      "led": "#5A8CFF"
+    },
+    "surpresa": {
+      "eye": {
+        "lid_top": 0.0,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.25
+      },
+      "antenna": [
+        55,
+        4
+      ],
+      "neck": -12,
+      "head": [
+        -8,
+        0
+      ],
+      "led": "#FFFFFF"
+    },
+    "piscando": {
+      "eye": {
+        "lid_top": 0.94,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.0
+      },
+      "antenna": [
+        0,
+        8
+      ],
+      "neck": 0,
+      "head": [
+        0,
+        0
+      ],
+      "led": "#40DCC8",
+      "_doc": "Só para o piscar das animações."
+    }
+  },
+  "charging": {
+    "_doc": "Decidido em 2026-11-28: carregamento por indução com a bobina na barriga. Ela anda até a base e senta; um anel de ímãs (como no Qi2) alinha a barriga, e a corrente de carga confirma o encaixe. A câmera acha um marcador (AprilTag) na base de longe; farol IR opcional para o escuro. USB-C escondida de reserva.",
+    "standard": "Qi2 (15 W) ou Qi2 25W, a escolher",
+    "coil": {
+      "radius": 0.022,
+      "thickness": 0.003,
+      "forward": 0.018,
+      "wall": 0.002,
+      "magnet_ring_radius": 0.028,
+      "_doc": "Bobina receptora de até Ø44 mm: é o que cabe no topo da base com ela sentada (fit_check: raio livre de 25,5 mm entre as pernas, menos a parede da base)."
+    },
+    "dock": {
+      "size": [
+        0.22,
+        0.22,
+        0.012
+      ],
+      "marker": 0.05,
+      "at": [
+        0.34,
+        0.0
+      ]
+    }
+  },
+  "parts": {
+    "_doc": "v8 (2026-11-28): peças reais com medidas de catálogo, no lugar das caixas genéricas. frame body = coordenadas do droid (x direita, y frente, z cima); frame head = deslocamento do centro da cabeça, antes da inclinação. cyl: size = [raio, espessura]. O verificador blender/fit_check.py confere se cabem e se não se tocam. abertura=true: a peça fica numa janela da carcaça (tela, lente, sensor), então encosta na face de fora sem parede.",
+    "list": [
+      {
+        "id": "bateria",
+        "nome": "Bateria",
+        "peca": "2S1P de 18650 (2× ~3000 mAh, ~22 Wh) com BMS 2S, células uma sobre a outra",
+        "frame": "body",
+        "shape": "box",
+        "size": [
+          0.019,
+          0.07,
+          0.038
+        ],
+        "center": [
+          0,
+          -0.012,
+          0.2255
+        ],
+        "massa_g": 105,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "carga",
+        "nome": "Placa de carga",
+        "peca": "receptor Qi + carregador 2S (sobe 5–9 V para 8,4 V)",
+        "frame": "body",
+        "shape": "box",
+        "size": [
+          0.034,
+          0.024,
+          0.007
+        ],
+        "center": [
+          0,
+          0.04,
+          0.2005
+        ],
+        "massa_g": 10,
+        "fonte": "volume estimado"
+      },
+      {
+        "id": "carrier",
+        "nome": "Placa base (PCB própria v0)",
+        "peca": "ESP32-S3, conversor 5 V, driver do barramento dos servos, IMU, medição de bateria",
+        "frame": "body",
+        "shape": "box",
+        "size": [
+          0.04,
+          0.07,
+          0.012
+        ],
+        "center": [
+          0,
+          -0.018,
+          0.2525
+        ],
+        "massa_g": 30,
+        "fonte": "volume estimado"
+      },
+      {
+        "id": "computador",
+        "nome": "Computador",
+        "peca": "Orange Pi Zero 3W Pro (RK3576), 65×30 mm, com dissipador",
+        "frame": "body",
+        "shape": "box",
+        "size": [
+          0.03,
+          0.065,
+          0.016
+        ],
+        "center": [
+          0,
+          -0.018,
+          0.27
+        ],
+        "massa_g": 25,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "tof",
+        "nome": "ToF 8×8",
+        "peca": "VL53L8CX em placa pequena",
+        "frame": "body",
+        "shape": "box",
+        "size": [
+          0.025,
+          0.005,
+          0.014
+        ],
+        "center": [
+          0,
+          0.06,
+          0.2142
+        ],
+        "rot_x_deg": 30,
+        "massa_g": 3,
+        "fonte": "medida de catálogo, conferir na compra",
+        "abertura": true
+      },
+      {
+        "id": "olho_L",
+        "nome": "Olho esquerdo",
+        "peca": "GC9A01 1,28\" redondo, placa Ø~37 mm",
+        "frame": "head",
+        "shape": "cyl",
+        "axis": "y",
+        "size": [
+          0.0185,
+          0.006
+        ],
+        "center": [
+          -0.0222,
+          0.0475,
+          -0.004
+        ],
+        "massa_g": 8,
+        "fonte": "medida de catálogo, conferir na compra",
+        "abertura": true
+      },
+      {
+        "id": "olho_R",
+        "nome": "Olho direito",
+        "peca": "GC9A01 1,28\" redondo, placa Ø~37 mm",
+        "frame": "head",
+        "shape": "cyl",
+        "axis": "y",
+        "size": [
+          0.0185,
+          0.006
+        ],
+        "center": [
+          0.0222,
+          0.0475,
+          -0.004
+        ],
+        "massa_g": 8,
+        "fonte": "medida de catálogo, conferir na compra",
+        "abertura": true
+      },
+      {
+        "id": "camera",
+        "nome": "Câmera",
+        "peca": "câmera MIPI de cabeça pequena (tipo spy cam, ~8,5 mm) com lente grande-angular",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.0085,
+          0.01,
+          0.0085
+        ],
+        "center": [
+          0,
+          0.044,
+          0.015
+        ],
+        "massa_g": 3,
+        "fonte": "medida de catálogo, conferir na compra",
+        "abertura": true
+      },
+      {
+        "id": "esp_rosto",
+        "nome": "ESP32-S3 do rosto",
+        "peca": "ESP32-S3 em placa mínima (tipo ESP32-S3-Zero, 23,5×18 mm)",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.018,
+          0.005,
+          0.0235
+        ],
+        "center": [
+          0,
+          0.03,
+          -0.006
+        ],
+        "massa_g": 3,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "servo_yaw",
+        "nome": "Servo da cabeça (girar)",
+        "peca": "STS3215",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.0247,
+          0.0452,
+          0.035
+        ],
+        "center": [
+          0,
+          -0.004,
+          -0.014
+        ],
+        "massa_g": 55,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "servo_roll",
+        "nome": "Servo da cabeça (inclinar de lado)",
+        "peca": "microservo de barramento (classe SCS0009)",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.023,
+          0.0122,
+          0.0225
+        ],
+        "center": [
+          0,
+          -0.036,
+          -0.012
+        ],
+        "massa_g": 10,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "ant_L",
+        "nome": "Microservo da antena esq.",
+        "peca": "microservo de barramento (classe SCS0009)",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.0225,
+          0.0122,
+          0.023
+        ],
+        "center": [
+          -0.019,
+          -0.024,
+          0.02
+        ],
+        "massa_g": 10,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "ant_R",
+        "nome": "Microservo da antena dir.",
+        "peca": "microservo de barramento (classe SCS0009)",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.0225,
+          0.0122,
+          0.023
+        ],
+        "center": [
+          0.019,
+          -0.024,
+          0.02
+        ],
+        "massa_g": 10,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "mic_L",
+        "nome": "Microfone esq.",
+        "peca": "MEMS I2S (tipo INMP441)",
+        "frame": "head",
+        "shape": "cyl",
+        "axis": "z",
+        "size": [
+          0.007,
+          0.003
+        ],
+        "center": [
+          -0.03,
+          0.02,
+          0.0275
+        ],
+        "massa_g": 1,
+        "fonte": "medida de catálogo, conferir na compra",
+        "abertura": true
+      },
+      {
+        "id": "mic_R",
+        "nome": "Microfone dir.",
+        "peca": "MEMS I2S (tipo INMP441)",
+        "frame": "head",
+        "shape": "cyl",
+        "axis": "z",
+        "size": [
+          0.007,
+          0.003
+        ],
+        "center": [
+          0.03,
+          0.02,
+          0.0275
+        ],
+        "massa_g": 1,
+        "fonte": "medida de catálogo, conferir na compra",
+        "abertura": true
+      },
+      {
+        "id": "falante_L",
+        "nome": "Alto-falante esq.",
+        "peca": "Ø28 mm, 8 Ω, 1 W",
+        "frame": "head",
+        "shape": "cyl",
+        "axis": "x",
+        "size": [
+          0.014,
+          0.005
+        ],
+        "center": [
+          -0.044,
+          -0.012,
+          -0.004
+        ],
+        "massa_g": 6,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "falante_R",
+        "nome": "Alto-falante dir.",
+        "peca": "Ø28 mm, 8 Ω, 1 W",
+        "frame": "head",
+        "shape": "cyl",
+        "axis": "x",
+        "size": [
+          0.014,
+          0.005
+        ],
+        "center": [
+          0.044,
+          -0.012,
+          -0.004
+        ],
+        "massa_g": 6,
+        "fonte": "medida de catálogo, conferir na compra"
+      },
+      {
+        "id": "amp",
+        "nome": "Amplificador",
+        "peca": "MAX98357A I2S (os dois falantes em paralelo, 4 Ω)",
+        "frame": "head",
+        "shape": "box",
+        "size": [
+          0.018,
+          0.003,
+          0.018
+        ],
+        "center": [
+          0.025,
+          -0.044,
+          -0.01
+        ],
+        "massa_g": 2,
+        "fonte": "medida de catálogo, conferir na compra"
+      }
+    ]
+  },
+  "sensors": {
+    "_doc": "Decidido em 2026-11-28. Verde-água no esquema = precisa de abertura.",
+    "camera": {
+      "where": "testa, entre os olhos",
+      "type": "grande-angular (ex.: módulo de câmera Raspberry Pi 3 Wide)",
+      "opening": true
+    },
+    "eyes": {
+      "where": "visor",
+      "type": "2x GC9A01 1,28\"",
+      "opening": true
+    },
+    "mics": {
+      "where": "topo da cabeça",
+      "count": 4,
+      "opening": true
+    },
+    "tof_chest": {
+      "where": "peito, inclinado para baixo",
+      "type": "ToF 8x8 multizona (ex.: VL53L8CX)",
+      "tilt_down_deg": 30,
+      "window": [
+        0.026,
+        0.014
+      ],
+      "opening": true,
+      "_doc": "Obstáculos à frente e beira de mesa/escada."
+    },
+    "imu": {
+      "where": "dentro do tronco, no centro de massa",
+      "opening": false
+    },
+    "touch": {
+      "where": "topo da cabeça e costas",
+      "type": "capacitivo",
+      "opening": false
+    },
+    "foot_contact": {
+      "where": "solas",
+      "type": "sensor de pisada (FSR)",
+      "opening": false,
+      "optional": true
+    }
+  },
+  "palettes": {
+    "_doc": "Paletas candidatas (2026-11-28). shell = carcaça, shell_dark = pés/detalhes, metal = placas/canelas, joint = juntas escuras, accent = destaques, bezel = visor. Os olhos continuam verde-água. Favoritas (2026-11-28): areia_laranja e grafite_amarelo; a escolha final ainda está aberta.",
+    "atual_branco": {
+      "shell": "#E9E5DC",
+      "shell_dark": "#CFC9BD",
+      "metal": "#4A4F57",
+      "joint": "#2F3339",
+      "accent": "#D9653B",
+      "bezel": "#1C1F24"
+    },
+    "areia_laranja": {
+      "shell": "#D8BE8E",
+      "shell_dark": "#9C8460",
+      "metal": "#3E4349",
+      "joint": "#2A2D32",
+      "accent": "#E0571F",
+      "bezel": "#1A1C20"
+    },
+    "petroleo_mostarda": {
+      "shell": "#2E6577",
+      "shell_dark": "#1F4552",
+      "metal": "#2B3036",
+      "joint": "#1E2227",
+      "accent": "#F0B429",
+      "bezel": "#14171B"
+    },
+    "musgo_cobre": {
+      "shell": "#6F7F4A",
+      "shell_dark": "#4C5833",
+      "metal": "#33383E",
+      "joint": "#24282D",
+      "accent": "#D0703A",
+      "bezel": "#16191C"
+    },
+    "tijolo_creme": {
+      "shell": "#B8472F",
+      "shell_dark": "#7E2F20",
+      "metal": "#33383E",
+      "joint": "#24282D",
+      "accent": "#F1E2C4",
+      "bezel": "#16191C"
+    },
+    "grafite_amarelo": {
+      "shell": "#3B4048",
+      "shell_dark": "#272B31",
+      "metal": "#5A616B",
+      "joint": "#1C1F24",
+      "accent": "#F4C430",
+      "bezel": "#101215"
+    },
+    "_favoritas": [
+      "areia_laranja",
+      "grafite_amarelo"
+    ]
+  }
+}

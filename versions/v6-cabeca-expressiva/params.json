@@ -1,0 +1,316 @@
+{
+  "_doc": "Medidas do droid da Valentina (B-cad), em metros. Fonte única: o Blender, as peças e o modelo do MuJoCo saem daqui. Eixos: x para a direita do droid, y para a frente, z para cima; z=0 é o chão. Pontos [frente, altura] ficam no plano do meio. v4 (2026-11-28): pato-droid, na linha dos bípedes da Disney e do Microduck sem copiar nenhum: corpo de ovo com rabinho, pescoço em S coberto, cabeça comprida com visor e dois olhos de tela redonda, pés de pato, braços opcionais. v5 (2026-11-28): sem braços; tronco facetado montado por cortes transversais; juntas viram servos visíveis (caixa do servo de referência com o disco de saída no eixo de cada junta); cabeça e pescoço chanfrados. v6 (2026-11-28): cabeça expressiva: olhos maiores (dois GC9A01 de 1,28\") com lente abaulada, antenas articuladas como orelhas (microservo na base), faixa de LED sob o visor, grade de som nas laterais e câmera entre os olhos.",
+  "version": 6,
+  "leg": {
+    "hip_x": 0.04,
+    "hip": [
+      -0.012,
+      0.188
+    ],
+    "knee": [
+      -0.058,
+      0.112
+    ],
+    "ankle": [
+      0.0,
+      0.026
+    ],
+    "_knee": "A junta visível dobra para trás, como o calcanhar de uma ave.",
+    "thigh_size": [
+      0.022,
+      0.03
+    ],
+    "shin_radius": 0.0095,
+    "foot": {
+      "length": 0.085,
+      "width": 0.058,
+      "height": 0.01,
+      "forward": 0.016
+    }
+  },
+  "body": {
+    "_doc": "Tronco facetado: o casco convexo de cortes octogonais. Cada corte é [frente, altura do centro, meia largura, meia altura]. Do rabo (atrás) ao peito (frente).",
+    "sections": [
+      [
+        -0.105,
+        0.272,
+        0.016,
+        0.012
+      ],
+      [
+        -0.08,
+        0.258,
+        0.04,
+        0.034
+      ],
+      [
+        -0.04,
+        0.242,
+        0.058,
+        0.05
+      ],
+      [
+        0.01,
+        0.24,
+        0.06,
+        0.05
+      ],
+      [
+        0.05,
+        0.25,
+        0.048,
+        0.042
+      ],
+      [
+        0.078,
+        0.266,
+        0.03,
+        0.028
+      ]
+    ],
+    "chamfer": 0.35,
+    "bevel": 0.0015,
+    "center": [
+      -0.012,
+      0.244
+    ]
+  },
+  "neck": {
+    "base": [
+      0.05,
+      0.27
+    ],
+    "mid": [
+      0.074,
+      0.306
+    ],
+    "top": [
+      0.072,
+      0.338
+    ],
+    "radius": 0.02,
+    "_doc": "Pescoço em S, coberto pela carcaça. A base inclina o pescoço; no topo a cabeça gira, acena e inclina.",
+    "sides": 8
+  },
+  "head": {
+    "center": [
+      0.094,
+      0.366
+    ],
+    "size": [
+      0.098,
+      0.098,
+      0.068
+    ],
+    "bevel": 0.013,
+    "tilt_deg": -6,
+    "visor": {
+      "size": [
+        0.092,
+        0.01,
+        0.048
+      ]
+    },
+    "eye": {
+      "radius": 0.0162,
+      "x": 0.0222,
+      "bezel": 0.0035,
+      "lens_bulge": 0.005,
+      "_doc": "Dois GC9A01 de 1,28\" (área visível ~32 mm de diâmetro), um por olho, com lente abaulada na frente."
+    },
+    "bevel_segments": 1,
+    "led_strip": {
+      "size": [
+        0.06,
+        0.003,
+        0.0035
+      ],
+      "below_visor": 0.004
+    },
+    "speaker": {
+      "radius": 0.014,
+      "rings": 3
+    },
+    "camera": {
+      "radius": 0.0035,
+      "above_eyes": 0.019
+    }
+  },
+  "antenna": {
+    "x": 0.03,
+    "hub": [
+      0.07,
+      0.401
+    ],
+    "length": 0.046,
+    "rest_deg": [
+      -20,
+      12
+    ],
+    "radius": 0.002,
+    "tip_radius": 0.0055,
+    "micro_servo": [
+      0.023,
+      0.0122,
+      0.0225
+    ],
+    "_doc": "Antenas-orelhas: cada uma gira na base (hub) por um microservo. rest_deg = [inclinação para trás, abertura para o lado]."
+  },
+  "arm": {
+    "enabled": false,
+    "shoulder": [
+      0.046,
+      0.05,
+      0.215
+    ],
+    "upper_len": 0.038,
+    "fore_len": 0.034,
+    "upper_size": [
+      0.018,
+      0.02
+    ],
+    "fore_radius": 0.0065,
+    "hand_radius": 0.01,
+    "_doc": "Opcional: os patos-robô de referência não têm braços. enabled=true liga no render principal."
+  },
+  "colors": {
+    "shell": "#E9E5DC",
+    "shell_dark": "#CFC9BD",
+    "metal": "#4A4F57",
+    "joint": "#2F3339",
+    "accent": "#D9653B",
+    "bezel": "#1C1F24",
+    "face": "#40DCC8"
+  },
+  "servos": {
+    "_doc": "Juntas que viram servo. Cada uma é um osso no esqueleto do Blender com o mesmo nome.",
+    "per_leg": [
+      "hip_yaw",
+      "hip_roll",
+      "hip_pitch",
+      "knee",
+      "ankle"
+    ],
+    "neck": [
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll"
+    ],
+    "per_arm": [
+      "shoulder",
+      "elbow"
+    ],
+    "_total": "5 por perna + 4 no pescoço + 2 antenas (micro) = 16",
+    "head_extra": [
+      "antenna.L",
+      "antenna.R"
+    ]
+  },
+  "servo_model": {
+    "_doc": "Servo de referência para o render, pelas medidas de catálogo do Feetech STS3215 (a confirmar). Ainda não é o servo escolhido.",
+    "name": "Feetech STS3215 (referência)",
+    "length": 0.0452,
+    "width": 0.0247,
+    "height": 0.035,
+    "shaft_from_end": 0.0115,
+    "horn_radius": 0.0125,
+    "horn_thickness": 0.003,
+    "color": "#202328",
+    "horn_color": "#B9BEC5"
+  },
+  "moods": {
+    "_doc": "Expressões de referência: olhos (mesmos parâmetros do firmware), antenas [para trás, para fora] em graus, pescoço e cabeça [abaixar, inclinar] e cor da luz. Antenas para trás = alegria/surpresa; caídas para a frente = tristeza (estudos com orelhas de bicho em robôs).",
+    "neutra": {
+      "eye": {
+        "lid_top": 0.0,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.0
+      },
+      "antenna": [
+        0,
+        8
+      ],
+      "neck": 0,
+      "head": [
+        0,
+        0
+      ],
+      "led": "#40DCC8"
+    },
+    "feliz": {
+      "eye": {
+        "lid_top": 0.0,
+        "tilt": 0.0,
+        "lid_bottom": 0.5,
+        "scale": 1.05
+      },
+      "antenna": [
+        40,
+        22
+      ],
+      "neck": -6,
+      "head": [
+        -12,
+        0
+      ],
+      "led": "#FFC27A"
+    },
+    "curiosa": {
+      "eye": {
+        "lid_top": 0.1,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.1,
+        "asym": 0.25
+      },
+      "antenna": [
+        -10,
+        4
+      ],
+      "neck": 8,
+      "head": [
+        -4,
+        26
+      ],
+      "led": "#40DCC8"
+    },
+    "triste": {
+      "eye": {
+        "lid_top": 0.35,
+        "tilt": -0.6,
+        "lid_bottom": 0.0,
+        "scale": 0.95
+      },
+      "antenna": [
+        -40,
+        38
+      ],
+      "neck": 12,
+      "head": [
+        10,
+        0
+      ],
+      "led": "#5A8CFF"
+    },
+    "surpresa": {
+      "eye": {
+        "lid_top": 0.0,
+        "tilt": 0.0,
+        "lid_bottom": 0.0,
+        "scale": 1.25
+      },
+      "antenna": [
+        55,
+        4
+      ],
+      "neck": -12,
+      "head": [
+        -8,
+        0
+      ],
+      "led": "#FFFFFF"
+    }
+  }
+}

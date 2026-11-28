@@ -2,7 +2,7 @@
 
 Firmware do TFT redondo GC9A01 (240×240) num ESP32-S3, mais um simulador no Mac
 com **o mesmo código de desenho**. Protocolo MQTT em
-[docs/22-face-protocol.md](../../docs/22-face-protocol.md).
+[docs/protocolo-rosto.md](../../docs/protocolo-rosto.md).
 
 ```
 lib/face/          desenho e animação (estado + volume -> olhos e boca); sem tela nem rede

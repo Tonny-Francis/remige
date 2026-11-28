@@ -1,0 +1,116 @@
+{
+  "dentro": [
+    {
+      "peca": "falante_R",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "falante_L",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "amp",
+      "passa_mm": -1.5,
+      "ok": true
+    },
+    {
+      "peca": "bateria",
+      "passa_mm": -14.5,
+      "ok": true
+    },
+    {
+      "peca": "computador",
+      "passa_mm": -2.7,
+      "ok": true
+    },
+    {
+      "peca": "camera",
+      "passa_mm": 0.0,
+      "ok": true
+    },
+    {
+      "peca": "esp_rosto",
+      "passa_mm": -12.5,
+      "ok": true
+    },
+    {
+      "peca": "mic_R",
+      "passa_mm": -2.8,
+      "ok": true
+    },
+    {
+      "peca": "mic_L",
+      "passa_mm": -2.8,
+      "ok": true
+    },
+    {
+      "peca": "ant_R",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "ant_L",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "olho_R",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "olho_L",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "carrier",
+      "passa_mm": -20.5,
+      "ok": true
+    },
+    {
+      "peca": "carga",
+      "passa_mm": -5.0,
+      "ok": true
+    },
+    {
+      "peca": "servo_yaw",
+      "passa_mm": -0.5,
+      "ok": true
+    },
+    {
+      "peca": "servo_roll",
+      "passa_mm": -1.9,
+      "ok": true
+    },
+    {
+      "peca": "tof",
+      "passa_mm": -2.7,
+      "ok": true
+    }
+  ],
+  "colisoes": [],
+  "base": {
+    "barriga_sentada_m": 0.139,
+    "eixo_bobina_xy": [
+      0.0,
+      0.018
+    ],
+    "espaco_haste_raio_mm": 11.2,
+    "haste_raio_mm": 8.0,
+    "haste_ok": true,
+    "raio_max_topo_mm": 25.5,
+    "bobina_raio_mm": 22.0
+  },
+  "movimento": {
+    "faixas": {
+      "yaw": 25,
+      "roll_dentro": 10,
+      "roll_fora": 20
+    },
+    "colisoes": [],
+    "menor_folga_mm": 1.8
+  }
+}

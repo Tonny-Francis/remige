@@ -1,0 +1,13 @@
+{
+  "_doc": "Falas da animação de prova de conceito na sala (espanhol argentino, voz clonada da Valentina pelo OmniVoice local). Geradas por anim/gerar_falas.py em anim/audio/.",
+  "falas": [
+    {"id": "01_bom_dia", "texto": "Mmm... ¡buen día!"},
+    {"id": "02_hola", "texto": "¡Hola! ¿Cómo andás? Ya estoy cargada y lista para el día."},
+    {"id": "03_agenda", "texto": "Te cuento: hoy tenés clase de español a las tres de la tarde. Y no te olvides de la cuenta de la luz, que vence mañana."},
+    {"id": "04_curiosa", "texto": "¿Y eso? ¿Qué es eso que tenés ahí?"},
+    {"id": "05_feliz", "texto": "¡Ay, me encanta! Gracias."},
+    {"id": "06_bateria", "texto": "Uy... me estoy quedando sin batería."},
+    {"id": "07_vou_carregar", "texto": "Voy a cargar un ratito. Ya vuelvo, ¿dale?"},
+    {"id": "08_que_rico", "texto": "Ahh... qué rico."}
+  ]
+}
