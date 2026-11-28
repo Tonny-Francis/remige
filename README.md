@@ -30,13 +30,31 @@ com `FACE_ENABLED=true MQTT_HOST=localhost valentina voice`, ou publique na mão
 mosquitto_pub -t valentina/face/state -r -m '{"state":"thinking"}'
 ```
 
-Para ver todos os estados numa imagem só (`estados.bmp`):
+```bash
+mosquitto_pub -t valentina/face/mood -r -m '{"mood":"proud","intensity":0.8}'
+```
+
+Para ver tudo passando em loop (conversa, os 9 humores, fala preocupada, erro):
+
+```bash
+./demo.sh
+```
+
+Para ver todos os estados e humores em imagens (`estados.bmp` e `humores.bmp`):
 
 ```bash
 .pio/build/native/program --render /tmp
 ```
 
-Variáveis do simulador: `FACE_MQTT_HOST`, `FACE_MQTT_PORT`, `FACE_TOPIC`.
+Variáveis do simulador: `FACE_MQTT_HOST`, `FACE_MQTT_PORT`, `FACE_TOPIC` e
+`FACE_SIM_SCALE` (1 a 4, padrão 2).
+
+**Tamanho real:** a GC9A01 tem ~3,2 cm de diâmetro. A escala conta pixels físicos: com
+`FACE_SIM_SCALE=1`, cada pixel da GC9A01 é um pixel da tela do Mac, e numa tela Retina o
+círculo fica com ~2,7 cm, perto do real. O padrão (2) fica com o dobro, ~5,4 cm.
+
+A janela tem tamanho fixo de propósito: redimensionável, o macOS a encaixava como painel
+de meia tela.
 
 ## Placa
 

@@ -73,7 +73,7 @@ face::Face the_face;
 
 WiFiClient net;
 PubSubClient mqtt(net);
-String state_topic, level_topic, client_id;
+String state_topic, level_topic, mood_topic, client_id;
 uint32_t next_try_ms = 0;
 
 constexpr uint32_t kFrameMs = 33;  // ~30 fps; o SPI a 40 MHz leva ~23 ms por tela
@@ -83,6 +83,11 @@ void on_message(char* topic, byte* payload, unsigned int len) {
   const uint32_t now = millis();
   if (state_topic == topic) {
     the_face.on_state(face::parse_state((const char*)payload, len), now);
+  } else if (mood_topic == topic) {
+    face::Mood mood;
+    float intensity;
+    face::parse_mood((const char*)payload, len, &mood, &intensity);
+    the_face.on_mood(mood, intensity, now);
   } else if (level_topic == topic) {
     char buf[8] = {0};
     memcpy(buf, payload, len < 7 ? len : 7);
@@ -112,6 +117,7 @@ void keep_link(uint32_t now) {
   if (mqtt.connect(client_id.c_str(), user, pass)) {
     mqtt.subscribe(state_topic.c_str(), 1);
     mqtt.subscribe(level_topic.c_str(), 0);
+    mqtt.subscribe(mood_topic.c_str(), 1);
     Serial.println("mqtt conectado");
   } else {
     Serial.printf("mqtt falhou (%d)\n", mqtt.state());
@@ -137,6 +143,7 @@ void setup() {
   String prefix = FACE_TOPIC;
   state_topic = prefix + "/state";
   level_topic = prefix + "/level";
+  mood_topic = prefix + "/mood";
   client_id = "valentina-face-" + String((uint32_t)ESP.getEfuseMac(), HEX);
 
   WiFi.mode(WIFI_STA);

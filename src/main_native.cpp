@@ -6,6 +6,7 @@
 //
 // Broker: FACE_MQTT_HOST (padrão localhost), FACE_MQTT_PORT (1883),
 // FACE_TOPIC (valentina/face). Sem broker, o rosto dorme e tenta de novo.
+// FACE_SIM_SCALE (1 a 4, padrão 2) amplia a janela.
 #ifndef LGFX_USE_V1
 #define LGFX_USE_V1
 #endif
@@ -73,33 +74,32 @@ bool write_bmp(const std::string& path, lgfx::LGFX_Sprite& img) {
   return true;
 }
 
-// Uma folha 4x2: cada estado num instante representativo, mais a fala alta.
-int render_sheet(const std::string& dir) {
-  struct Tile { face::State s; uint8_t level; uint32_t at_ms; const char* label; };
-  const Tile tiles[] = {
-      {face::State::Idle, 0, 1200, "idle"},
-      {face::State::Awake, 0, 200, "awake"},
-      {face::State::Listening, 0, 900, "listening"},
-      {face::State::Thinking, 0, 700, "thinking"},
-      {face::State::Speaking, 60, 600, "speaking (baixo)"},
-      {face::State::Speaking, 230, 600, "speaking (alto)"},
-      {face::State::Error, 0, 900, "error"},
-      {face::State::Offline, 0, 900, "offline"},
-  };
+struct Tile {
+  face::State s;
+  face::Mood mood;
+  uint8_t level;
+  uint32_t at_ms;
+  const char* label;
+};
+
+// Folha com 4 colunas: cada quadro num instante representativo da animação.
+int render_tiles(const std::string& path, const Tile* tiles, int count) {
+  const int rows = (count + 3) / 4;
   lgfx::LGFX_Sprite sheet;
   sheet.setColorDepth(24);
-  if (!sheet.createSprite(4 * 240, 2 * 260)) return 2;
+  if (!sheet.createSprite(4 * 240, rows * 260)) return 2;
   sheet.fillScreen(lgfx::color888(24, 24, 28));
   lgfx::LGFX_Sprite tile(&sheet);
   tile.setColorDepth(16);
   tile.createSprite(240, 240);
 
-  int i = 0;
-  for (const auto& t : tiles) {
+  for (int i = 0; i < count; ++i) {
+    const Tile& t = tiles[i];
     face::Face f;
     f.begin(0, 7);
     f.on_link(true, 0);
     f.on_state(t.s, 0);
+    f.on_mood(t.mood, 1.0f, 0);
     // anda a animação em passos de 33 ms até o instante pedido
     for (uint32_t ms = 0; ms <= t.at_ms; ms += 33) {
       if (t.level) f.on_level(t.level, ms);
@@ -111,15 +111,46 @@ int render_sheet(const std::string& dir) {
     sheet.setTextColor(TFT_WHITE);
     sheet.setFont(&fonts::Font2);
     sheet.drawString(t.label, x + 8, y + 242);
-    ++i;
   }
-  std::string path = dir + "/estados.bmp";
   if (!write_bmp(path, sheet)) {
     std::fprintf(stderr, "não consegui gravar %s\n", path.c_str());
     return 1;
   }
   std::printf("%s\n", path.c_str());
   return 0;
+}
+
+int render_sheet(const std::string& dir) {
+  using face::Mood;
+  using face::State;
+  const Tile states[] = {
+      {State::Idle, Mood::Neutral, 0, 1200, "idle"},
+      {State::Awake, Mood::Neutral, 0, 200, "awake"},
+      {State::Listening, Mood::Neutral, 0, 900, "listening"},
+      {State::Thinking, Mood::Neutral, 0, 700, "thinking"},
+      {State::Speaking, Mood::Neutral, 60, 600, "speaking (baixo)"},
+      {State::Speaking, Mood::Neutral, 230, 600, "speaking (alto)"},
+      {State::Error, Mood::Neutral, 0, 900, "error"},
+      {State::Offline, Mood::Neutral, 0, 900, "offline"},
+  };
+  // Humores em repouso (a boca é do humor) e dois combinados com a fala.
+  const Tile moods[] = {
+      {State::Idle, Mood::Neutral, 0, 1500, "neutral"},
+      {State::Idle, Mood::Happy, 0, 1500, "happy"},
+      {State::Idle, Mood::Sad, 0, 1500, "sad"},
+      {State::Idle, Mood::Surprised, 0, 1500, "surprised"},
+      {State::Idle, Mood::Angry, 0, 1500, "angry"},
+      {State::Idle, Mood::Curious, 0, 1500, "curious"},
+      {State::Idle, Mood::Proud, 0, 1500, "proud"},
+      {State::Idle, Mood::Worried, 0, 1500, "worried"},
+      {State::Idle, Mood::Sleepy, 0, 1500, "sleepy"},
+      {State::Speaking, Mood::Happy, 200, 1500, "speaking + happy"},
+      {State::Speaking, Mood::Sad, 120, 1500, "speaking + sad"},
+      {State::Listening, Mood::Worried, 0, 1500, "listening + worried"},
+  };
+  int rc = render_tiles(dir + "/estados.bmp", states, 8);
+  if (rc) return rc;
+  return render_tiles(dir + "/humores.bmp", moods, 12);
 }
 
 // --- MQTT (thread do libmosquitto -> frame) ---------------------------------
@@ -130,16 +161,20 @@ struct Inbox {
   face::State state = face::State::Idle;
   bool has_level = false;
   uint8_t level = 0;
+  bool has_mood = false;
+  face::Mood mood = face::Mood::Neutral;
+  float intensity = 1;
 };
 
 Inbox inbox;
 std::atomic<bool> link_up{false};
-std::string state_topic, level_topic;
+std::string state_topic, level_topic, mood_topic;
 
 void on_connect(mosquitto* m, void*, int rc) {
   if (rc != 0) return;
   mosquitto_subscribe(m, nullptr, state_topic.c_str(), 1);
   mosquitto_subscribe(m, nullptr, level_topic.c_str(), 0);
+  mosquitto_subscribe(m, nullptr, mood_topic.c_str(), 1);
   link_up = true;
   std::printf("mqtt conectado\n");
   std::fflush(stdout);
@@ -156,6 +191,9 @@ void on_message(mosquitto*, void*, const mosquitto_message* msg) {
   if (state_topic == msg->topic) {
     inbox.state = face::parse_state(p, (size_t)msg->payloadlen);
     inbox.has_state = true;
+  } else if (mood_topic == msg->topic) {
+    face::parse_mood(p, (size_t)msg->payloadlen, &inbox.mood, &inbox.intensity);
+    inbox.has_mood = true;
   } else if (level_topic == msg->topic) {
     char buf[8] = {0};
     memcpy(buf, p, msg->payloadlen < 7 ? msg->payloadlen : 7);
@@ -169,6 +207,7 @@ mosquitto* start_mqtt() {
   const std::string prefix = env_or("FACE_TOPIC", "valentina/face");
   state_topic = prefix + "/state";
   level_topic = prefix + "/level";
+  mood_topic = prefix + "/mood";
   const char* host = env_or("FACE_MQTT_HOST", "localhost");
   int port = std::atoi(env_or("FACE_MQTT_PORT", "1883"));
 
@@ -185,7 +224,37 @@ mosquitto* start_mqtt() {
   return m;
 }
 
-LGFX lcd(240, 240, 2);
+// Ampliação da janela, em pixels físicos por pixel da GC9A01 (1 a 4).
+int sim_scale() {
+  int v = std::atoi(env_or("FACE_SIM_SCALE", "2"));
+  return v < 1 ? 1 : (v > 4 ? 4 : v);
+}
+
+// O macOS encaixa janelas redimensionáveis como painel (meia tela). O LovyanGFX
+// cria a janela redimensionável; aqui ela vira fixa, no tamanho da escala, no
+// centro da tela. Escala 1 = um pixel físico por pixel da GC9A01 (numa tela
+// Retina, ~2,7 cm: perto dos ~3,2 cm reais); 2 = o dobro.
+//
+// Só pode rodar na thread principal (o AppKit derruba o app se não for).
+// Devolve true quando a janela já existe e foi ajustada.
+bool fix_window(int scale) {
+  SDL_Window* w = nullptr;
+  for (Uint32 id = 1; id < 8 && !w; ++id) w = SDL_GetWindowFromID(id);
+  if (!w || !SDL_GetRenderer(w)) return false;
+  int pw, ph, dw, dh;
+  SDL_GetWindowSize(w, &pw, &ph);
+  SDL_GetRendererOutputSize(SDL_GetRenderer(w), &dw, &dh);
+  const float density = pw > 0 ? (float)dw / pw : 1.0f;  // 2 em tela Retina
+  const int side = (int)(240 * scale / density);
+  SDL_SetWindowResizable(w, SDL_FALSE);
+  SDL_SetWindowSize(w, side, side);
+  SDL_SetWindowPosition(w, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+  std::printf("janela %dx%d pontos (escala %d, densidade %.0fx)\n", side, side, scale, density);
+  std::fflush(stdout);
+  return true;
+}
+
+LGFX lcd(240, 240, sim_scale());
 lgfx::LGFX_Sprite frame(&lcd);
 face::Face the_face;
 
@@ -214,6 +283,12 @@ int user_func(bool* running) {
         the_face.on_state(inbox.state, t);
         inbox.has_state = false;
       }
+      if (inbox.has_mood) {
+        std::printf("humor: %s (%.2f)\n", face::mood_name(inbox.mood), inbox.intensity);
+        std::fflush(stdout);
+        the_face.on_mood(inbox.mood, inbox.intensity, t);
+        inbox.has_mood = false;
+      }
       if (inbox.has_level) {
         ++levels_seen;
         the_face.on_level(inbox.level, t);
@@ -239,5 +314,25 @@ int user_func(bool* running) {
 
 int main(int argc, char** argv) {
   if (argc >= 3 && std::strcmp(argv[1], "--render") == 0) return render_sheet(argv[2]);
-  return lgfx::Panel_sdl::main(user_func);
+  // Como Panel_sdl::main, mas ajustando a janela aqui, na thread principal.
+  if (lgfx::Panel_sdl::setup() != 0) return 1;
+  bool running = true;
+  SDL_Thread* thread = SDL_CreateThread((SDL_ThreadFunction)user_func, "face", &running);
+  bool fixed = false;
+  uint32_t check_at = 0;
+  while (lgfx::Panel_sdl::loop() == 0) {
+    if (!fixed && (fixed = fix_window(sim_scale()))) check_at = now_ms() + 1500;
+    if (check_at && now_ms() >= check_at) {  // o macOS não pode ter mexido nela
+      check_at = 0;
+      int w = 0, h = 0;
+      if (SDL_Window* win = SDL_GetWindowFromID(1) ?: SDL_GetWindowFromID(2)) {
+        SDL_GetWindowSize(win, &w, &h);
+      }
+      std::printf("janela confirmada: %dx%d pontos\n", w, h);
+      std::fflush(stdout);
+    }
+  }
+  running = false;
+  SDL_WaitThread(thread, nullptr);
+  return lgfx::Panel_sdl::close();
 }
