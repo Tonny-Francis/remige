@@ -1,5 +1,11 @@
-// Rosto da Valentina no ESP32-S3 + GC9A01 (240x240, SPI).
-// Protocolo: docs/22-face-protocol.md. Desenho: lib/face (o mesmo do simulador).
+// Cabeça do Rémige no ESP32-S3: olhos em GC9A01 (240x240, SPI) e servos da cabeça.
+// Protocolo: docs/protocolo-rosto.md. Desenho e pose: lib/face (o mesmo do simulador).
+//
+// FACE_EYES 1: uma tela com os dois olhos e a boca.
+// FACE_EYES 2: uma tela por olho, no mesmo SPI. Na inicialização as duas telas
+//   recebem os mesmos comandos (os dois CS em baixo); depois cada frame seleciona
+//   uma tela de cada vez.
+// FACE_SERVOS 1: a pose do rosto vira posição dos servos, 50 vezes por segundo.
 #include <Arduino.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
@@ -16,7 +22,16 @@
 #include "face_config.example.h"
 #endif
 
+#ifndef FACE_EYES
+#define FACE_EYES 1
+#endif
+#ifndef FACE_SERVOS
+#define FACE_SERVOS 0
+#endif
+
 #include "face.h"
+#include "head_joints.h"
+#include "servo_bus.h"
 
 namespace {
 
@@ -45,7 +60,8 @@ class FaceDisplay : public lgfx::LGFX_Device {
     }
     {
       auto cfg = panel_.config();
-      cfg.pin_cs = FACE_PIN_CS;
+      // Com duas telas, quem mexe nos CS é o loop (select_eye).
+      cfg.pin_cs = FACE_EYES == 2 ? -1 : FACE_PIN_CS;
       cfg.pin_rst = FACE_PIN_RST;
       cfg.pin_busy = -1;
       cfg.panel_width = 240;
@@ -73,26 +89,70 @@ face::Face the_face;
 
 WiFiClient net;
 PubSubClient mqtt(net);
-String state_topic, level_topic, mood_topic, client_id;
+String state_topic, level_topic, mood_topic, gesture_topic, look_topic, client_id;
 uint32_t next_try_ms = 0;
 
-constexpr uint32_t kFrameMs = 33;  // ~30 fps; o SPI a 40 MHz leva ~23 ms por tela
+constexpr uint32_t kFrameMs = 33;  // ~30 fps; cada tela leva ~23 ms a 40 MHz, então com 2 telas fica ~20 fps
+constexpr uint32_t kServoMs = 20;  // 50 Hz
 constexpr uint32_t kRetryMs = 3000;
+
+#if FACE_EYES == 2
+// side -1 = esquerdo, +1 = direito, 0 = os dois (inicialização)
+void select_eye(int side) {
+  digitalWrite(FACE_PIN_CS, side <= 0 ? LOW : HIGH);
+  digitalWrite(FACE_PIN_CS2, side >= 0 ? LOW : HIGH);
+}
+#endif
+
+#if FACE_SERVOS
+HardwareSerial& bus = Serial1;
+
+void bus_send(const uint8_t* data, size_t n) {
+  if (!n) return;
+  digitalWrite(PLACA_SERVO_DIR, HIGH);  // transmite
+  bus.write(data, n);
+  bus.flush();
+  digitalWrite(PLACA_SERVO_DIR, LOW);   // volta a ouvir
+}
+
+void servos_begin() {
+  pinMode(PLACA_SERVO_DIR, OUTPUT);
+  digitalWrite(PLACA_SERVO_DIR, LOW);
+  bus.begin(FACE_SERVO_BAUD, SERIAL_8N1, PLACA_SERVO_RX, PLACA_SERVO_TX);
+  uint8_t buf[16];
+  for (const auto& j : servo::kSts) bus_send(buf, servo::write_torque(buf, sizeof buf, j.id, true));
+  for (const auto& j : servo::kScs) bus_send(buf, servo::write_torque(buf, sizeof buf, j.id, true));
+}
+
+void servos_update(const face::Pose& p) {
+  uint8_t buf[64];
+  const float sts[] = {p.neck, p.pitch, p.yaw};
+  const float scs[] = {p.roll, p.ant_l, p.ant_r};
+  bus_send(buf, servo::sync_goal(buf, sizeof buf, servo::kSts, sts, 3, 0));
+  bus_send(buf, servo::sync_goal(buf, sizeof buf, servo::kScs, scs, 3, 0));
+}
+#endif
 
 void on_message(char* topic, byte* payload, unsigned int len) {
   const uint32_t now = millis();
+  const char* p = (const char*)payload;
   if (state_topic == topic) {
-    the_face.on_state(face::parse_state((const char*)payload, len), now);
+    the_face.on_state(face::parse_state(p, len), now);
   } else if (mood_topic == topic) {
     face::Mood mood;
     float intensity;
-    face::parse_mood((const char*)payload, len, &mood, &intensity);
+    face::parse_mood(p, len, &mood, &intensity);
     the_face.on_mood(mood, intensity, now);
   } else if (level_topic == topic) {
     char buf[8] = {0};
     memcpy(buf, payload, len < 7 ? len : 7);
     int v = atoi(buf);
     the_face.on_level((uint8_t)constrain(v, 0, 255), now);
+  } else if (gesture_topic == topic) {
+    the_face.on_gesture(face::parse_gesture(p, len), now);
+  } else if (look_topic == topic) {
+    float yaw, pitch, seconds;
+    if (face::parse_look(p, len, &yaw, &pitch, &seconds)) the_face.on_look(yaw, pitch, seconds, now);
   }
 }
 
@@ -118,6 +178,8 @@ void keep_link(uint32_t now) {
     mqtt.subscribe(state_topic.c_str(), 1);
     mqtt.subscribe(level_topic.c_str(), 0);
     mqtt.subscribe(mood_topic.c_str(), 1);
+    mqtt.subscribe(gesture_topic.c_str(), 0);
+    mqtt.subscribe(look_topic.c_str(), 0);
     Serial.println("mqtt conectado");
   } else {
     Serial.printf("mqtt falhou (%d)\n", mqtt.state());
@@ -128,6 +190,11 @@ void keep_link(uint32_t now) {
 
 void setup() {
   Serial.begin(115200);
+#if FACE_EYES == 2
+  pinMode(FACE_PIN_CS, OUTPUT);
+  pinMode(FACE_PIN_CS2, OUTPUT);
+  select_eye(0);  // as duas telas ouvem a inicialização
+#endif
   lcd.init();
   lcd.setBrightness(FACE_BRIGHTNESS);
   lcd.fillScreen(TFT_BLACK);
@@ -144,6 +211,8 @@ void setup() {
   state_topic = prefix + "/state";
   level_topic = prefix + "/level";
   mood_topic = prefix + "/mood";
+  gesture_topic = prefix + "/gesture";
+  look_topic = prefix + "/look";
   client_id = "valentina-face-" + String((uint32_t)ESP.getEfuseMac(), HEX);
 
   WiFi.mode(WIFI_STA);
@@ -153,18 +222,37 @@ void setup() {
   mqtt.setKeepAlive(15);
 
   the_face.begin(millis(), esp_random());
+#if FACE_SERVOS
+  servos_begin();
+#endif
 }
 
 void loop() {
-  static uint32_t last_frame = 0;
+  static uint32_t last_frame = 0, last_servo = 0;
   const uint32_t now = millis();
   keep_link(now);
   the_face.on_link(WiFi.status() == WL_CONNECTED && mqtt.connected(), now);
 
   if (now - last_frame >= kFrameMs) {
     last_frame = now;
+#if FACE_EYES == 2
+    the_face.tick(now);
+    for (int side = -1; side <= 1; side += 2) {
+      the_face.render_eye(frame, side, now);
+      select_eye(side);
+      frame.pushSprite(0, 0);
+      lcd.waitDMA();  // a tela precisa receber tudo antes de trocar o CS
+    }
+#else
     the_face.render(frame, now);
     frame.pushSprite(0, 0);
+#endif
   }
+#if FACE_SERVOS
+  if (now - last_servo >= kServoMs) {
+    last_servo = now;
+    servos_update(the_face.pose());
+  }
+#endif
   delay(1);
 }

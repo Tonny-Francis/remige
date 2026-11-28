@@ -32,6 +32,11 @@ FACE_TOPIC=valentina/face     # padrão
 | `valentina/face/state` | `{"state": "<estado>"}` | 1 | sim | a cada mudança de estado |
 | `valentina/face/mood` | `{"mood": "<humor>", "intensity": 0.7}` | 1 | sim | a cada mudança de humor |
 | `valentina/face/level` | `"0"` a `"255"` (texto) | 0 | não | ~25 Hz durante a fala |
+| `valentina/face/gesture` | `{"gesture": "nod"}` | 1 | não | um gesto de cabeça (só com corpo) |
+| `valentina/face/look` | `{"yaw": 20, "pitch": -5, "seconds": 3}` | 0 | não | olhar para um ponto (só com corpo) |
+
+`gesture` e `look` são para o corpo (Rémige), que tem pescoço; o rosto de uma tela
+ignora os dois. Veja "Cabeça" abaixo.
 
 ### Estados
 
@@ -102,9 +107,37 @@ interpola os números em vez de trocar imagens.
 
 ## Firmware
 
-Em [firmware/face/](../firmware/face/README.md): PlatformIO, LovyanGFX e PubSubClient no
+No repositório do corpo, [Rémige](https://github.com/Tonny-Francis/remige/tree/main/firmware/face): PlatformIO, LovyanGFX e PubSubClient no
 ESP32-S3, e um simulador no Mac com o mesmo código de desenho (janela SDL ouvindo
 o MQTT). Sem `level` por 300 ms, a boca fecha; sem Wi-Fi ou broker, o rosto dorme.
 
 O laço de voz usa keepalive de 10 s: se a rede cair sem fechar a conexão, o broker
 dispara o Last Will em ~15 s.
+
+## Cabeça (Rémige)
+
+No corpo, o mesmo firmware desenha um olho grande em cada tela redonda e move a
+cabeça. A pose sai do estado, do humor e do olhar, no próprio ESP32, como os olhos;
+a Valentina só pede gestos e, quando souber onde a pessoa está, um ponto para olhar.
+
+| Junta | Servo | Vem de |
+|---|---|---|
+| pescoço (inclinar para a frente) | STS3215 | inclina para quem fala ao ouvir; cai ao dormir |
+| acenar (olhar para cima/baixo) | STS3215 | o olhar vertical; acenos pequenos no ritmo da voz |
+| girar | STS3215 | o olhar horizontal (o olhar à toa vira cabeça olhando em volta) |
+| inclinar de lado | SCS0009 | curiosa inclina, preocupada e triste inclinam para o outro lado |
+| antenas | 2 × SCS0009 | feliz e surpresa em pé, triste e com sono caídas, curiosa uma só |
+
+| `gesture` | Movimento | A Valentina usa quando |
+|---|---|---|
+| `nod` | acena que sim (~1,2 s) | cumprimenta ao começar e na despedida |
+| `shake` | balança que não | o turno falhou |
+| `tilt` | inclina de lado e volta | ouviu outra voz na sala |
+
+`look`: `yaw` + = para a direita dela, `pitch` + = para cima, em graus (até ±30 e
+±20); depois de `seconds` (padrão 3, até 30), a cabeça volta ao olhar do estado.
+Gesto ou campo desconhecido é ignorado.
+
+O código da cabeça fica no repositório do corpo,
+[Rémige](https://github.com/Tonny-Francis/remige/tree/main/firmware/face).
+

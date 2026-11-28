@@ -43,6 +43,64 @@ void mask_round(lgfx::LovyanGFX& gfx, int x0 = 0, int y0 = 0) {
   gfx.fillArc(x0 + 120, y0 + 120, 175, 120, 0, 360, lgfx::color888(40, 40, 46));
 }
 
+// Modo do robô: as duas telas lado a lado e, embaixo, a cabeça vista de frente com a
+// pose que vai para os servos (pescoço, acenar, girar, inclinar e antenas).
+constexpr int kCanvasW = 480, kCanvasH = 420;
+
+void draw_pose(lgfx::LovyanGFX& g, const face::Pose& p, int x0, int y0) {
+  const uint32_t bg = lgfx::color888(24, 24, 28), ink = lgfx::color888(225, 160, 110);
+  const uint32_t dim = lgfx::color888(110, 110, 120);
+  g.fillRect(x0, y0, kCanvasW, kCanvasH - y0, bg);
+  // cabeça de frente: girar desloca, acenar sobe/desce, inclinar gira o retângulo
+  const float cx = x0 + 150 + p.yaw * 2.2f, cy = y0 + 92 - p.pitch * 1.6f + p.neck * 1.2f;
+  const float a = p.roll * 3.14159f / 180.0f, ca = cosf(a), sa = sinf(a);
+  auto rot = [&](float x, float y, int* ox, int* oy) {
+    *ox = (int)(cx + x * ca - y * sa);
+    *oy = (int)(cy + x * sa + y * ca);
+  };
+  const float hw = 62, hh = 44;
+  int px[4], py[4];
+  const float corners[4][2] = {{-hw, -hh}, {hw, -hh}, {hw, hh}, {-hw, hh}};
+  for (int i = 0; i < 4; ++i) rot(corners[i][0], corners[i][1], &px[i], &py[i]);
+  g.drawLine(x0 + 150, y0 + 170, (int)cx, (int)(cy + hh), dim);  // pescoço
+  g.fillTriangle(px[0], py[0], px[1], py[1], px[2], py[2], ink);
+  g.fillTriangle(px[0], py[0], px[2], py[2], px[3], py[3], ink);
+  for (int side = -1; side <= 1; side += 2) {  // olhos e antenas
+    int ex, ey;
+    rot(side * 26.0f, -2.0f, &ex, &ey);
+    g.fillCircle(ex, ey, 15, lgfx::color888(20, 20, 24));
+    // + = em pé (quase vertical); - = caída para fora. 0° fica levemente aberta.
+    const float ang = (side < 0 ? p.ant_l : p.ant_r);
+    float out = 20.0f - ang * 0.9f;
+    out = out < 0 ? 0 : (out > 100 ? 100 : out);
+    const float o = out * 3.14159f / 180.0f;
+    int bx, by, tx, ty;
+    rot(side * 20.0f, -hh, &bx, &by);
+    rot(side * (20.0f + 34.0f * sinf(o)), -hh - 34.0f * cosf(o), &tx, &ty);
+    g.drawLine(bx, by, tx, ty, ink);
+    g.fillCircle(tx, ty, 4, ink);
+  }
+  g.setTextColor(lgfx::color888(200, 200, 210));
+  g.setFont(&fonts::Font2);
+  char buf[64];
+  const char* names[] = {"pescoco", "acenar", "girar", "inclinar", "antena E", "antena D"};
+  const float vals[] = {p.neck, p.pitch, p.yaw, p.roll, p.ant_l, p.ant_r};
+  for (int i = 0; i < 6; ++i) {
+    std::snprintf(buf, sizeof(buf), "%-9s %+5.0f", names[i], vals[i]);
+    g.drawString(buf, x0 + 300, y0 + 22 + i * 22);
+  }
+}
+
+// Desenha um frame do modo do robô no canvas (a animação já foi avançada com tick).
+void compose(lgfx::LGFX_Sprite& canvas, lgfx::LGFX_Sprite& eye, face::Face& f, uint32_t t) {
+  for (int side = -1; side <= 1; side += 2) {
+    f.render_eye(eye, side, t);
+    mask_round(eye);
+    eye.pushSprite(&canvas, side < 0 ? 0 : 240, 0);
+  }
+  draw_pose(canvas, f.pose(), 0, 240);
+}
+
 bool write_bmp(const std::string& path, lgfx::LGFX_Sprite& img) {
   const int w = img.width(), h = img.height();
   const int row = (w * 3 + 3) & ~3;
@@ -120,6 +178,55 @@ int render_tiles(const std::string& path, const Tile* tiles, int count) {
   return 0;
 }
 
+// Folha do modo do robô: cada quadro é a cabeça inteira (2 olhos + pose).
+int render_robot(const std::string& path) {
+  using face::Mood;
+  using face::State;
+  struct Shot { State s; Mood m; face::Gesture g; uint32_t at; const char* label; };
+  const Shot shots[] = {
+      {State::Idle, Mood::Neutral, face::Gesture::None, 1500, "parada"},
+      {State::Listening, Mood::Neutral, face::Gesture::None, 1500, "ouvindo"},
+      {State::Thinking, Mood::Neutral, face::Gesture::None, 1500, "pensando"},
+      {State::Idle, Mood::Happy, face::Gesture::None, 1500, "feliz"},
+      {State::Idle, Mood::Curious, face::Gesture::None, 1500, "curiosa"},
+      {State::Idle, Mood::Sad, face::Gesture::None, 1500, "triste"},
+      {State::Idle, Mood::Neutral, face::Gesture::Nod, 330, "acenando que sim"},
+      {State::Offline, Mood::Neutral, face::Gesture::None, 1500, "dormindo"},
+  };
+  const int n = sizeof(shots) / sizeof(shots[0]);
+  const int cols = 2, tw = kCanvasW / 2, th = kCanvasH / 2;
+  lgfx::LGFX_Sprite sheet;
+  sheet.setColorDepth(24);
+  if (!sheet.createSprite(cols * tw, ((n + cols - 1) / cols) * (th + 20))) return 2;
+  sheet.fillScreen(lgfx::color888(24, 24, 28));
+  lgfx::LGFX_Sprite canvas(&sheet), eye(&canvas), small(&sheet);
+  canvas.setColorDepth(16);
+  canvas.createSprite(kCanvasW, kCanvasH);
+  eye.setColorDepth(16);
+  eye.createSprite(240, 240);
+  for (int i = 0; i < n; ++i) {
+    face::Face f;
+    f.begin(0, 7);
+    f.on_link(shots[i].s != State::Offline, 0);
+    f.on_state(shots[i].s, 0);
+    f.on_mood(shots[i].m, 1.0f, 0);
+    uint32_t g_at = shots[i].g == face::Gesture::None ? 0 : 1000;
+    for (uint32_t ms = 0; ms <= shots[i].at + g_at; ms += 33) {
+      if (g_at && ms == 990) f.on_gesture(shots[i].g, ms);
+      f.tick(ms);
+    }
+    compose(canvas, eye, f, shots[i].at + g_at);
+    const int x = (i % cols) * tw, y = (i / cols) * (th + 20);
+    canvas.pushRotateZoom(&sheet, x + tw / 2, y + th / 2, 0, 0.5f, 0.5f);
+    sheet.setTextColor(TFT_WHITE);
+    sheet.setFont(&fonts::Font2);
+    sheet.drawString(shots[i].label, x + 8, y + th + 2);
+  }
+  if (!write_bmp(path, sheet)) return 1;
+  std::printf("%s\n", path.c_str());
+  return 0;
+}
+
 int render_sheet(const std::string& dir) {
   using face::Mood;
   using face::State;
@@ -150,7 +257,9 @@ int render_sheet(const std::string& dir) {
   };
   int rc = render_tiles(dir + "/estados.bmp", states, 8);
   if (rc) return rc;
-  return render_tiles(dir + "/humores.bmp", moods, 12);
+  rc = render_tiles(dir + "/humores.bmp", moods, 12);
+  if (rc) return rc;
+  return render_robot(dir + "/cabeca.bmp");
 }
 
 // --- MQTT (thread do libmosquitto -> frame) ---------------------------------
@@ -164,17 +273,23 @@ struct Inbox {
   bool has_mood = false;
   face::Mood mood = face::Mood::Neutral;
   float intensity = 1;
+  bool has_gesture = false;
+  face::Gesture gesture = face::Gesture::None;
+  bool has_look = false;
+  float yaw = 0, pitch = 0, seconds = 3;
 };
 
 Inbox inbox;
 std::atomic<bool> link_up{false};
-std::string state_topic, level_topic, mood_topic;
+std::string state_topic, level_topic, mood_topic, gesture_topic, look_topic;
 
 void on_connect(mosquitto* m, void*, int rc) {
   if (rc != 0) return;
   mosquitto_subscribe(m, nullptr, state_topic.c_str(), 1);
   mosquitto_subscribe(m, nullptr, level_topic.c_str(), 0);
   mosquitto_subscribe(m, nullptr, mood_topic.c_str(), 1);
+  mosquitto_subscribe(m, nullptr, gesture_topic.c_str(), 0);
+  mosquitto_subscribe(m, nullptr, look_topic.c_str(), 0);
   link_up = true;
   std::printf("mqtt conectado\n");
   std::fflush(stdout);
@@ -194,6 +309,11 @@ void on_message(mosquitto*, void*, const mosquitto_message* msg) {
   } else if (mood_topic == msg->topic) {
     face::parse_mood(p, (size_t)msg->payloadlen, &inbox.mood, &inbox.intensity);
     inbox.has_mood = true;
+  } else if (gesture_topic == msg->topic) {
+    inbox.gesture = face::parse_gesture(p, (size_t)msg->payloadlen);
+    inbox.has_gesture = true;
+  } else if (look_topic == msg->topic) {
+    inbox.has_look = face::parse_look(p, (size_t)msg->payloadlen, &inbox.yaw, &inbox.pitch, &inbox.seconds);
   } else if (level_topic == msg->topic) {
     char buf[8] = {0};
     memcpy(buf, p, msg->payloadlen < 7 ? msg->payloadlen : 7);
@@ -208,6 +328,8 @@ mosquitto* start_mqtt() {
   state_topic = prefix + "/state";
   level_topic = prefix + "/level";
   mood_topic = prefix + "/mood";
+  gesture_topic = prefix + "/gesture";
+  look_topic = prefix + "/look";
   const char* host = env_or("FACE_MQTT_HOST", "localhost");
   int port = std::atoi(env_or("FACE_MQTT_PORT", "1883"));
 
@@ -223,6 +345,12 @@ mosquitto* start_mqtt() {
   mosquitto_loop_start(m);
   return m;
 }
+
+// FACE_SIM_EYES=1: uma tela com os dois olhos e a boca; 2 (padrão): a cabeça do
+// Rémige, um olho por tela e a pose dos servos embaixo.
+bool robot_mode() { return std::atoi(env_or("FACE_SIM_EYES", "2")) != 1; }
+int sim_w() { return robot_mode() ? kCanvasW : 240; }
+int sim_h() { return robot_mode() ? kCanvasH : 240; }
 
 // Ampliação da janela, em pixels físicos por pixel da GC9A01 (1 a 4).
 int sim_scale() {
@@ -245,26 +373,29 @@ bool fix_window(int scale) {
   SDL_GetWindowSize(w, &pw, &ph);
   SDL_GetRendererOutputSize(SDL_GetRenderer(w), &dw, &dh);
   const float density = pw > 0 ? (float)dw / pw : 1.0f;  // 2 em tela Retina
-  const int side = (int)(240 * scale / density);
+  const int ww = (int)(sim_w() * scale / density), wh = (int)(sim_h() * scale / density);
   SDL_SetWindowResizable(w, SDL_FALSE);
-  SDL_SetWindowSize(w, side, side);
+  SDL_SetWindowSize(w, ww, wh);
   SDL_SetWindowPosition(w, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-  std::printf("janela %dx%d pontos (escala %d, densidade %.0fx)\n", side, side, scale, density);
+  std::printf("janela %dx%d pontos (escala %d, densidade %.0fx)\n", ww, wh, scale, density);
   std::fflush(stdout);
   return true;
 }
 
-LGFX lcd(240, 240, sim_scale());
+LGFX lcd(sim_w(), sim_h(), sim_scale());
 lgfx::LGFX_Sprite frame(&lcd);
+lgfx::LGFX_Sprite eye_sprite(&frame);
 face::Face the_face;
 
 }  // namespace
 
 int user_func(bool* running) {
   lcd.init();
-  if (auto* p = (lgfx::Panel_sdl*)lcd.getPanel()) p->setWindowTitle("Valentina - rosto");
+  if (auto* p = (lgfx::Panel_sdl*)lcd.getPanel()) p->setWindowTitle("Remige - cabeca");
   frame.setColorDepth(16);
-  frame.createSprite(240, 240);
+  frame.createSprite(sim_w(), sim_h());
+  eye_sprite.setColorDepth(16);
+  eye_sprite.createSprite(240, 240);
   the_face.begin(now_ms(), (uint32_t)time(nullptr));
   mosquitto* m = start_mqtt();
   unsigned levels_seen = 0;
@@ -289,6 +420,18 @@ int user_func(bool* running) {
         the_face.on_mood(inbox.mood, inbox.intensity, t);
         inbox.has_mood = false;
       }
+      if (inbox.has_gesture) {
+        std::printf("gesto: %s\n", face::gesture_name(inbox.gesture));
+        std::fflush(stdout);
+        the_face.on_gesture(inbox.gesture, t);
+        inbox.has_gesture = false;
+      }
+      if (inbox.has_look) {
+        std::printf("olhar: girar %.0f, acenar %.0f por %.1f s\n", inbox.yaw, inbox.pitch, inbox.seconds);
+        std::fflush(stdout);
+        the_face.on_look(inbox.yaw, inbox.pitch, inbox.seconds, t);
+        inbox.has_look = false;
+      }
       if (inbox.has_level) {
         ++levels_seen;
         the_face.on_level(inbox.level, t);
@@ -301,8 +444,13 @@ int user_func(bool* running) {
       levels_seen = 0;
       next_report = t + 1000;
     }
-    the_face.render(frame, t);
-    mask_round(frame);
+    if (robot_mode()) {
+      the_face.tick(t);
+      compose(frame, eye_sprite, the_face, t);
+    } else {
+      the_face.render(frame, t);
+      mask_round(frame);
+    }
     frame.pushSprite(0, 0);
     std::this_thread::sleep_for(std::chrono::milliseconds(16));
   }

@@ -37,6 +37,26 @@ const char* state_name(State s);
 void parse_mood(const char* payload, size_t len, Mood* mood, float* intensity);
 const char* mood_name(Mood m);
 
+// Gesto de cabeça pedido pela Valentina (valentina/face/gesture): acenar que sim,
+// balançar que não, inclinar de lado. Dura ~1,2 s e se soma à pose do momento.
+enum class Gesture : uint8_t { None, Nod, Shake, Tilt };
+
+// `{"gesture": "nod"}` -> Gesture. Desconhecido vira None.
+Gesture parse_gesture(const char* payload, size_t len);
+const char* gesture_name(Gesture g);
+
+// `{"yaw": 20, "pitch": -5, "seconds": 3}` -> para onde olhar (graus) e por quanto tempo.
+// yaw + = para a direita dela; pitch + = para cima. Sem `seconds`, 3 s.
+bool parse_look(const char* payload, size_t len, float* yaw, float* pitch, float* seconds);
+
+// Pose da cabeça em graus, para os servos. 0 = parada olhando em frente.
+//   neck: base do pescoço (+ inclina para a frente)    pitch: acenar (+ olha para cima)
+//   yaw: girar (+ para a direita dela)                   roll: inclinar (+ orelha direita desce)
+//   ant_l, ant_r: antenas (+ para trás/em pé, - caídas para a frente)
+struct Pose {
+  float neck, pitch, yaw, roll, ant_l, ant_r;
+};
+
 // Parâmetros de um olhar. Todos interpoláveis.
 struct Look {
   float lid_top;     // fração do olho coberta pela pálpebra de cima (0..1)
@@ -62,8 +82,21 @@ class Face {
   // Sem broker ou sem Wi-Fi: o rosto dorme até a conexão voltar.
   void on_link(bool up, uint32_t now_ms);
 
-  // Avança a animação e desenha um frame inteiro (240x240) em `gfx`.
+  void on_gesture(Gesture g, uint32_t now_ms);
+  // Olhar para (yaw, pitch) graus por `seconds`; depois volta ao olhar do estado.
+  void on_look(float yaw, float pitch, float seconds, uint32_t now_ms);
+
+  // Modo de uma tela: avança a animação e desenha os dois olhos e a boca (240x240).
   void render(lgfx::LovyanGFX& gfx, uint32_t now_ms);
+
+  // Modo do robô (uma tela redonda por olho): `tick` avança a animação uma vez por
+  // frame, depois `render_eye` desenha cada olho grande na sua tela. A boca vira a
+  // faixa de luz (level()).
+  void tick(uint32_t now_ms);
+  void render_eye(lgfx::LovyanGFX& gfx, int side, uint32_t now_ms);  // side -1 = esquerdo
+
+  const Pose& pose() const { return pose_; }
+  float level() const { return level_; }
 
   State state() const { return state_; }
   Mood mood() const { return mood_; }
@@ -72,8 +105,11 @@ class Face {
  private:
   float rnd();  // [0, 1), determinístico pela semente
   void update(uint32_t now_ms, float dt);
-  void draw_eye(lgfx::LovyanGFX& gfx, int side, int cx, int cy, int w, int h, uint32_t ink);
+  void draw_eye(lgfx::LovyanGFX& gfx, int side, int cx, int cy, int w, int h, uint32_t ink,
+                int radius);
   void draw_mouth(lgfx::LovyanGFX& gfx, float t, uint32_t ink);
+  void update_pose(uint32_t now_ms, float t, float dt);
+  float blink_now(uint32_t now_ms) const;
 
   State state_ = State::Offline;
   Mood mood_ = Mood::Neutral;
@@ -95,6 +131,13 @@ class Face {
   uint32_t next_look_ = 0;
   uint32_t blink_at_ = 0;          // início do próximo piscar
   float hue_r_ = 0, hue_g_ = 0, hue_b_ = 0;
+
+  // cabeça
+  Pose pose_{};
+  Gesture gesture_ = Gesture::None;
+  uint32_t gesture_at_ = 0;
+  float look_yaw_ = 0, look_pitch_ = 0;
+  uint32_t look_until_ = 0;
 };
 
 }  // namespace face

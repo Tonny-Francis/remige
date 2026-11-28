@@ -15,6 +15,10 @@ constexpr int kMouthY = 172;
 constexpr uint32_t kBlinkMs = 160;
 constexpr uint32_t kLevelTimeoutMs = 300;  // sem `level` por isso, a boca fecha
 constexpr uint32_t kBg = 0;                // fundo preto (as pálpebras são "fundo")
+// Olho grande, um por tela (modo do robô).
+constexpr int kBigEyeW = 112, kBigEyeH = 150, kBigEyeR = 40, kBigGazeX = 42, kBigGazeY = 30;
+constexpr uint32_t kGestureMs = 1200;
+constexpr float kMaxYaw = 30, kMaxPitch = 20;  // olhar comandado por `look`, em graus
 
 struct Rgb { float r, g, b; };
 
@@ -142,6 +146,45 @@ void parse_mood(const char* payload, size_t len, Mood* mood, float* intensity) {
   if (json_field(buf, "intensity", &v, &vlen)) *intensity = clamp01((float)atof(v));
 }
 
+Gesture parse_gesture(const char* payload, size_t len) {
+  char buf[96];
+  to_cstr(payload, len, buf, sizeof(buf));
+  const char* v;
+  size_t vlen;
+  if (!json_field(buf, "gesture", &v, &vlen)) return Gesture::None;
+  static const struct { const char* name; Gesture g; } kNames[] = {
+      {"nod", Gesture::Nod}, {"shake", Gesture::Shake}, {"tilt", Gesture::Tilt}};
+  for (const auto& e : kNames) {
+    if (strlen(e.name) == vlen && strncmp(v, e.name, vlen) == 0) return e.g;
+  }
+  return Gesture::None;
+}
+
+const char* gesture_name(Gesture g) {
+  switch (g) {
+    case Gesture::Nod: return "nod";
+    case Gesture::Shake: return "shake";
+    case Gesture::Tilt: return "tilt";
+    case Gesture::None: break;
+  }
+  return "none";
+}
+
+bool parse_look(const char* payload, size_t len, float* yaw, float* pitch, float* seconds) {
+  char buf[128];
+  to_cstr(payload, len, buf, sizeof(buf));
+  const char* v;
+  size_t vlen;
+  bool any = false;
+  *yaw = 0, *pitch = 0, *seconds = 3;
+  if (json_field(buf, "yaw", &v, &vlen)) *yaw = (float)atof(v), any = true;
+  if (json_field(buf, "pitch", &v, &vlen)) *pitch = (float)atof(v), any = true;
+  if (json_field(buf, "seconds", &v, &vlen)) *seconds = (float)atof(v);
+  if (*seconds < 0) *seconds = 0;
+  if (*seconds > 30) *seconds = 30;
+  return any;
+}
+
 const char* state_name(State s) {
   switch (s) {
     case State::Idle: return "idle";
@@ -196,6 +239,17 @@ void Face::on_level(uint8_t level, uint32_t now_ms) {
   level_at_ = now_ms;
 }
 
+void Face::on_gesture(Gesture g, uint32_t now_ms) {
+  gesture_ = g;
+  gesture_at_ = now_ms;
+}
+
+void Face::on_look(float yaw, float pitch, float seconds, uint32_t now_ms) {
+  look_yaw_ = yaw < -kMaxYaw ? -kMaxYaw : (yaw > kMaxYaw ? kMaxYaw : yaw);
+  look_pitch_ = pitch < -kMaxPitch ? -kMaxPitch : (pitch > kMaxPitch ? kMaxPitch : pitch);
+  look_until_ = now_ms + (uint32_t)(seconds * 1000.0f);
+}
+
 void Face::on_link(bool up, uint32_t now_ms) {
   if (up == link_up_) return;
   link_up_ = up;
@@ -238,6 +292,9 @@ void Face::update(uint32_t now_ms, float dt) {
     case State::Offline: gx = 0, gy = 0.4f; break;
   }
   if (mood_ == Mood::Sad || mood_ == Mood::Sleepy) gy += 0.3f * mood_k_;  // olhar baixo
+  if (now_ms < look_until_ && s != State::Offline) {  // a Valentina mandou olhar para lá
+    gx = look_yaw_ / kMaxYaw, gy = -look_pitch_ / kMaxPitch;
+  }
   gaze_x_ = approach(gaze_x_, gx, 12.0f, dt);
   gaze_y_ = approach(gaze_y_, gy, 12.0f, dt);
 
@@ -284,11 +341,118 @@ void Face::update(uint32_t now_ms, float dt) {
   hue_r_ = approach(hue_r_, c.r, 8.0f, dt);
   hue_g_ = approach(hue_g_, c.g, 8.0f, dt);
   hue_b_ = approach(hue_b_, c.b, 8.0f, dt);
+  update_pose(now_ms, t, dt);
 }
 
-void Face::draw_eye(lgfx::LovyanGFX& gfx, int side, int cx, int cy, int w, int h, uint32_t ink) {
+// A cabeça acompanha os olhos (o olhar vira giro e aceno), o humor (inclinar, antenas)
+// e a fala (acenos pequenos no ritmo da voz). Tudo suavizado: os servos seguem isto.
+void Face::update_pose(uint32_t now_ms, float t, float dt) {
+  const State s = shown_state();
+  Pose p{};
+  p.yaw = gaze_x_ * 22.0f;
+  p.pitch = -gaze_y_ * 14.0f;
+  switch (s) {
+    case State::Listening: p.neck = 6; break;                   // inclina para quem fala
+    case State::Thinking: p.neck = -3, p.roll = 6; break;
+    case State::Speaking: p.pitch += 4.0f * level_ * sinf(t * 7.0f); break;
+    case State::Offline: p.neck = 18, p.pitch = -22, p.yaw = 0; break;  // dormindo, cabeça baixa
+    case State::Awake: p.neck = -4; break;
+    default: break;
+  }
+  // humor -> inclinar e antenas (+ = em pé/para trás, - = caídas)
+  float al = 0, ar = 0, roll = 0, neck = 0;
+  switch (mood_) {
+    case Mood::Happy: al = ar = 35, neck = -3; break;
+    case Mood::Sad: al = ar = -40, neck = 10, roll = -4; break;
+    case Mood::Surprised: al = ar = 50, neck = -6; break;
+    case Mood::Angry: al = ar = -20, neck = 5; break;
+    case Mood::Curious: al = 30, ar = 0, roll = 14; break;
+    case Mood::Proud: al = ar = 25, neck = -6; break;
+    case Mood::Worried: al = ar = -15, roll = -6; break;
+    case Mood::Sleepy: al = ar = -45, neck = 12; break;
+    default: break;
+  }
+  const float k = s == State::Offline ? 0.0f : mood_k_;
+  p.ant_l = k * al, p.ant_r = k * ar, p.roll += k * roll, p.neck += k * neck;
+  if (s == State::Offline) p.ant_l = p.ant_r = -50;
+  if (s == State::Listening) p.ant_l += 12, p.ant_r += 12;
+  if (s == State::Speaking) p.ant_l += 10 * level_, p.ant_r += 10 * level_;
+  // gesto por cima de tudo
+  if (gesture_ != Gesture::None) {
+    const float g = (now_ms - gesture_at_) / (float)kGestureMs;
+    if (g >= 1) {
+      gesture_ = Gesture::None;
+    } else {
+      const float env = sinf(g * 3.14159f);
+      if (gesture_ == Gesture::Nod) p.pitch += 12 * env * sinf(g * 6.2832f * 2.5f);
+      if (gesture_ == Gesture::Shake) p.yaw += 18 * env * sinf(g * 6.2832f * 2.5f);
+      if (gesture_ == Gesture::Tilt) p.roll += 16 * env;
+    }
+  }
+  const float r = 6.0f;
+  pose_.neck = approach(pose_.neck, p.neck, r, dt);
+  pose_.pitch = approach(pose_.pitch, p.pitch, gesture_ == Gesture::Nod ? 20.0f : r, dt);
+  pose_.yaw = approach(pose_.yaw, p.yaw, gesture_ == Gesture::Shake ? 20.0f : r, dt);
+  pose_.roll = approach(pose_.roll, p.roll, r, dt);
+  pose_.ant_l = approach(pose_.ant_l, p.ant_l, 9.0f, dt);
+  pose_.ant_r = approach(pose_.ant_r, p.ant_r, 9.0f, dt);
+}
+
+void Face::tick(uint32_t now_ms) {
+  float dt = (now_ms - last_ms_) / 1000.0f;
+  if (dt < 0 || dt > 0.25f) dt = 0.25f;
+  last_ms_ = now_ms;
+  update(now_ms, dt);
+}
+
+float Face::blink_now(uint32_t now_ms) const {
+  if (shown_state() != State::Offline && now_ms >= blink_at_ && now_ms < blink_at_ + kBlinkMs) {
+    float p = (now_ms - blink_at_) / (float)kBlinkMs;
+    return 1.0f - sinf(p * 3.14159f);
+  }
+  return 1.0f;
+}
+
+void Face::render_eye(lgfx::LovyanGFX& gfx, int side, uint32_t now_ms) {
+  const State s = shown_state();
+  const float t = (now_ms - state_since_) / 1000.0f;
+  const Rgb hue{hue_r_, hue_g_, hue_b_};
+  const uint32_t ink = rgb(hue);
+  gfx.fillScreen(kBg);
+  if (s == State::Listening) {
+    float k = 0.35f + 0.25f * (0.5f + 0.5f * sinf(t * 4.0f));
+    gfx.fillArc(kCx, kH / 2, 117, 110, 0, 360, rgb(hue, k));
+  }
+  const float sc = side < 0 ? look_.scale_l : look_.scale_r;
+  const float dy = (side < 0 ? look_.dy_l : look_.dy_r) * 2.0f;
+  const int w = (int)(kBigEyeW * sc);
+  const int h = (int)fmaxf(8.0f, kBigEyeH * sc * open_ * blink_now(now_ms));
+  const int cx = kCx + (int)(gaze_x_ * kBigGazeX);
+  const int cy = kH / 2 + (int)(gaze_y_ * kBigGazeY + dy);
+  draw_eye(gfx, side, cx, cy, w, h, ink, kBigEyeR);
+  if (s == State::Offline && side > 0) {  // os "z" só no olho direito
+    gfx.setTextColor(ink);
+    gfx.setFont(&fonts::FreeSansBold9pt7b);
+    for (int i = 0; i < 3; ++i) {
+      float p = fmodf(t * 0.4f + i / 3.0f, 1.0f);
+      gfx.setTextSize(1.0f + p);
+      gfx.drawString("z", 150 + (int)(30 * p), 70 - (int)(40 * p));
+    }
+    gfx.setTextSize(1);
+  }
+  if (s == State::Thinking) {  // pontinhos embaixo do olho, como na boca do modo de uma tela
+    for (int i = 0; i < 3; ++i) {
+      float b = sinf(t * 6.0f - i * 0.9f);
+      int ddy = b > 0 ? (int)(-6 * b) : 0;
+      gfx.fillCircle(kCx - 16 + i * 16, 205 + ddy, 5, ink);
+    }
+  }
+}
+
+void Face::draw_eye(lgfx::LovyanGFX& gfx, int side, int cx, int cy, int w, int h, uint32_t ink,
+                    int radius) {
   const int x0 = cx - w / 2, x1 = x0 + w, top = cy - h / 2, bottom = top + h;
-  const int r = h < 2 * kEyeR ? h / 2 : kEyeR;
+  const int r = h < 2 * radius ? h / 2 : radius;
   gfx.fillRoundRect(x0, top, w, h, r, ink);
   if (h < 12) return;  // fechado: pálpebra não faz sentido
 
@@ -373,10 +537,7 @@ void Face::draw_mouth(lgfx::LovyanGFX& gfx, float t, uint32_t ink) {
 }
 
 void Face::render(lgfx::LovyanGFX& gfx, uint32_t now_ms) {
-  float dt = (now_ms - last_ms_) / 1000.0f;
-  if (dt < 0 || dt > 0.25f) dt = 0.25f;
-  last_ms_ = now_ms;
-  update(now_ms, dt);
+  tick(now_ms);
 
   const State s = shown_state();
   const float t = (now_ms - state_since_) / 1000.0f;
@@ -391,18 +552,14 @@ void Face::render(lgfx::LovyanGFX& gfx, uint32_t now_ms) {
     gfx.fillArc(kCx, kH / 2, 117, 112, 0, 360, rgb(hue, k));
   }
 
-  float blink = 1.0f;
-  if (s != State::Offline && now_ms >= blink_at_ && now_ms < blink_at_ + kBlinkMs) {
-    float p = (now_ms - blink_at_) / (float)kBlinkMs;
-    blink = 1.0f - sinf(p * 3.14159f);
-  }
+  const float blink = blink_now(now_ms);
   const int ox = (int)(gaze_x_ * kGazeX), oy = (int)(gaze_y_ * kGazeY);
   for (int side = -1; side <= 1; side += 2) {
     const float sc = side < 0 ? look_.scale_l : look_.scale_r;
     const float dy = side < 0 ? look_.dy_l : look_.dy_r;
     const int w = (int)(kEyeW * sc);
     const int h = (int)fmaxf(5.0f, kEyeH * sc * open_ * blink);
-    draw_eye(gfx, side, kCx + side * kEyeDx + ox, kEyeY + oy + (int)dy, w, h, ink);
+    draw_eye(gfx, side, kCx + side * kEyeDx + ox, kEyeY + oy + (int)dy, w, h, ink, kEyeR);
   }
 
   draw_mouth(gfx, t, ink);

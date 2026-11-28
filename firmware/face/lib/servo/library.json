@@ -1,0 +1,7 @@
+{
+  "name": "servo",
+  "version": "0.1.0",
+  "description": "Pacotes do barramento serial Feetech (STS e SCS) e a tabela das juntas da cabeça",
+  "frameworks": "*",
+  "platforms": "*"
+}
