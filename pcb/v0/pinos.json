@@ -2,29 +2,137 @@
   "_doc": "Placa base v0 do Rémige: pinagem do ESP32-S3 (N16R8, PSRAM octal). Evita GPIO 26–37 (flash e PSRAM), 0/3/45/46 (boot) e 19/20 (USB). Fonte única: o firmware lê daqui (gerar_header.py) e o esquema segue esta tabela.",
   "mcu": "ESP32-S3-DevKitC-1 N16R8 (encaixe em barra de pinos)",
   "sinais": [
-    {"sinal": "TELA_SCLK", "gpio": 12, "grupo": "olhos", "nota": "SPI2, compartilhado pelas duas telas"},
-    {"sinal": "TELA_MOSI", "gpio": 11, "grupo": "olhos"},
-    {"sinal": "TELA_DC", "gpio": 9, "grupo": "olhos"},
-    {"sinal": "TELA_RST", "gpio": 14, "grupo": "olhos", "nota": "reset das duas telas juntas"},
-    {"sinal": "TELA_BL", "gpio": 13, "grupo": "olhos", "nota": "PWM da luz de fundo, via MOSFET"},
-    {"sinal": "TELA_CS_ESQ", "gpio": 10, "grupo": "olhos"},
-    {"sinal": "TELA_CS_DIR", "gpio": 8, "grupo": "olhos"},
-    {"sinal": "SERVO_TX", "gpio": 17, "grupo": "servos", "nota": "UART1, barramento meio-duplex dos STS3215 e SCS0009"},
-    {"sinal": "SERVO_RX", "gpio": 18, "grupo": "servos"},
-    {"sinal": "SERVO_DIR", "gpio": 16, "grupo": "servos", "nota": "alto = transmite (liga o 74LVC1G126, desliga o 74LVC1G125)"},
-    {"sinal": "I2C_SDA", "gpio": 41, "grupo": "sensores", "nota": "Qwiic: IMU, ToF, INA219"},
-    {"sinal": "I2C_SCL", "gpio": 42, "grupo": "sensores"},
-    {"sinal": "AMP_BCLK", "gpio": 4, "grupo": "som", "nota": "I2S0 para o MAX98357A"},
-    {"sinal": "AMP_LRCLK", "gpio": 5, "grupo": "som"},
-    {"sinal": "AMP_DIN", "gpio": 6, "grupo": "som"},
-    {"sinal": "AMP_SD", "gpio": 7, "grupo": "som", "nota": "desliga o amplificador quando não fala"},
-    {"sinal": "MIC_SCK", "gpio": 38, "grupo": "som", "nota": "I2S1, os dois INMP441 (L/R no mesmo barramento)"},
-    {"sinal": "MIC_WS", "gpio": 39, "grupo": "som"},
-    {"sinal": "MIC_SD", "gpio": 40, "grupo": "som"},
-    {"sinal": "LED_FAIXA", "gpio": 21, "grupo": "luz", "nota": "WS2812 sob o visor e LED de estado"},
-    {"sinal": "TOQUE_CABECA", "gpio": 1, "grupo": "toque", "nota": "TOUCH1"},
-    {"sinal": "TOQUE_COSTAS", "gpio": 2, "grupo": "toque", "nota": "TOUCH2"},
-    {"sinal": "LIVRE_1", "gpio": 15, "grupo": "reserva"},
-    {"sinal": "LIVRE_2", "gpio": 47, "grupo": "reserva"}
+    {
+      "sinal": "TELA_SCLK",
+      "gpio": 12,
+      "grupo": "olhos",
+      "nota": "SPI2, compartilhado pelas duas telas"
+    },
+    {
+      "sinal": "TELA_MOSI",
+      "gpio": 11,
+      "grupo": "olhos"
+    },
+    {
+      "sinal": "TELA_DC",
+      "gpio": 9,
+      "grupo": "olhos"
+    },
+    {
+      "sinal": "TELA_RST",
+      "gpio": 14,
+      "grupo": "olhos",
+      "nota": "reset das duas telas juntas"
+    },
+    {
+      "sinal": "TELA_BL",
+      "gpio": 13,
+      "grupo": "olhos",
+      "nota": "luz de fundo das duas telas, direto (o módulo tem transistor)"
+    },
+    {
+      "sinal": "TELA_CS_ESQ",
+      "gpio": 10,
+      "grupo": "olhos"
+    },
+    {
+      "sinal": "TELA_CS_DIR",
+      "gpio": 8,
+      "grupo": "olhos"
+    },
+    {
+      "sinal": "SERVO_TX",
+      "gpio": 17,
+      "grupo": "servos",
+      "nota": "UART1, barramento meio-duplex dos STS3215 e SCS0009"
+    },
+    {
+      "sinal": "SERVO_RX",
+      "gpio": 18,
+      "grupo": "servos"
+    },
+    {
+      "sinal": "SERVO_DIR",
+      "gpio": 16,
+      "grupo": "servos",
+      "nota": "alto = transmite (liga o 74LVC1G126, desliga o 74LVC1G125)"
+    },
+    {
+      "sinal": "I2C_SDA",
+      "gpio": 41,
+      "grupo": "sensores",
+      "nota": "Qwiic: IMU e ToF"
+    },
+    {
+      "sinal": "I2C_SCL",
+      "gpio": 42,
+      "grupo": "sensores"
+    },
+    {
+      "sinal": "AMP_BCLK",
+      "gpio": 4,
+      "grupo": "som",
+      "nota": "I2S0 para o MAX98357A"
+    },
+    {
+      "sinal": "AMP_LRCLK",
+      "gpio": 5,
+      "grupo": "som"
+    },
+    {
+      "sinal": "AMP_DIN",
+      "gpio": 6,
+      "grupo": "som"
+    },
+    {
+      "sinal": "AMP_SD",
+      "gpio": 7,
+      "grupo": "som",
+      "nota": "desliga o amplificador quando não fala"
+    },
+    {
+      "sinal": "MIC_SCK",
+      "gpio": 38,
+      "grupo": "som",
+      "nota": "I2S1, os dois INMP441 (L/R no mesmo barramento)"
+    },
+    {
+      "sinal": "MIC_WS",
+      "gpio": 39,
+      "grupo": "som"
+    },
+    {
+      "sinal": "MIC_SD",
+      "gpio": 40,
+      "grupo": "som"
+    },
+    {
+      "sinal": "LED_FAIXA",
+      "gpio": 21,
+      "grupo": "luz",
+      "nota": "WS2812 sob o visor e LED de estado"
+    },
+    {
+      "sinal": "TOQUE_CABECA",
+      "gpio": 1,
+      "grupo": "toque",
+      "nota": "TOUCH1"
+    },
+    {
+      "sinal": "TOQUE_COSTAS",
+      "gpio": 2,
+      "grupo": "toque",
+      "nota": "TOUCH2"
+    },
+    {
+      "sinal": "LIVRE_1",
+      "gpio": 15,
+      "grupo": "reserva"
+    },
+    {
+      "sinal": "LIVRE_2",
+      "gpio": 47,
+      "grupo": "reserva"
+    }
   ]
 }

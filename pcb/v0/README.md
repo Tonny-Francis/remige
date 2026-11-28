@@ -21,7 +21,7 @@ flowchart LR
   HD --> BUS
   BUS --> S1["STS3215 × 3 (pescoço, acenar, girar)"]
   BUS --> S2["SCS0009 × 3 (roll, antenas)"]
-  ESP -->|I2C, Qwiic| SENS["IMU · ToF · INA219"]
+  ESP -->|I2C, Qwiic| SENS["IMU · ToF"]
   ESP -->|I2S0| AMP --> FAL["2 alto-falantes 28 mm"]
   MIC["2 × INMP441"] -->|I2S1| ESP
   ESP --> LED["WS2812 (faixa e estado)"]
@@ -50,11 +50,11 @@ não se desencontram. A tabela evita os GPIO 26 a 37 (flash e PSRAM octal), os d
 | Conector | Qtd | Tipo | Liga |
 |---|---|---|---|
 | Entrada 7,4 V | 1 | XT30 macho | fonte de bancada ou bateria 2S |
-| Barramento dos servos | 4 | 3 pinos 5264 (padrão Feetech) | GND, V+, dados; os servos se encadeiam |
-| Tela | 2 | 8 pinos 2,54 mm | VCC, GND, SCL, SDA, DC, CS, RST, BL |
+| Barramento dos servos | 4 | 3 pinos de 2,5 mm (JST-XH na placa; conferir com o cabo Feetech) | GND, V+, dados; os servos se encadeiam |
+| Tela | 2 | 8 pinos 2,54 mm | VCC, GND, SCL, SDA, DC, CS, RST, BL (direto no GPIO 13: o módulo tem transistor próprio) |
 | Qwiic | 3 | JST-SH 4 pinos | 3V3, GND, SDA, SCL |
 | Microfones | 2 | JST-GH 6 pinos | 3V3, GND, SCK, WS, SD, L/R |
-| Alto-falantes | 2 | JST-PH 2 pinos | saída do MAX98357A (os dois em paralelo, 4 Ω) |
+| Amplificador | 1 | barra fêmea de 7 pinos | módulo MAX98357A (LRC, BCLK, DIN, GAIN, SD, GND, VIN); os dois falantes, em paralelo (4 Ω), ligam no borne do módulo |
 | Faixa de LED | 1 | JST-PH 3 pinos | 5 V, GND, dados (com resistor de 330 Ω) |
 | Toque | 2 | 1 pino | eletrodo de cobre colado por dentro da carcaça |
 
@@ -69,8 +69,8 @@ não se desencontram. A tabela evita os GPIO 26 a 37 (flash e PSRAM octal), os d
 | MAX98357A falando | 0,2 A | 0,6 A |
 
 Os servos puxam direto dos 7,4 V, atrás de um fusível de 7,5 A. Um buck de 5 V e 3 A
-alimenta o resto. O INA219 no I2C mede a corrente total, e o firmware desliga o torque se
-um servo travar.
+alimenta o resto. A medição de corrente fica para a v1, com um shunt de 10 mΩ: os
+módulos INA219 prontos medem só até ~3 A, e os servos da cabeça passam de 6 A travados.
 
 ## Lista de peças da placa
 
@@ -80,11 +80,9 @@ um servo travar.
 | ESP32-S3-DevKitC-1 N16R8 | 1 | encaixe em 2 barras fêmea |
 | Módulo buck 5 V 3 A (MINI560 ou MP1584) | 1 | encaixe em barra |
 | 74LVC1G126 + 74LVC1G125 (SOT-23-5) | 1 + 1 | meio-duplex dos servos, alimentados em 3,3 V |
-| Módulo INA219 | 1 | ou o CI direto na v1 |
 | Porta-fusível de lâmina + fusível 7,5 A | 1 | |
-| XT30, conectores 5264, JST-SH, JST-GH, JST-PH | conforme tabela | |
-| MOSFET canal N (AO3400) para a luz de fundo | 1 | |
-| Resistores e capacitores 0805 | ~15 | pull-ups do I2C, desacoplamento, 330 Ω do LED |
+| XT30, JST-XH, JST-SH, JST-GH, JST-PH | conforme tabela | |
+| Resistores e capacitores 0805 | 7 | pull-ups do I2C e do barramento, desacoplamento, 330 Ω do LED |
 
 ## O que falta
 

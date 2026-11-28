@@ -7,7 +7,7 @@
 #define PLACA_TELA_MOSI 11
 #define PLACA_TELA_DC 9
 #define PLACA_TELA_RST 14  // reset das duas telas juntas
-#define PLACA_TELA_BL 13  // PWM da luz de fundo, via MOSFET
+#define PLACA_TELA_BL 13  // luz de fundo das duas telas, direto (o módulo tem transistor)
 #define PLACA_TELA_CS_ESQ 10
 #define PLACA_TELA_CS_DIR 8
 // servos
@@ -15,7 +15,7 @@
 #define PLACA_SERVO_RX 18
 #define PLACA_SERVO_DIR 16  // alto = transmite (liga o 74LVC1G126, desliga o 74LVC1G125)
 // sensores
-#define PLACA_I2C_SDA 41  // Qwiic: IMU, ToF, INA219
+#define PLACA_I2C_SDA 41  // Qwiic: IMU e ToF
 #define PLACA_I2C_SCL 42
 // som
 #define PLACA_AMP_BCLK 4  // I2S0 para o MAX98357A
