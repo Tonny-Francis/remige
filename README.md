@@ -81,6 +81,11 @@ Cada parte é filha de um osso do esqueleto `Droid_rig`, um por segmento: `thigh
 selecione o `Droid_rig`, entre no Pose Mode e gire os ossos. Os servos de cada junta
 estão em `params.json → servos`.
 
+## Licença
+
+- **Código** (scripts do Blender, verificador, firmware, ferramentas): [MIT](LICENSE).
+- **Hardware** (desenho do corpo: `params.json`, peças geradas, carcaça, placas, ficha): [CERN-OHL-P-2.0](LICENSE-HARDWARE).
+
 ## Créditos
 
 Móveis e texturas da sala: [Poly Haven](https://polyhaven.com), licença CC0.
