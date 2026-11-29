@@ -73,6 +73,11 @@ Duas lições do primeiro treino, já incorporadas:
   Agora o alvo passa por um filtro, como num servo de verdade (~45 ms), e pé apoiado
   que escorrega custa caro.
 
+## Quedas
+
+O que bate, com que força e o que os servos aguentam: [docs/quedas.md](../docs/quedas.md)
+(`quedas.py`).
+
 ## Andar no Mac (a GPU só refina)
 
 > Desde 29/11/2026 a observação tem 51 números (as duas últimas ações) e o comando chega
