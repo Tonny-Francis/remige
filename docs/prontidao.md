@@ -57,6 +57,16 @@ tentativas sem cair.
 - [ ] Pôr as medidas no modelo e treinar de novo
 - [ ] Repetir os portões 1 a 3
 
+## Requisito do desenho: levantar-se
+
+Pedido em 29/11/2026. Há um caminho de bruços e nenhum de costas; o estudo, a mudança
+recomendada e os passos estão em [levantar.md](levantar.md). Como muda o desenho, precisa ser resolvido **antes** de
+construir, junto com os portões.
+
+- [x] Desenho em que as pernas dobram o bastante para levantar de bruços, conferido nas
+      peças (29/11, v8.2)
+- [ ] Levanta de bruços e de costas na simulação, com colisão do corpo inteiro
+
 ## Portão 5: robô de verdade, por etapas
 
 - [ ] Pendurado no ar

@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 BODY = HERE.parent
 WALL = 0.002      # parede da carcaça impressa
 GAP = 0.001       # folga mínima entre peças
-SIT_BELLY = 0.139  # altura da barriga sentada na base (igual à animação)
+SIT_BELLY = 0.159  # altura da barriga sentada na base (igual à animação)
 STEM_R = 0.008    # haste da base
 MARGIN = 0.003    # folga de cada lado entre a base e as pernas
 
@@ -125,7 +125,9 @@ def main() -> None:
     # 2. colisões (peças convexas: um vértice dentro do outro, ou faces que se cruzam)
     # Servos do pescoço e da cabeça também entram: ficam colados na cabeça e nas peças dela.
     neck_servos = [o for n, o in objs.items() if n in ("Servo pescoco", "Servo cabeca pitch") and o not in inner_servos]
-    solids = real + inner_servos + neck_servos + [objs["Bobina"]]
+    # os servos do quadril entram sempre, estejam eles dentro do tronco ou abaixo dele
+    hip_servos = [o for n, o in objs.items() if n.startswith("Servo quadril") and "disco" not in n and o not in inner_servos]
+    solids = real + inner_servos + neck_servos + hip_servos + [objs["Bobina"]]
     data = {}
     for o in solids:
         vs, ps = world_mesh(o, dg)

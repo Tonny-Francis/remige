@@ -30,7 +30,7 @@
     "medidas_mm": [
       44.5,
       49.8,
-      76.7
+      76.6
     ],
     "arquivo": "pecas/pescoco/pescoco.stl",
     "nota": "Garfo no servo da base (disco em +x, pino no eixo traseiro em -x); no topo, o servo de acenar entra de lado no berço."

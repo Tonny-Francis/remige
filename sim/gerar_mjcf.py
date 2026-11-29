@@ -7,6 +7,7 @@ peças reais (params.json → parts e servos). A forma é simplificada (caixas e
 o que basta para a física; as malhas detalhadas ficam para o render.
 
 Ângulo 0 em todas as juntas = a pose de referência do desenho (em pé, olhando em frente).
+Os cursos das juntas são os do desenho (blender/curso_juntas.py), com alguns graus de folga.
 Cada servo é um atuador de posição com o torque máximo do servo de verdade.
 """
 
@@ -63,11 +64,11 @@ def leg(sd: str, sx: int) -> str:
         <joint name="hip_roll_{sd}" axis="0 {sx} 0" range="{roll_lo} {roll_hi}" {JOINT}/>
         <geom name="servo_pitch_{sd}" type="box" size="{f(*S)}" pos="{f(0, dy_hip - (ln / 2 - sh), dz_hip)}" mass="{STS['mass'] + 0.017}" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_{sd}" pos="{f(0, dy_hip, dz_hip)}">
-          <joint name="hip_pitch_{sd}" axis="1 0 0" range="-60 60" {JOINT}/>
+          <joint name="hip_pitch_{sd}" axis="1 0 0" range="-64 120" {JOINT}/>
           <geom name="coxa_g_{sd}" type="capsule" fromto="{f(0, 0, 0, 0, *rel_knee)}" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_{sd}" type="box" size="{f(*S)}" pos="{f(0, *rel_knee)}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_{sd}" pos="{f(0, *rel_knee)}">
-            <joint name="knee_{sd}" axis="1 0 0" range="-30 120" {JOINT}/>
+            <joint name="knee_{sd}" axis="1 0 0" range="-120 78" {JOINT}/>
             <geom name="canela_g_{sd}" type="capsule" fromto="{f(0, 0, 0, 0, *rel_ankle)}" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_{sd}" type="box" size="{f(*S)}" pos="{f(0, *rel_ankle)}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_{sd}" pos="{f(0, *rel_ankle)}">
@@ -98,11 +99,11 @@ def head() -> str:
     w, ln, h = H["size"]
     return f"""
     <body name="pescoco" pos="{f(0, *nb)}">
-      <joint name="neck_pitch" axis="1 0 0" range="-35 35" {JOINT}/>
+      <joint name="neck_pitch" axis="1 0 0" range="-90 50" {JOINT}/>
       <geom type="capsule" fromto="{f(0, 0, 0, 0, nt[0] - nb[0], nt[1] - nb[1])}" size="0.016" mass="0.025" rgba="0.85 0.6 0.4 1"/>
       <geom name="servo_acenar" type="box" size="{f(*STS['half'])}" pos="{f(0, nt[0] - nb[0] - 0.011, nt[1] - nb[1])}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
       <body name="acenar" pos="{f(0, nt[0] - nb[0], nt[1] - nb[1])}">
-        <joint name="head_pitch" axis="-1 0 0" range="-40 40" {JOINT}/>
+        <joint name="head_pitch" axis="-1 0 0" range="-30 40" {JOINT}/>
         <geom type="box" size="0.02 0.015 0.003" pos="{f(0, r[1] - nt[0], r[2] - nt[1] - 0.008)}" mass="0.009" rgba="0.85 0.6 0.4 1"/>
         <body name="roll_cabeca" pos="{f(0, r[1] - nt[0], r[2] - nt[1])}">
           <joint name="head_roll" axis="0 1 0" range="-25 25" {JOINT}/>

@@ -1,6 +1,6 @@
 {
   "_doc": "Medidas do droid da Valentina (B-cad), em metros. Fonte única: o Blender, as peças e o modelo do MuJoCo saem daqui. Eixos: x para a direita do droid, y para a frente, z para cima; z=0 é o chão. Pontos [frente, altura] ficam no plano do meio. v4 (2026-11-28): pato-droid, na linha dos bípedes da Disney e do Microduck sem copiar nenhum: corpo de ovo com rabinho, pescoço em S coberto, cabeça comprida com visor e dois olhos de tela redonda, pés de pato, braços opcionais. v5 (2026-11-28): sem braços; tronco facetado montado por cortes transversais; juntas viram servos visíveis (caixa do servo de referência com o disco de saída no eixo de cada junta); cabeça e pescoço chanfrados. v6 (2026-11-28): cabeça expressiva: olhos maiores (dois GC9A01 de 1,28\") com lente abaulada, antenas articuladas como orelhas (microservo na base), faixa de LED sob o visor, grade de som nas laterais e câmera entre os olhos. v7 (2026-11-28): tronco de droid sem rabinho, fundo plano com a bobina, janela do ToF no peito e volumes internos.",
-  "version": 8,
+  "version": 8.2,
   "leg": {
     "hip_x": 0.04,
     "hip": [
@@ -45,36 +45,36 @@
     }
   },
   "body": {
-    "_doc": "v7 (2026-11-28): tronco de droid, não de ave: casco convexo de cortes octogonais com o fundo plano (para a bobina e para sentar na base), sem rabinho, peito quase vertical com a janela do ToF. Cada corte é [frente, altura do centro, meia largura, meia altura]. v8: 1 cm mais alto por cima (o fundo não muda), para caber o computador sobre a placa base.",
-    "bottom": 0.19,
+    "_doc": "v7 (2026-11-28): tronco de droid, não de ave: casco convexo de cortes octogonais com o fundo plano (para a bobina e para sentar na base), sem rabinho, peito quase vertical com a janela do ToF. Cada corte é [frente, altura do centro, meia largura, meia altura]. v8: 1 cm mais alto por cima (o fundo não muda), para caber o computador sobre a placa base. v8.2 (29/11): tronco, pescoço e cabeça 2 cm mais altos em relação ao quadril (pelve baixa), para as pernas dobrarem e ele levantar de bruços (docs/levantar.md).",
+    "bottom": 0.21,
     "sections": [
       [
         -0.084,
-        0.225,
+        0.245,
         0.05,
         0.035
       ],
       [
         -0.062,
-        0.235,
+        0.255,
         0.06,
         0.045
       ],
       [
         -0.01,
-        0.241,
+        0.261,
         0.063,
         0.051
       ],
       [
         0.04,
-        0.243,
+        0.263,
         0.059,
         0.053
       ],
       [
         0.068,
-        0.239,
+        0.259,
         0.048,
         0.049
       ]
@@ -83,21 +83,21 @@
     "bevel": 0.0015,
     "center": [
       -0.008,
-      0.241
+      0.261
     ]
   },
   "neck": {
     "base": [
       0.05,
-      0.28
+      0.3
     ],
     "mid": [
       0.074,
-      0.316
+      0.336
     ],
     "top": [
       0.072,
-      0.328
+      0.348
     ],
     "radius": 0.02,
     "_doc": "Pescoço em S, coberto pela carcaça. A base inclina o pescoço; no topo a cabeça gira, acena e inclina. v8.1: o topo desce para 0,328 e o servo de acenar (head_pitch) fica no topo do pescoço com o corpo para trás; embaixo da cabeça, um microservo deitado faz o roll; o servo de girar (yaw) fica dentro da cabeça, com o disco para baixo.",
@@ -107,7 +107,7 @@
   "head": {
     "center": [
       0.094,
-      0.384
+      0.404
     ],
     "size": [
       0.098,
@@ -153,7 +153,7 @@
     "x": 0.03,
     "hub": [
       0.07,
-      0.419
+      0.439
     ],
     "length": 0.046,
     "rest_deg": [
@@ -386,7 +386,7 @@
         "center": [
           0,
           -0.012,
-          0.2255
+          0.2455
         ],
         "massa_g": 105,
         "fonte": "medida de catálogo, conferir na compra"
@@ -405,7 +405,7 @@
         "center": [
           0,
           0.04,
-          0.2005
+          0.2205
         ],
         "massa_g": 10,
         "fonte": "volume estimado"
@@ -424,7 +424,7 @@
         "center": [
           0,
           -0.018,
-          0.2525
+          0.2725
         ],
         "massa_g": 30,
         "fonte": "volume estimado"
@@ -443,7 +443,7 @@
         "center": [
           0,
           -0.018,
-          0.27
+          0.29
         ],
         "massa_g": 25,
         "fonte": "medida de catálogo, conferir na compra"
@@ -462,7 +462,7 @@
         "center": [
           0,
           0.06,
-          0.2142
+          0.2342
         ],
         "rot_x_deg": 30,
         "massa_g": 3,
@@ -581,7 +581,7 @@
         "center": [
           0,
           0.1043,
-          0.3346
+          0.3546
         ],
         "massa_g": 10,
         "fonte": "medida de catálogo, conferir na compra",

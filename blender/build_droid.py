@@ -739,7 +739,7 @@ def studio() -> None:
     light("Preenchimento", "AREA", (0.9, 1.1, 0.5), 40, rot=(math.radians(70), 0, math.radians(140)), size=1.2)
 
 
-def camera(name: str, loc, target=(0, 0.02, 0.22)) -> bpy.types.Object:
+def camera(name: str, loc, target=(0, 0.02, 0.235)) -> bpy.types.Object:
     cam = bpy.data.objects.new(name, bpy.data.cameras.new(name))
     cam.data.lens = 60
     cam.location = loc
@@ -807,8 +807,6 @@ def head_shot(name: str) -> None:
 def render(rig_obj: bpy.types.Object) -> None:
     out = BODY / "renders"
     out.mkdir(exist_ok=True)
-    for old in out.glob("*.png"):
-        old.unlink()
     set_arms(bool(P["arm"]["enabled"]))
     signs = P["_signs"]
     apply_mood(rig_obj, "neutra", signs)

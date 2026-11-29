@@ -232,10 +232,10 @@ def dock() -> None:
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.14, depth=0.008, location=(x, y, 0.004))
     objs.append(bpy.context.object)
     objs[-1].data.materials.append(base_mat)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.008, depth=0.125, location=(x, y, 0.0705))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.008, depth=0.145, location=(x, y, 0.0805))
     objs.append(bpy.context.object)
     objs[-1].data.materials.append(metal)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.024, depth=0.006, location=(x, y, 0.136))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.024, depth=0.006, location=(x, y, 0.156))
     objs.append(bpy.context.object)
     objs[-1].data.materials.append(accent)
     # Plaquinha com o marcador para a câmera, atrás da base.

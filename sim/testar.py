@@ -22,7 +22,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 P = json.loads((ROOT / "params.json").read_text())
-SIT_BELLY = 0.139
+SIT_BELLY = 0.159
 
 
 def sagittal_ik(drop: float) -> tuple[float, float, float]:

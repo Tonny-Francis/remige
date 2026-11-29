@@ -31,3 +31,5 @@ sim/treino/politica*.zip
 sim/treino/resultado.json
 gpu/saida/
 gpu/painel/host.txt
+fit/variantes/
+renders/var_*.png

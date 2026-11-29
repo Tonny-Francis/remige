@@ -88,7 +88,7 @@
   ],
   "colisoes": [],
   "base": {
-    "barriga_sentada_m": 0.139,
+    "barriga_sentada_m": 0.159,
     "eixo_bobina_xy": [
       0.0,
       0.03
@@ -96,7 +96,7 @@
     "espaco_haste_raio_mm": 12.4,
     "haste_raio_mm": 8.0,
     "haste_ok": true,
-    "raio_max_topo_mm": 36.2,
+    "raio_max_topo_mm": 64.7,
     "bobina_raio_mm": 22.0
   },
   "movimento": {
@@ -106,6 +106,6 @@
       "roll_fora": 20
     },
     "colisoes": [],
-    "menor_folga_mm": 3.1
+    "menor_folga_mm": 3.2
   }
 }

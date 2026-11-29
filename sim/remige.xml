@@ -81,8 +81,8 @@
       <geom class="visual" mesh="v43" pos="-0.0000 -0.0000 -0.0000" rgba="0.7200 0.7400 0.7670 1.0000"/>
       <geom class="visual" mesh="v42" pos="-0.0000 -0.0000 -0.0000" rgba="0.8750 0.3440 0.1420 1.0000"/>
       <geom class="visual" mesh="v41" pos="-0.0000 -0.0000 -0.0000" rgba="0.8430 0.7400 0.5520 1.0000"/>
-      <site name="imu" pos="0.0000 -0.0080 0.2430"/>
-      <geom name="tronco" type="box" size="0.0630 0.0760 0.0530" pos="0.0000 -0.0080 0.2430" mass="0.4880" rgba="0.85 0.6 0.4 1"/>
+      <site name="imu" pos="0.0000 -0.0080 0.2630"/>
+      <geom name="tronco" type="box" size="0.0630 0.0760 0.0530" pos="0.0000 -0.0080 0.2630" mass="0.4880" rgba="0.85 0.6 0.4 1"/>
 
     <body name="pelve_yaw_L" pos="-0.0400 -0.0070 0.2215">
       <joint name="hip_yaw_L" axis="0 0 1" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
@@ -95,13 +95,13 @@
         <geom class="visual" mesh="v30" pos="0.0400 0.0070 -0.2215" rgba="0.7200 0.7400 0.7670 1.0000"/>
         <geom name="servo_pitch_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_L" pos="0.0000 -0.0050 -0.0335">
-          <joint name="hip_pitch_L" axis="1 0 0" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
+          <joint name="hip_pitch_L" axis="1 0 0" range="-64 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
           <geom class="visual" mesh="v19" pos="0.0400 0.0120 -0.1880" rgba="0.6060 0.5130 0.3770 1.0000"/>
           <geom class="visual" mesh="v18" pos="0.0400 0.0120 -0.1880" rgba="0.8430 0.7400 0.5520 1.0000"/>
           <geom name="coxa_g_L" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_L" pos="0.0000 -0.0460 -0.0760">
-            <joint name="knee_L" axis="1 0 0" range="-30 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
+            <joint name="knee_L" axis="1 0 0" range="-120 78" damping="0.08" armature="0.005" frictionloss="0.02"/>
             <geom class="visual" mesh="v14" pos="0.0400 0.0580 -0.1120" rgba="0.1460 0.1560 0.1740 1.0000"/>
             <geom class="visual" mesh="v13" pos="0.0400 0.0580 -0.1120" rgba="0.2520 0.2700 0.2920 1.0000"/>
             <geom class="visual" mesh="v12" pos="0.0400 0.0580 -0.1120" rgba="0.7200 0.7400 0.7670 1.0000"/>
@@ -131,13 +131,13 @@
         <geom class="visual" mesh="v32" pos="-0.0400 0.0070 -0.2215" rgba="0.7200 0.7400 0.7670 1.0000"/>
         <geom name="servo_pitch_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_R" pos="0.0000 -0.0050 -0.0335">
-          <joint name="hip_pitch_R" axis="1 0 0" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
+          <joint name="hip_pitch_R" axis="1 0 0" range="-64 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
           <geom class="visual" mesh="v21" pos="-0.0400 0.0120 -0.1880" rgba="0.6060 0.5130 0.3770 1.0000"/>
           <geom class="visual" mesh="v20" pos="-0.0400 0.0120 -0.1880" rgba="0.8430 0.7400 0.5520 1.0000"/>
           <geom name="coxa_g_R" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_R" pos="0.0000 -0.0460 -0.0760">
-            <joint name="knee_R" axis="1 0 0" range="-30 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
+            <joint name="knee_R" axis="1 0 0" range="-120 78" damping="0.08" armature="0.005" frictionloss="0.02"/>
             <geom class="visual" mesh="v17" pos="-0.0400 0.0580 -0.1120" rgba="0.1460 0.1560 0.1740 1.0000"/>
             <geom class="visual" mesh="v16" pos="-0.0400 0.0580 -0.1120" rgba="0.2520 0.2700 0.2920 1.0000"/>
             <geom class="visual" mesh="v15" pos="-0.0400 0.0580 -0.1120" rgba="0.7200 0.7400 0.7670 1.0000"/>
@@ -156,33 +156,33 @@
       </body>
     </body>
 
-    <body name="pescoco" pos="0.0000 0.0500 0.2800">
-      <joint name="neck_pitch" axis="1 0 0" range="-35 35" damping="0.08" armature="0.005" frictionloss="0.02"/>
-      <geom class="visual" mesh="v40" pos="-0.0000 -0.0500 -0.2800" rgba="0.1460 0.1560 0.1740 1.0000"/>
-      <geom class="visual" mesh="v39" pos="-0.0000 -0.0500 -0.2800" rgba="0.7200 0.7400 0.7670 1.0000"/>
-      <geom class="visual" mesh="v38" pos="-0.0000 -0.0500 -0.2800" rgba="0.8430 0.7400 0.5520 1.0000"/>
+    <body name="pescoco" pos="0.0000 0.0500 0.3000">
+      <joint name="neck_pitch" axis="1 0 0" range="-90 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
+      <geom class="visual" mesh="v40" pos="-0.0000 -0.0500 -0.3000" rgba="0.1460 0.1560 0.1740 1.0000"/>
+      <geom class="visual" mesh="v39" pos="-0.0000 -0.0500 -0.3000" rgba="0.7200 0.7400 0.7670 1.0000"/>
+      <geom class="visual" mesh="v38" pos="-0.0000 -0.0500 -0.3000" rgba="0.8430 0.7400 0.5520 1.0000"/>
       <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0220 0.0480" size="0.016" mass="0.025" rgba="0.85 0.6 0.4 1"/>
       <geom name="servo_acenar" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0110 0.0480" mass="0.055" rgba="0.12 0.12 0.14 1"/>
       <body name="acenar" pos="0.0000 0.0220 0.0480">
-        <joint name="head_pitch" axis="-1 0 0" range="-40 40" damping="0.08" armature="0.005" frictionloss="0.02"/>
+        <joint name="head_pitch" axis="-1 0 0" range="-30 40" damping="0.08" armature="0.005" frictionloss="0.02"/>
         <geom type="box" size="0.02 0.015 0.003" pos="0.0000 0.0323 -0.0014" mass="0.009" rgba="0.85 0.6 0.4 1"/>
         <body name="roll_cabeca" pos="0.0000 0.0323 0.0066">
           <joint name="head_roll" axis="0 1 0" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
           <geom type="box" size="0.0115 0.0061 0.0113" mass="0.014" rgba="0.12 0.12 0.14 1"/>
           <body name="cabeca" pos="0.0000 -0.0068 0.0148">
             <joint name="head_yaw" axis="0 0 1" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
-            <geom class="visual" mesh="v11" pos="-0.0000 -0.0975 -0.3494" rgba="0.1250 0.1320 0.1460 1.0000"/>
-            <geom class="visual" mesh="v10" pos="-0.0000 -0.0975 -0.3494" rgba="0.9040 0.9040 0.9040 1.0000"/>
-            <geom class="visual" mesh="v9" pos="-0.0000 -0.0975 -0.3494" rgba="0.9040 0.9040 0.9040 1.0000"/>
-            <geom class="visual" mesh="v8" pos="-0.0000 -0.0975 -0.3494" rgba="0.2520 0.2700 0.2920 1.0000"/>
-            <geom class="visual" mesh="v7" pos="-0.0000 -0.0975 -0.3494" rgba="0.2590 0.8590 0.7790 1.0000"/>
-            <geom class="visual" mesh="v6" pos="-0.0000 -0.0975 -0.3494" rgba="1.0000 1.0000 1.0000 1.0000"/>
-            <geom class="visual" mesh="v5" pos="-0.0000 -0.0975 -0.3494" rgba="0.8750 0.3440 0.1420 1.0000"/>
-            <geom class="visual" mesh="v4" pos="-0.0000 -0.0975 -0.3494" rgba="0.1810 0.1910 0.2090 1.0000"/>
-            <geom class="visual" mesh="v3" pos="-0.0000 -0.0975 -0.3494" rgba="0.1050 0.1120 0.1250 1.0000"/>
-            <geom class="visual" mesh="v2" pos="-0.0000 -0.0975 -0.3494" rgba="0.7200 0.7400 0.7670 1.0000"/>
-            <geom class="visual" mesh="v1" pos="-0.0000 -0.0975 -0.3494" rgba="0.8750 0.3440 0.1420 1.0000"/>
-            <geom class="visual" mesh="v0" pos="-0.0000 -0.0975 -0.3494" rgba="0.8430 0.7400 0.5520 1.0000"/>
+            <geom class="visual" mesh="v11" pos="-0.0000 -0.0975 -0.3694" rgba="0.1250 0.1320 0.1460 1.0000"/>
+            <geom class="visual" mesh="v10" pos="-0.0000 -0.0975 -0.3694" rgba="0.9040 0.9040 0.9040 1.0000"/>
+            <geom class="visual" mesh="v9" pos="-0.0000 -0.0975 -0.3694" rgba="0.9040 0.9040 0.9040 1.0000"/>
+            <geom class="visual" mesh="v8" pos="-0.0000 -0.0975 -0.3694" rgba="0.2520 0.2700 0.2920 1.0000"/>
+            <geom class="visual" mesh="v7" pos="-0.0000 -0.0975 -0.3694" rgba="0.2590 0.8590 0.7790 1.0000"/>
+            <geom class="visual" mesh="v6" pos="-0.0000 -0.0975 -0.3694" rgba="1.0000 1.0000 1.0000 1.0000"/>
+            <geom class="visual" mesh="v5" pos="-0.0000 -0.0975 -0.3694" rgba="0.8750 0.3440 0.1420 1.0000"/>
+            <geom class="visual" mesh="v4" pos="-0.0000 -0.0975 -0.3694" rgba="0.1810 0.1910 0.2090 1.0000"/>
+            <geom class="visual" mesh="v3" pos="-0.0000 -0.0975 -0.3694" rgba="0.1050 0.1120 0.1250 1.0000"/>
+            <geom class="visual" mesh="v2" pos="-0.0000 -0.0975 -0.3694" rgba="0.7200 0.7400 0.7670 1.0000"/>
+            <geom class="visual" mesh="v1" pos="-0.0000 -0.0975 -0.3694" rgba="0.8750 0.3440 0.1420 1.0000"/>
+            <geom class="visual" mesh="v0" pos="-0.0000 -0.0975 -0.3694" rgba="0.8430 0.7400 0.5520 1.0000"/>
             <geom name="cabeca" type="box" size="0.0490 0.0490 0.0340" pos="0.0000 -0.0035 0.0346" euler="-6 0 0" mass="0.1680" rgba="0.85 0.6 0.4 1"/>
           </body>
         </body>

@@ -290,7 +290,7 @@ def roteiro(d: Diretor) -> dict:
 
     sit_yaw = math.degrees(math.atan2(-(STAGE[0] - DOCK[0]), STAGE[1] - DOCK[1]))
     sx, sy = d.pose_for_coil_at(DOCK[0], DOCK[1], sit_yaw)
-    drop = -(P["body"]["bottom"] - 0.139)
+    drop = -(P["body"]["bottom"] - 0.159)
     d.s.update(x=sx, y=sy, yaw=sit_yaw, z=drop, pescoco=10)
     d.s["cabeca"] = [12, 0, 0]
     d.s["ant"] = {"L": [-20, 22], "R": [-20, 22]}

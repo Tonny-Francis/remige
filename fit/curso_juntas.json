@@ -1,0 +1,114 @@
+{
+  "juntas": {
+    "hip_yaw": {
+      "mais": {
+        "livre_graus": 32,
+        "bate": "Coxa interna.L x Coxa interna.R"
+      },
+      "menos": {
+        "livre_graus": 40,
+        "bate": "Ponta do pe.L x Pe.R"
+      }
+    },
+    "hip_roll": {
+      "mais": {
+        "livre_graus": 8,
+        "bate": "Pe.L x Servo tornozelo.R"
+      },
+      "menos": {
+        "livre_graus": 22,
+        "bate": "Servo quadril pitch.L disco x Servo quadril roll.L"
+      }
+    },
+    "hip_pitch": {
+      "mais": {
+        "livre_graus": 128,
+        "bate": "Servo joelho.L x Corpo"
+      },
+      "menos": {
+        "livre_graus": 66,
+        "bate": "Servo joelho.L x Corpo"
+      }
+    },
+    "knee": {
+      "mais": {
+        "livre_graus": 80,
+        "bate": "Pe.L x Placa da barriga"
+      },
+      "menos": {
+        "livre_graus": 150,
+        "bate": null
+      }
+    },
+    "ankle": {
+      "mais": {
+        "livre_graus": 140,
+        "bate": "Pe.L x Canela.L"
+      },
+      "menos": {
+        "livre_graus": 98,
+        "bate": "Pe.L x Canela.L"
+      }
+    },
+    "neck_pitch": {
+      "mais": {
+        "livre_graus": 52,
+        "bate": "Servo cabeca pitch x Corpo"
+      },
+      "menos": {
+        "livre_graus": 116,
+        "bate": "Servo cabeca pitch x Corpo"
+      }
+    },
+    "head_pitch": {
+      "mais": {
+        "livre_graus": 104,
+        "bate": "Cabeca x Pescoco baixo"
+      },
+      "menos": {
+        "livre_graus": 34,
+        "bate": "Cabeca x Servo cabeca pitch"
+      }
+    }
+  },
+  "poses": {
+    "agachada_limites_atuais": {
+      "angulos": {
+        "hip_pitch": -19,
+        "knee": 103,
+        "ankle": -44
+      },
+      "toques": [
+        "Servo tornozelo.L x Servo quadril pitch.L",
+        "Servo tornozelo.R x Servo quadril pitch.R"
+      ]
+    },
+    "agachada_curso_amplo": {
+      "angulos": {
+        "hip_pitch": -49,
+        "knee": 116,
+        "ankle": -84
+      },
+      "toques": [
+        "Pe.L x Servo quadril pitch.L",
+        "Pe.L x Servo quadril pitch.L disco",
+        "Coxa.L x Pe.L",
+        "Coxa interna.L x Pe.L",
+        "Servo tornozelo.L x Corpo",
+        "Servo tornozelo.L x Placa da barriga",
+        "Servo tornozelo.L x Servo quadril pitch.L",
+        "Servo tornozelo.L x Servo quadril roll.L",
+        "Servo tornozelo.L disco x Servo quadril pitch.L disco",
+        "Pe.R x Servo quadril pitch.R",
+        "Pe.R x Servo quadril pitch.R disco",
+        "Servo tornozelo.R x Corpo",
+        "Servo tornozelo.R x Placa da barriga",
+        "Servo tornozelo.R x Servo quadril pitch.R",
+        "Servo tornozelo.R x Servo quadril roll.R",
+        "Coxa interna.R x Pe.R",
+        "Coxa.R x Pe.R",
+        "Servo tornozelo.R disco x Servo quadril pitch.R disco"
+      ]
+    }
+  }
+}
