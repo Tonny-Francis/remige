@@ -4292,5 +4292,1754 @@
    "inicios": 488,
    "alcancadas": 515
   }
+ },
+ {
+  "nome": "joelho_45",
+  "massa_kg": 1.389,
+  "altura_mm": 442,
+  "nao_cabem": [],
+  "colisoes_internas": [],
+  "curso_graus": {
+   "quadril": [
+    -74,
+    120
+   ],
+   "joelho": [
+    -150,
+    86
+   ],
+   "tornozelo": [
+    -106,
+    134
+   ]
+  },
+  "torque_em_pe_nm": 0.33,
+  "de_brucos": {
+   "torque_pico_nm": 0.34,
+   "inicios": 661,
+   "caminho": [
+    {
+     "tronco": -85,
+     "quadril": 104,
+     "joelho": -48,
+     "tornozelo": 29,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": true
+    },
+    {
+     "tronco": -80,
+     "quadril": 104,
+     "joelho": -48,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -75,
+     "quadril": 104,
+     "joelho": -48,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -75,
+     "quadril": 96,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 96,
+     "joelho": -48,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 96,
+     "joelho": -48,
+     "tornozelo": 17,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 88,
+     "joelho": -48,
+     "tornozelo": 25,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 88,
+     "joelho": -48,
+     "tornozelo": 20,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 88,
+     "joelho": -56,
+     "tornozelo": 28,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 88,
+     "joelho": -56,
+     "tornozelo": 23,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -56,
+     "tornozelo": 31,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -48,
+     "tornozelo": 23,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 80,
+     "joelho": -48,
+     "tornozelo": 18,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -48,
+     "tornozelo": 26,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 72,
+     "joelho": -48,
+     "tornozelo": 21,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 72,
+     "joelho": -48,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 64,
+     "joelho": -48,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 64,
+     "joelho": -48,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": -45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": 0,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -48,
+     "tornozelo": 30,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 17,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 40,
+     "joelho": -40,
+     "tornozelo": 25,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 40,
+     "joelho": -40,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 32,
+     "joelho": -40,
+     "tornozelo": 28,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 32,
+     "joelho": -40,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 24,
+     "joelho": -40,
+     "tornozelo": 31,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 24,
+     "joelho": -32,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -24,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 16,
+     "joelho": -24,
+     "tornozelo": 18,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 8,
+     "joelho": -24,
+     "tornozelo": 26,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 18,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    }
+   ]
+  },
+  "de_costas": {
+   "torque_pico_nm": null,
+   "inicios": 618,
+   "alcancadas": 694
+  }
+ },
+ {
+  "nome": "joelho_35",
+  "massa_kg": 1.389,
+  "altura_mm": 442,
+  "nao_cabem": [],
+  "colisoes_internas": [],
+  "curso_graus": {
+   "quadril": [
+    -80,
+    114
+   ],
+   "joelho": [
+    -150,
+    92
+   ],
+   "tornozelo": [
+    -112,
+    128
+   ]
+  },
+  "torque_em_pe_nm": 0.27,
+  "de_brucos": {
+   "torque_pico_nm": 0.34,
+   "inicios": 627,
+   "caminho": [
+    {
+     "tronco": -75,
+     "quadril": 88,
+     "joelho": -16,
+     "tornozelo": 3,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": true
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -16,
+     "tornozelo": -2,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -24,
+     "tornozelo": 6,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 9,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 80,
+     "joelho": -32,
+     "tornozelo": 17,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -32,
+     "tornozelo": 12,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 20,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 15,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 23,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 18,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 13,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 21,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 56,
+     "joelho": -32,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -32,
+     "tornozelo": 11,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": 0,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 40,
+     "joelho": -32,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 40,
+     "joelho": -24,
+     "tornozelo": 14,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 40,
+     "joelho": -24,
+     "tornozelo": 9,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 32,
+     "joelho": -24,
+     "tornozelo": 17,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 32,
+     "joelho": -24,
+     "tornozelo": 12,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -24,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -16,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 18,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    }
+   ]
+  },
+  "de_costas": {
+   "torque_pico_nm": null,
+   "inicios": 738,
+   "alcancadas": 887
+  }
+ },
+ {
+  "nome": "joelho_40",
+  "massa_kg": 1.389,
+  "altura_mm": 442,
+  "nao_cabem": [],
+  "colisoes_internas": [],
+  "curso_graus": {
+   "quadril": [
+    -78,
+    116
+   ],
+   "joelho": [
+    -150,
+    90
+   ],
+   "tornozelo": [
+    -108,
+    130
+   ]
+  },
+  "torque_em_pe_nm": 0.3,
+  "de_brucos": {
+   "torque_pico_nm": 0.36,
+   "inicios": 640,
+   "caminho": [
+    {
+     "tronco": -80,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": true
+    },
+    {
+     "tronco": -75,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 88,
+     "joelho": -40,
+     "tornozelo": 17,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 25,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 80,
+     "joelho": -32,
+     "tornozelo": 17,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -32,
+     "tornozelo": 12,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -24,
+     "tornozelo": 4,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -24,
+     "tornozelo": -1,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 72,
+     "joelho": -24,
+     "tornozelo": 7,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -24,
+     "tornozelo": 2,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -32,
+     "tornozelo": 10,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 18,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -48,
+     "tornozelo": 26,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 72,
+     "joelho": -48,
+     "tornozelo": 21,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 64,
+     "joelho": -48,
+     "tornozelo": 29,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 21,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": -45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": 0,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 19,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 27,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 19,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 48,
+     "joelho": -24,
+     "tornozelo": 11,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -24,
+     "tornozelo": 6,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 40,
+     "joelho": -24,
+     "tornozelo": 14,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 40,
+     "joelho": -16,
+     "tornozelo": 6,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 40,
+     "joelho": -16,
+     "tornozelo": 1,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 32,
+     "joelho": -16,
+     "tornozelo": 9,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 32,
+     "joelho": -16,
+     "tornozelo": 4,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -16,
+     "tornozelo": 12,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -32,
+     "tornozelo": 28,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 24,
+     "joelho": -32,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -32,
+     "tornozelo": 31,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -24,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -16,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 18,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    }
+   ]
+  },
+  "de_costas": {
+   "torque_pico_nm": null,
+   "inicios": 659,
+   "alcancadas": 823
+  }
+ },
+ {
+  "nome": "joelho_40_pelve_1cm",
+  "massa_kg": 1.389,
+  "altura_mm": 452,
+  "nao_cabem": [],
+  "colisoes_internas": [],
+  "curso_graus": {
+   "quadril": [
+    -84,
+    124
+   ],
+   "joelho": [
+    -150,
+    96
+   ],
+   "tornozelo": [
+    -108,
+    130
+   ]
+  },
+  "torque_em_pe_nm": 0.3,
+  "de_brucos": {
+   "torque_pico_nm": 0.37,
+   "inicios": 726,
+   "caminho": [
+    {
+     "tronco": -80,
+     "quadril": 96,
+     "joelho": -24,
+     "tornozelo": 8,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": true
+    },
+    {
+     "tronco": -75,
+     "quadril": 96,
+     "joelho": -24,
+     "tornozelo": 3,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -75,
+     "quadril": 96,
+     "joelho": -32,
+     "tornozelo": 11,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -75,
+     "quadril": 96,
+     "joelho": -40,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 96,
+     "joelho": -40,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 88,
+     "joelho": -40,
+     "tornozelo": 17,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 88,
+     "joelho": -40,
+     "tornozelo": 12,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 20,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 15,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -48,
+     "tornozelo": 23,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 80,
+     "joelho": -48,
+     "tornozelo": 18,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -48,
+     "tornozelo": 26,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 18,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 13,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 21,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": -45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": 0,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -56,
+     "tornozelo": 30,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -48,
+     "tornozelo": 27,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 19,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -32,
+     "tornozelo": 11,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 19,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 40,
+     "joelho": -32,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 40,
+     "joelho": -32,
+     "tornozelo": 17,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 32,
+     "joelho": -32,
+     "tornozelo": 25,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 32,
+     "joelho": -32,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -32,
+     "tornozelo": 28,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -24,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -16,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 18,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    }
+   ]
+  },
+  "de_costas": {
+   "torque_pico_nm": null,
+   "inicios": 698,
+   "alcancadas": 773
+  }
+ },
+ {
+  "nome": "joelho_35_pelve_1cm",
+  "massa_kg": 1.389,
+  "altura_mm": 452,
+  "nao_cabem": [],
+  "colisoes_internas": [],
+  "curso_graus": {
+   "quadril": [
+    -88,
+    120
+   ],
+   "joelho": [
+    -150,
+    98
+   ],
+   "tornozelo": [
+    -112,
+    128
+   ]
+  },
+  "torque_em_pe_nm": 0.27,
+  "de_brucos": {
+   "torque_pico_nm": 0.36,
+   "inicios": 714,
+   "caminho": [
+    {
+     "tronco": -80,
+     "quadril": 96,
+     "joelho": -40,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": true
+    },
+    {
+     "tronco": -75,
+     "quadril": 96,
+     "joelho": -40,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 96,
+     "joelho": -40,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -70,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 88,
+     "joelho": -32,
+     "tornozelo": 9,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -65,
+     "quadril": 80,
+     "joelho": -32,
+     "tornozelo": 17,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -32,
+     "tornozelo": 12,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -60,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 20,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 80,
+     "joelho": -40,
+     "tornozelo": 15,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 72,
+     "joelho": -40,
+     "tornozelo": 23,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -55,
+     "quadril": 72,
+     "joelho": -32,
+     "tornozelo": 15,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 72,
+     "joelho": -32,
+     "tornozelo": 10,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -50,
+     "quadril": 64,
+     "joelho": -32,
+     "tornozelo": 18,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 64,
+     "joelho": -32,
+     "tornozelo": 13,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -45,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 21,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 64,
+     "joelho": -40,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 56,
+     "joelho": -40,
+     "tornozelo": 24,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -40,
+     "quadril": 56,
+     "joelho": -32,
+     "tornozelo": 16,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 56,
+     "joelho": -32,
+     "tornozelo": 11,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -35,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 19,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -90,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": -45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": 0,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -40,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 48,
+     "joelho": -32,
+     "tornozelo": 14,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -30,
+     "quadril": 40,
+     "joelho": -32,
+     "tornozelo": 22,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 40,
+     "joelho": -32,
+     "tornozelo": 17,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -25,
+     "quadril": 32,
+     "joelho": -32,
+     "tornozelo": 25,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 32,
+     "joelho": -32,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -32,
+     "tornozelo": 28,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -24,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 24,
+     "joelho": -16,
+     "tornozelo": 12,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -20,
+     "quadril": 16,
+     "joelho": -16,
+     "tornozelo": 20,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 16,
+     "joelho": -16,
+     "tornozelo": 15,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -15,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 23,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    },
+    {
+     "tronco": -10,
+     "quadril": 8,
+     "joelho": -16,
+     "tornozelo": 18,
+     "pescoco": 45,
+     "apoia_tronco_ou_cabeca": false
+    }
+   ]
+  },
+  "de_costas": {
+   "torque_pico_nm": null,
+   "inicios": 753,
+   "alcancadas": 894
+  }
  }
 ]

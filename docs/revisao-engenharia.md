@@ -611,6 +611,76 @@ menor (D-G4). Até a medição do E2 isso é estimativa: com uma resistência t�
 **Não testado:** se a política aprende com as regras novas. Na CPU do Mac o MJX faz ~1.600
 passos/s, pouco demais para dizer algo. Isso só se vê numa rodada de GPU.
 
+## Testes de desenho depois da rodada 5 (29/11/2026)
+
+`sim/variantes_desenho.py` gera o modelo com medidas trocadas (sem mexer no `params.json`) e
+mede, com o servo 12 V: (1) o corpo parado na pose de referência, sem política, e (2) a
+política da rodada 5 andando, 20 tentativas por comando. A política foi treinada no corpo
+atual, então (1) é o que decide o desenho; (2) só diz se ela ainda se vira sem novo treino.
+
+| Variante | Incl. parado | Joelho parado | Quedas | Incl. andando | Joelho andando | Só empurrões |
+|---|---|---|---|---|---|---|
+| atual (joelho 5,8 cm atrás) | 3,1° | 0,42 N·m, 1,5 W | 3% | 11° | 0,56 N·m, 2,3 W | 42% |
+| centro de massa 1 cm para trás | 2,6° | 0,39, 1,4 W | 18% | 13° | 0,49, 1,9 W | 70% |
+| centro de massa 2 cm para trás | 2,2° | 0,36, 1,2 W | 31% | 15° | 0,44, 1,6 W | 84% |
+| centro de massa 1 cm para a frente | 3,5° | 0,45, 1,7 W | 5% | 10° | 0,62, 2,6 W | 49% |
+| joelho a 4,5 cm | 2,8° | 0,34, 1,2 W | 3% | 12° | 0,44, 1,6 W | 50% |
+| **joelho a 3,5 cm** | 2,5° | **0,29, 1,0 W** | 2% | 13° | **0,36, 1,3 W** | 56% |
+| joelho a 3,5 cm + centro de massa 1 cm para trás | 2,0° | 0,26, 0,9 W | 34% | 16° | 0,30, 1,0 W | 84% |
+
+O que mostram:
+
+1. **A inclinação de 11° não é do centro de massa.** Parado, o corpo atual fica a só 3°. Os
+   11° são do jeito de andar que a política aprendeu (ela se inclina para a frente para
+   andar). Puxar o centro de massa para trás piora tudo: ela se inclina ainda mais e cai mais.
+   A hipótese que levantei antes (bateria mais para trás para corrigir a inclinação) **está
+   descartada**; a inclinação se ataca no treino (custo de inclinação maior, ou medida
+   relativa à vertical do apoio), não no corpo.
+2. **A alavanca do joelho é a mudança de desenho que vale.** Com o joelho a 3,5 cm da linha do
+   peso, parado ele fica em 1,0 W (no limite estimado, antes 1,5 W) e andando o torque cai
+   36% (0,56 → 0,36 N·m), com a mesma política, sem treino novo, e sem cair mais. O preço:
+   coxa de 89 → 79 mm e canela de 104 → 93 mm (a altura em pé é a mesma), o que encurta o
+   agachamento e pode mudar o caminho de levantar de bruços. Antes de adotar: refazer o
+   `estudo_corpo.py` (levantar) e o `fit_check.py` com o joelho novo.
+3. **Quadril (limite da ação):** não dá para testar sem treinar, porque mudar a escala da
+   ação muda o que a política atual faz. Hoje a ação do quadril vai até ±8,6° (abrir) e
+   ±5,7° (girar), enquanto a junta permite 10°/20° e a peça 30°/23°. Fica para a próxima
+   rodada de GPU, junto com o sinal de ritmo zerado no modo parado.
+
+## Joelho mais curto: levantar e encaixe (29/11/2026)
+
+Variantes `joelho_*` em `blender/variantes.py` (partem da v8.2; o `params.json` não mudou),
+estudo de levantar em `sim/estudo_corpo.py`, encaixe com o `blender/fit_check.py` e andar
+com `sim/variantes_desenho.py` (política da rodada 5, servo 12 V).
+
+| Joelho atrás da linha do peso | 5,8 cm (atual) | 4,5 cm | 4,0 cm | 3,5 cm |
+|---|---|---|---|---|
+| Coxa / canela | 89 / 104 mm | 83 / 97 | 81 / 95 | 79 / 93 |
+| Joelho parado | 0,42 N·m, 1,5 W | 0,34, 1,2 W | 0,32, 1,1 W | 0,29, **1,0 W** |
+| Joelho andando | 0,56 N·m, 2,3 W | 0,44, 1,6 W | 0,40, 1,4 W | 0,36, 1,3 W |
+| Quedas andando (sem treino novo) | 3% | 3% | 2% | 2% |
+| Curso do quadril / joelho | −66/128°, −150/80° | −74/120, −150/86 | −78/116, −150/90 | −80/114, −150/92 |
+| Levantar de bruços: torque | 18% da trava | 18% | 19% | 18% |
+| Levantar de bruços: tronco no começo | **90° (deitado reto)** | 85° | 80° | 75° |
+| Peças cabem, sem colisão, quadril livre, base de carga | sim | sim | sim | sim |
+
+1. **Tudo cabe** em todas: nenhuma peça fora, nenhuma colisão, o quadril gira livre com
+   3,2 mm de folga e ele ainda senta na base de carga.
+2. **O levantar de bruços continua existindo e com o mesmo esforço** (18 a 19%), mas o
+   começo piora: com o joelho mais curto, o caminho só começa com o tronco já levantado
+   (75° a 85°) e não deitado reto (90°). Foi exatamente isso que a pelve baixa da v8.2
+   resolveu. Subir o tronco mais 1 cm (`joelho_40_pelve_1cm`, `joelho_35_pelve_1cm`) **não**
+   recupera: os dois começam a 80°.
+3. **O compromisso é este:** cada centímetro a menos no joelho tira ~0,05 a 0,06 N·m parado
+   (~0,15 W) e custa ~5° no começo do levantar. Só o de 3,5 cm fica dentro do limite de
+   calor parado, e esse limite é estimado.
+
+**Recomendação:** não mudar o `params.json` ainda. Decidir com a medição do servo (E2):
+- se a resistência térmica real for menor que a estimada e 1,2 W parado couber, **4,5 cm**
+  (perde só 5° no começo do levantar);
+- se não couber, **3,5 cm**, e estudar o levantar com dinâmica (o empurrão da cabeça e do
+  pescoço para sair de deitado reto até 75°), que o estudo estático não vê.
+
 ## Decisões do usuário (29/11/2026)
 
 | Pergunta | Decisão | Consequência no projeto |

@@ -103,6 +103,33 @@ construir, junto com os portões.
     saiu abaixo do pedido: 3,8 de 5, 7,5 de 10, 10,6 de 15 e 5,9 de 8 cm/s com giro de
     0,25 para 0,4 rad/s pedidos.
 
+- **29/11/2026, rodada 5: primeira com o servo real** (g6.xlarge com L4, porque não havia
+  g6e; 176 milhões de passos em 61 min a ~64 mil/s; política em
+  `gpu/saida/rodada5/saida/politica_gpu.npz`, fora do git). Prova com o servo 12 V, comparada
+  com a política anterior no mesmo servo:
+
+  | | Antes | Rodada 5 |
+  |---|---|---|
+  | Quedas (normal) | 0,7% | 2,3% |
+  | Erro de velocidade | 1,6 cm/s | **1,0** (passa) |
+  | Estresse: quedas | 98% | **67%** |
+  | Só atraso de 20 a 40 ms | 65% | **3%** |
+  | Só empurrões | 52% | 43% |
+  | Joelho: torque eficaz / calor | 0,66 N·m / 2,9 W | 0,56 / 2,2 W |
+  | Joelho no limite do servo | 19% | 6% |
+  | Parado: pés saindo do chão | 2,3 por s | 2,3 por s (não mudou) |
+  | Parado: deriva | 23 cm | 28 cm |
+  | Inclinação média / máxima | 10° / 19° | 11° / 41° |
+
+  Aprendeu a conviver com o atraso e com o servo real, mas **continua marchando parado** e
+  inclinado ~11°, e o joelho ainda passa do calor estimado. Próximo: entender por que o
+  "parado de verdade" não pegou (a recompensa do relógio de passada pode estar ganhando dele)
+  e a inclinação, antes de outra rodada.
+
+- **Testes de desenho (29/11/2026):** a inclinação de ~11° é do jeito de andar, não do centro
+  de massa (parado o corpo fica a 3°); joelho mais perto da linha do peso (3,5 cm) tira 36%
+  do torque do joelho sem treino novo. Detalhe em [revisao-engenharia.md](revisao-engenharia.md).
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso

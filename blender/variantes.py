@@ -95,6 +95,14 @@ def long_legs(p: dict, s: float) -> None:
     p["body"]["sections"] = [[a + dy, c, w, h] for a, c, w, h in p["body"]["sections"]]
 
 
+def knee_y(p: dict, y: float) -> None:
+    """Joelho mais perto da linha do peso (quadril e tornozelo ficam; coxa e canela encurtam)."""
+    p["leg"]["knee"][0] = y
+
+
+# Variantes "joelho_*" partem do corpo atual (v8.2); as outras, do de antes da pelve baixa.
+DO_ATUAL = ("joelho_",)
+
 VARIANTES: dict[str, list] = {
     "atual": [],
     "pelve_baixa": [(raise_torso, 0.03)],
@@ -107,16 +115,24 @@ VARIANTES: dict[str, list] = {
     "menor_80": [(scale, 0.8, False)],
     "menor_80_aberto": [(scale, 0.8, False), (wide_hips, 0.065)],
     "menor_80_cabeca": [(scale, 0.8, True), (wide_hips, 0.065)],
+    "joelho_45": [(knee_y, -0.045)],
+    "joelho_40": [(knee_y, -0.040)],
+    "joelho_35": [(knee_y, -0.035)],
+    "joelho_40_pelve_1cm": [(knee_y, -0.040), (raise_torso, 0.01)],
+    "joelho_35_pelve_1cm": [(knee_y, -0.035), (raise_torso, 0.01)],
 }
 
 
 def main() -> None:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     OUT.mkdir(parents=True, exist_ok=True)
+    so = [a for a in argv if not a.startswith("--")]  # nomes pedidos; vazio = todas
     for name, ops in VARIANTES.items():
+        if so and name not in so:
+            continue
         P = BD["P"]
         fresh = copy.deepcopy(BASE)
-        if name != "atual":  # o estudo parte do corpo de antes da pelve baixa (v8.1)
+        if name != "atual" and not name.startswith(DO_ATUAL):  # o estudo parte da v8.1
             raise_torso(fresh, -0.02)
         for op in ops:
             op[0](fresh, *op[1:])
