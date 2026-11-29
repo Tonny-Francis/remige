@@ -35,11 +35,11 @@
         <geom name="servo_pitch_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_L" pos="0.0000 -0.0050 -0.0335">
           <joint name="hip_pitch_L" axis="1 0 0" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
-          <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
+          <geom name="coxa_g_L" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_L" pos="0.0000 -0.0460 -0.0760">
             <joint name="knee_L" axis="1 0 0" range="-30 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
-            <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
+            <geom name="canela_g_L" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0580 -0.0860" mass="0.055" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_L" pos="0.0000 0.0580 -0.0860">
               <joint name="ankle_L" axis="1 0 0" range="-50 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
@@ -58,11 +58,11 @@
         <geom name="servo_pitch_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_R" pos="0.0000 -0.0050 -0.0335">
           <joint name="hip_pitch_R" axis="1 0 0" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
-          <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
+          <geom name="coxa_g_R" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_R" pos="0.0000 -0.0460 -0.0760">
             <joint name="knee_R" axis="1 0 0" range="-30 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
-            <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
+            <geom name="canela_g_R" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0580 -0.0860" mass="0.055" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_R" pos="0.0000 0.0580 -0.0860">
               <joint name="ankle_R" axis="1 0 0" range="-50 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
@@ -93,10 +93,16 @@
     </body>
   </worldbody>
   <contact>
-    <!-- só os pés tocam o chão; o resto do corpo não colide (forma simplificada) -->
+    <!-- só os pés (e o tronco, se cair) tocam o chão; as pernas colidem entre si -->
     <pair geom1="pe_L" geom2="chao"/>
     <pair geom1="pe_R" geom2="chao"/>
     <pair geom1="tronco" geom2="chao"/>
+    <!-- uma perna não atravessa a outra -->
+    <pair geom1="pe_L" geom2="pe_R"/>
+    <pair geom1="canela_g_L" geom2="canela_g_R"/>
+    <pair geom1="coxa_g_L" geom2="coxa_g_R"/>
+    <pair geom1="pe_L" geom2="canela_g_R"/>
+    <pair geom1="pe_R" geom2="canela_g_L"/>
   </contact>
   <actuator>
     <position name="hip_yaw_L" joint="hip_yaw_L" kp="12.0" forcerange="-1.9 1.9" inheritrange="1"/>

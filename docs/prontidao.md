@@ -1,0 +1,114 @@
+# Quando o Rémige está pronto para andar de verdade
+
+Combinado em 29/11/2026: os portões são cumpridos **em ordem, sem pular**, e a construção
+só começa depois do ok do treino. Os números são a proposta inicial; mudar um deles é uma
+decisão registrada aqui, com o motivo.
+
+**Estado atual: antes do portão 1.**
+
+## Antes da prova
+
+- [x] Contato entre as pernas na simulação (29/11): pés, canelas e coxas colidem entre si.
+- [x] A prova (29/11): [sim/prova.py](../sim/prova.py), 300 tentativas de 20 s sem
+      perturbação, 300 com todas e 60 por perturbação isolada. Roda em ~30 s no Mac.
+
+```bash
+uv run --no-project --with mujoco --with gymnasium --with stable-baselines3 python -I sim/prova.py gpu/pesos_iniciais.npz
+```
+
+Para virar número, a prova fixou três limites que estavam em palavras: parado, o robô
+deriva no máximo 5 cm em 20 s e os pés saem do chão no máximo 0,2 vez por segundo; pé
+apoiado escorrega no máximo 2 cm/s. A velocidade máxima das juntas é 4,7 rad/s (catálogo
+do STS3215, a medir).
+
+## Portão 1: prova na simulação
+
+- [ ] Quedas em menos de 1% das tentativas
+- [ ] Erro de velocidade de até 1,5 cm/s
+- [ ] Inclinação do tronco: média abaixo de 5°, nunca acima de 15°
+- [ ] Comando parado: fica no lugar, sem marchar
+- [ ] Torque dos servos: média abaixo de 40% do máximo, picos abaixo de 80%
+- [ ] Velocidade das juntas dentro do que o servo alcança
+- [ ] Pés sem arrastar, e uma perna nunca atravessa a outra
+
+## Portão 2: prova de estresse
+
+A mesma prova, em condições piores que as do treino. Passa com pelo menos 95% das
+tentativas sem cair.
+
+- [ ] Chão mais liso e mais áspero
+- [ ] Massa 20% diferente
+- [ ] Servo 30% mais fraco
+- [ ] Atraso nos comandos (20 a 40 ms) e folga nas juntas
+- [ ] IMU com ruído e desvio
+- [ ] Empurrões
+
+## Portão 3: outro simulador
+
+- [ ] A política treinada na física leve da GPU passa no portão 1 também na física mais
+      precisa do Mac (passo de 2 ms, mais iterações). Se só funciona em uma, ela aprendeu
+      um truque do simulador.
+
+## Portão 4: servos medidos
+
+É o passo que mais pesa para dar certo no mundo real. Pede um STS3215 na mão.
+
+- [ ] Medir atraso, folga, torque e velocidade do servo de verdade
+- [ ] Pôr as medidas no modelo e treinar de novo
+- [ ] Repetir os portões 1 a 3
+
+## Portão 5: robô de verdade, por etapas
+
+- [ ] Pendurado no ar
+- [ ] No chão, com um cordão de segurança
+- [ ] Solto: anda 1 metro em 9 de 10 tentativas sem cair
+
+## Observações das rodadas
+
+- **29/11/2026, primeira rodada que treinou na GPU** (partindo de 91,3 milhões de passos
+  do Mac): os 16 robôs da gravação andam buscando equilíbrio, balançando e quase tombando.
+  Nas gravações não há empurrões, então o balanço vem do próprio andar. Suspeitas ainda
+  não testadas:
+  - o roll do quadril está limitado demais para passar o peso de um pé para o outro;
+  - o passo mais lento deixa cada pé mais tempo no ar;
+  - a punição por inclinar o tronco é fraca perto dos pontos por seguir a velocidade;
+  - se a recompensa não resolver: largura dos pés e altura do centro de massa.
+- **Resultado dessa rodada** (213 milhões de passos na GPU, 40 min; política em
+  `gpu/saida/rodada3/politica_gpu.npz`, fora do git):
+  - na medição do treino, com variações e empurrões: 17,4 s em pé de 20 na última medição;
+  - na física precisa do Mac, **sem variações nem empurrões**, 5 tentativas por comando
+    (não é a prova dos portões): nenhuma queda em 25 e parado ficou parado; a velocidade
+    saiu abaixo do pedido: 3,8 de 5, 7,5 de 10, 10,6 de 15 e 5,9 de 8 cm/s com giro de
+    0,25 para 0,4 rad/s pedidos.
+
+### Prova da rodada 1 (29/11/2026)
+
+| Portão 1 | Medido | Limite | |
+|---|---|---|---|
+| Quedas | 0,7% | até 1% | passa |
+| Erro de velocidade | 2,0 cm/s | até 1,5 | falha |
+| Inclinação média | 10,0° | até 5° | falha |
+| Inclinação máxima (99%) | 17,5° | até 15° | falha |
+| Parado: deriva | 4,6 cm | até 5 | passa |
+| Parado: pés saindo do chão | 2,3 por s (marcha) | até 0,2 | falha |
+| Torque médio / pico | 13% / 51% | até 40% / 80% | passa |
+| Velocidade das juntas | 5,8 rad/s | até 4,7 | falha |
+| Pés arrastando | 1,2 cm/s | até 2 | passa |
+| Pernas se tocando | 1,3% das tentativas | 0% | falha |
+
+Portão 2: **98,7% de quedas**. Uma perturbação de cada vez: **atraso de 20 a 40 ms, 100%**;
+empurrões, 35%; IMU com ruído, 2%; atrito, massa, força dos servos e leitura das juntas, 0%.
+Na física leve da GPU os números são praticamente os mesmos (portão 3 promissor).
+
+### O que mudou para a rodada 2
+
+- **Atraso no comando** de 0 a 40 ms, sorteado a cada episódio; a rede passa a ver as duas
+  últimas ações (observação de 41 para 51, entradas novas com peso zero).
+- **Inclinação** do tronco custa bem mais (`8 × seno²`).
+- **Parado:** pé fora do chão e junta em movimento custam pontos; 20% dos comandos são parado.
+- **Velocidade:** a recompensa usa a velocidade suavizada em meia passada e é mais exigente.
+- **Juntas** acima de 4 rad/s perdem pontos; pés a menos de 6,5 cm um do outro também.
+- Testado e **descartado**: ampliar os limites do quadril. O comando bate no limite em até
+  54% do tempo, mas ampliar fazia a política começar pior (erro de 4,3 contra 2,0 cm/s). Fica
+  para decidir depois da rodada 2.
+

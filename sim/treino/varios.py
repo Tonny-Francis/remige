@@ -27,7 +27,7 @@ from equilibrio import ACTION_SCALE, EPISODE_S, LEGS, MODEL, SUBSTEPS, filtered 
 
 POLICY = HERE / "politica.zip"
 SPACING = 0.7
-REF_ATTRS = ("joint", "geom1", "site", "objname", "body")
+REF_ATTRS = ("joint", "geom1", "geom2", "site", "objname", "body")
 
 
 def build(n: int) -> str:

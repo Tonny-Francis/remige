@@ -64,11 +64,11 @@ def leg(sd: str, sx: int) -> str:
         <geom name="servo_pitch_{sd}" type="box" size="{f(*S)}" pos="{f(0, dy_hip - (ln / 2 - sh), dz_hip)}" mass="{STS['mass'] + 0.017}" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_{sd}" pos="{f(0, dy_hip, dz_hip)}">
           <joint name="hip_pitch_{sd}" axis="1 0 0" range="-60 60" {JOINT}/>
-          <geom type="capsule" fromto="{f(0, 0, 0, 0, *rel_knee)}" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
+          <geom name="coxa_g_{sd}" type="capsule" fromto="{f(0, 0, 0, 0, *rel_knee)}" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_{sd}" type="box" size="{f(*S)}" pos="{f(0, *rel_knee)}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_{sd}" pos="{f(0, *rel_knee)}">
             <joint name="knee_{sd}" axis="1 0 0" range="-30 120" {JOINT}/>
-            <geom type="capsule" fromto="{f(0, 0, 0, 0, *rel_ankle)}" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
+            <geom name="canela_g_{sd}" type="capsule" fromto="{f(0, 0, 0, 0, *rel_ankle)}" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_{sd}" type="box" size="{f(*S)}" pos="{f(0, *rel_ankle)}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_{sd}" pos="{f(0, *rel_ankle)}">
               <joint name="ankle_{sd}" axis="1 0 0" range="-50 50" {JOINT}/>
@@ -199,10 +199,16 @@ MALHAS_ASSET  </asset>
     </body>
   </worldbody>
   <contact>
-    <!-- só os pés tocam o chão; o resto do corpo não colide (forma simplificada) -->
+    <!-- só os pés (e o tronco, se cair) tocam o chão; as pernas colidem entre si -->
     <pair geom1="pe_L" geom2="chao"/>
     <pair geom1="pe_R" geom2="chao"/>
     <pair geom1="tronco" geom2="chao"/>
+    <!-- uma perna não atravessa a outra -->
+    <pair geom1="pe_L" geom2="pe_R"/>
+    <pair geom1="canela_g_L" geom2="canela_g_R"/>
+    <pair geom1="coxa_g_L" geom2="coxa_g_R"/>
+    <pair geom1="pe_L" geom2="canela_g_R"/>
+    <pair geom1="pe_R" geom2="canela_g_L"/>
   </contact>
   <actuator>
 {chr(10).join(acts)}
