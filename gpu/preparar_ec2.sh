@@ -35,7 +35,7 @@ uv pip install --python .venv-gpu "jax[cuda12]==0.8.2" mujoco==4.0.1 mujoco-mjx=
 
 echo "== refino por ${MINUTOS} min"
 mkdir -p gpu/saida
-.venv-gpu/bin/python gpu/treinar_gpu.py --minutos "${MINUTOS}" 2>&1 | grep -v -i "warp\|deprecat" | tee gpu/saida/log.txt
+.venv-gpu/bin/python gpu/treinar_gpu.py --minutos "${MINUTOS}" 2>&1 | grep --line-buffered -v -i "warp\|deprecat" | tee gpu/saida/log.txt
 
 echo "== pronto. Traga gpu/saida para o Mac. A máquina desliga em 10 min."
 sudo shutdown -c || true
