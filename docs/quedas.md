@@ -37,7 +37,7 @@ supostas para o motor; mediana das 24 quedas com servos firmes.
 | Inclinar a cabeça (micro) | 0,9 a 2,9 N·m (4 a 13×) | 1,1 N·m (5×) |
 
 Nas piores quedas (p90) os valores chegam a até 3 vezes esses. Não há dado publicado de quanto
-essas engrenagens aguentam em pancada; as fontes nem concordam sobre o material delas.
+essas engrenagens aguentam em pancada (a ficha diz cobre no STS3215 e metal no SCS0009).
 
 ## O que ajuda
 
@@ -45,7 +45,8 @@ essas engrenagens aguentam em pancada; as fontes nem concordam sobre o material 
   nas engrenagens cai cerca de 60%.
 - **Encolher ao perceber a queda** (pescoço e pernas, pose por lado, a 4,7 rad/s): protege a
   cabeça (para trás ela deixa de tocar; de lado ~310 → ~120 N; de frente ~800 → ~90 N), mas o
-  pescoço continua levando o tranco, de frente até mais. Vale para a casca, não para a engrenagem.
+  pescoço continua levando o tranco, de frente até mais, e o **tronco** (bateria e placas) passa
+  a levar mais: de costas, ~520 → ~1.040 N. Vale para a casca da cabeça, não para a engrenagem.
 - **Soltar os servos** não ajuda: o que pesa é a inércia do motor atrás da redução.
 
 ## O que fazer antes de montar

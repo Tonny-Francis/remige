@@ -91,6 +91,19 @@ construir, junto com os portões.
     saiu abaixo do pedido: 3,8 de 5, 7,5 de 10, 10,6 de 15 e 5,9 de 8 cm/s com giro de
     0,25 para 0,4 rad/s pedidos.
 
+### Fichas dos servos conferidas (29/11/2026): três alertas
+
+- **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso
+  ([ficha](https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf),
+  limite ajustável). A bateria 2S cheia dá 8,4 V.
+- **Torque nominal:** 0,49 N·m (trava 1,91). Na simulação, andando a 10 cm/s, o joelho usa
+  0,55 a 0,57 N·m eficazes (0,58 a 0,60 parado, marchando). O limite do portão 1 (média até
+  40% da trava, 0,76 N·m) está acima do nominal.
+- **Velocidade:** 52 RPM sem carga = 5,4 rad/s (a prova usa 4,7, valor da versão de 12 V). A
+  simulação **não limita** a velocidade, e joelho e tornozelo chegam a ~6 rad/s.
+
+Nenhum limite foi mudado; decidir com a revisão do engenheiro.
+
 ### Prova da rodada 1 (29/11/2026)
 
 | Portão 1 | Medido | Limite | |
