@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rémige na GPU</title>
+<style>
+  :root { --bg:#17130f; --painel:#211b15; --texto:#efe3cc; --fraco:#b9a88a; --laranja:#e0571f; --linha:#3a3027; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--texto); font:14px/1.4 -apple-system, "Avenir Next", sans-serif; }
+  body { display:flex; flex-direction:column; }
+  header { padding:10px 16px; border-bottom:1px solid var(--linha); display:flex; flex-wrap:wrap; gap:6px 22px; align-items:baseline; }
+  h1 { font-size:15px; margin:0; color:var(--laranja); letter-spacing:.04em; }
+  .n { display:grid; } .n b { font-size:18px; font-variant-numeric:tabular-nums; } .n span { color:var(--fraco); font-size:11px; }
+  #status { color:var(--fraco); font-size:12px; width:100%; }
+  #cena { flex:1; min-height:0; position:relative; }
+  canvas { display:block; }
+  #graficos { display:flex; gap:10px; padding:5px 12px; border-top:1px solid var(--linha); }
+  figure { margin:0; flex:1; min-width:0; } figcaption { color:var(--fraco); font-size:11px; }
+  svg { width:100%; height:34px; display:block; background:var(--painel); border-radius:6px; }
+  #tabelas { display:flex; gap:10px; padding:0 12px 8px; height:128px; }
+  #tabelas section { flex:1; min-width:0; display:flex; flex-direction:column; }
+  h2 { font-size:11px; color:var(--fraco); margin:0 0 4px; font-weight:600; }
+  .rola { overflow:auto; background:var(--painel); border-radius:6px; flex:1; }
+  table { width:100%; border-collapse:collapse; font-size:11px; font-variant-numeric:tabular-nums; }
+  th, td { padding:3px 7px; text-align:right; white-space:nowrap; } th:first-child, td:first-child { text-align:left; }
+  th { position:sticky; top:0; background:var(--painel); color:var(--fraco); font-weight:500; }
+  tr.caiu td { color:#ff7a45; }
+  header { padding:6px 12px; gap:2px 14px; } header .n b { font-size:14px; } .n span { font-size:10px; }
+  #status { font-size:11px; }
+  body.sem-detalhes #tabelas, body.sem-detalhes #graficos { display:none; }
+  #detalhes { top:46px; }
+  button { position:absolute; right:12px; top:10px; background:var(--painel); color:var(--texto); border:1px solid var(--linha); border-radius:6px; padding:6px 12px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RÉMIGE · TREINO NA GPU</h1>
+  <div class="n"><b id="passos">–</b><span>passos treinados</span></div>
+  <div class="n"><b id="sps">–</b><span>passos por segundo</span></div>
+  <div class="n"><b id="ep">–</b><span>em pé (de 20 s)</span></div>
+  <div class="n"><b id="vel">–</b><span>feito / pedido (cm/s)</span></div>
+  <div class="n"><b id="rec">–</b><span>recompensa</span></div>
+  <div class="n"><b id="robos">–</b><span>Rémiges treinando</span></div>
+  <div class="n"><b id="mac">–</b><span>passos no Mac (antes)</span></div>
+  <div class="n"><b id="total">–</b><span>passos no total</span></div>
+  <div class="n"><b id="vida">–</b><span>experiência na GPU</span></div>
+  <div class="n"><b id="tempo">–</b><span>tempo desta rodada</span></div>
+  <div class="n"><b id="gpu">–</b><span id="gpun">placa</span></div>
+  <div class="n"><b id="desliga">–</b><span>a máquina desliga em</span></div>
+  <div id="status">carregando…</div>
+</header>
+<div id="cena"><button id="pausa">pausar</button><button id="detalhes">esconder detalhes</button></div>
+<div id="graficos">
+  <figure><figcaption>recompensa</figcaption><svg id="g1" viewBox="0 0 100 40" preserveAspectRatio="none"></svg></figure>
+  <figure><figcaption>segundos em pé</figcaption><svg id="g2" viewBox="0 0 100 40" preserveAspectRatio="none"></svg></figure>
+  <figure><figcaption>velocidade feita (laranja) e pedida</figcaption><svg id="g3" viewBox="0 0 100 40" preserveAspectRatio="none"></svg></figure>
+</div>
+<div id="tabelas">
+  <section><h2>Todas as medições</h2><div class="rola"><table><thead><tr><th>passos</th><th>min</th><th>recompensa</th><th>em pé</th><th>pedido</th><th>feito</th></tr></thead><tbody id="t1"></tbody></table></div></section>
+  <section><h2>Os 16 da gravação</h2><div class="rola"><table><thead><tr><th>comando</th><th>andou (cm/s)</th><th>sacolejo (mm)</th><th>situação</th></tr></thead><tbody id="t2"></tbody></table></div></section>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+const box = document.getElementById("cena");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+box.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x17130f);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 50);
+camera.up.set(0, 0, 1); camera.position.set(2.9, -2.6, 2.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.25, 0.15); controls.update();
+scene.add(new THREE.HemisphereLight(0xfff4e0, 0x30261d, 1.5));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1.5, -2, 3); scene.add(sun);
+const grid = new THREE.GridHelper(12, 60, 0x4a3d30, 0x2c241c); grid.rotation.x = Math.PI / 2; scene.add(grid);
+new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }).observe(box);
+
+const modelo = await (await fetch("modelo.json")).json();
+const loader = new STLLoader();
+const pecas = await Promise.all(modelo.malhas.map(async (m) => {
+  const g = await loader.loadAsync("malhas/" + m.arquivo);
+  const r = modelo.refs[m.corpo]; g.translate(-r[0], -r[1], -r[2]); g.computeVertexNormals();
+  return { corpo: m.corpo, g, mat: new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(m.rgba[0], m.rgba[1], m.rgba[2], THREE.SRGBColorSpace), roughness: .6, metalness: .1, flatShading: true }) };
+}));
+
+let grav = null, robos = [], quadro = 0, parado = false, ultimo = null;
+document.getElementById("detalhes").onclick = (e) => { const s = document.body.classList.toggle("sem-detalhes"); e.target.textContent = s ? "mostrar detalhes" : "esconder detalhes"; };
+document.getElementById("pausa").onclick = (e) => { parado = !parado; e.target.textContent = parado ? "continuar" : "pausar"; };
+
+function etiqueta(texto, cor) {
+  const c = document.createElement("canvas"); c.width = 320; c.height = 64; const x = c.getContext("2d");
+  x.font = "600 30px Avenir Next, Helvetica, sans-serif"; x.fillStyle = cor; x.textAlign = "center"; x.fillText(texto, 160, 42);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.scale.set(.5, .1, 1); return s;
+}
+const nomeDo = ([f, , y]) => (f === 0 && y === 0 ? "parado" : `${Math.round(f * 100)} cm/s` + (y ? (y > 0 ? " ↺" : " ↻") : ""));
+const dur = (s) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 60 ? `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s` : `${Math.floor(s)} s`);
+function tabelaRobos(g) {
+  const t = g.corpos.indexOf("tronco");
+  document.getElementById("t2").innerHTML = g.cmds.map((c, i) => {
+    let fim = g.caiu.findIndex((q) => q[i]); const caiu = fim >= 0; if (!caiu) fim = g.pos.length - 1;
+    const a = g.pos[0][i][t], b = g.pos[fim][i][t], seg = Math.max(fim / g.fps, 0.04);
+    const v = (Math.hypot(b[0] - a[0], b[1] - a[1]) / seg) * 100;
+    const z = g.pos.slice(0, fim + 1).map((q) => q[i][t][2]), m = z.reduce((s, x) => s + x, 0) / z.length;
+    const sac = Math.sqrt(z.reduce((s, x) => s + (x - m) ** 2, 0) / z.length) * 1000;
+    return `<tr class="${caiu ? "caiu" : ""}"><td>${nomeDo(c)}</td><td>${v.toFixed(1)}</td><td>${sac.toFixed(1)}</td><td>${caiu ? "caiu em " + (fim / g.fps).toFixed(1) + " s" : "em pé"}</td></tr>`;
+  }).join("");
+}
+function montar(g) {
+  tabelaRobos(g);
+  robos.forEach((r) => scene.remove(r.grupo)); robos = [];
+  const n = g.cmds.length, col = Math.ceil(Math.sqrt(n));
+  for (let i = 0; i < n; i++) {
+    const grupo = new THREE.Group();
+    grupo.position.set((i % col - (col - 1) / 2) * 0.85, (Math.floor(i / col) - (Math.ceil(n / col) - 1) / 2) * 1.15, 0);
+    const meshes = pecas.map((p) => { const m = new THREE.Mesh(p.g, p.mat); grupo.add(m); return { m, b: g.corpos.indexOf(p.corpo) }; });
+    const nome = nomeDo(g.cmds[i]);
+    const ok = etiqueta(nome, "#efe3cc"), caiu = etiqueta(nome + " · caiu", "#ff7a45");
+    ok.position.set(0, 0, .6); caiu.position.set(0, 0, .6); grupo.add(ok, caiu);
+    scene.add(grupo); robos.push({ grupo, meshes, ok, caiu });
+  }
+}
+function desenhar(k) {
+  const pos = grav.pos[k], quat = grav.quat[k];
+  robos.forEach((r, i) => {
+    for (const { m, b } of r.meshes) { const p = pos[i][b], q = quat[i][b]; m.position.set(p[0], p[1], p[2]); m.quaternion.set(q[1], q[2], q[3], q[0]); }
+    let c = 0; for (let j = 0; j <= k; j++) c |= grav.caiu[j][i];
+    r.ok.visible = !c; r.caiu.visible = !!c;
+  });
+}
+function linha(id, series) {
+  const todos = series.flatMap((s) => s.v); if (todos.length < 2) return;
+  const lo = Math.min(...todos), hi = Math.max(...todos), d = hi - lo || 1;
+  document.getElementById(id).innerHTML = series.map((s) => `<polyline fill="none" stroke="${s.cor}" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${s.v.map((v, i) => `${(i / Math.max(1, s.v.length - 1)) * 100},${37 - ((v - lo) / d) * 34}`).join(" ")}"/>`).join("");
+}
+async function atualizar() {
+  try {
+    const e = await (await fetch("estado.json")).json(), p = e.progresso, u = p[p.length - 1];
+    const mq = e.maquina || {}, put = (id, v) => (document.getElementById(id).textContent = v);
+    put("robos", e.robos.toLocaleString("pt-BR"));
+    put("mac", e.passos_mac ? (e.passos_mac / 1e6).toFixed(1) + " M" : "–");
+    const gp = u ? +u.passos : 0;
+    put("total", ((gp + (e.passos_mac || 0)) / 1e6).toFixed(1) + " M");
+    put("vida", gp ? (gp * 0.02 / 86400).toFixed(1) + " dias" : "0");
+    put("tempo", mq.treino_s ? dur(mq.treino_s) : "parado");
+    put("gpu", mq.uso !== undefined ? `${mq.uso}% · ${Math.round(mq.temp)} °C` : "–");
+    put("gpun", mq.gpu ? `${mq.gpu} · ${Math.round(mq.watts)} W` : "placa");
+    put("desliga", mq.desliga_em ? dur(Math.max(0, mq.desliga_em - e.agora)) : "–");
+    document.getElementById("t1").innerHTML = [...p].reverse().map((r) => `<tr><td>${(r.passos / 1e6).toFixed(1)} M</td><td>${r.minutos}</td><td>${r.recompensa}</td><td>${r.episodio_s} s</td><td>${r.pedido_cm_s}</td><td>${r.feito_cm_s}</td></tr>`).join("");
+    if (u) {
+      const set = (id, v) => (document.getElementById(id).textContent = v);
+      set("passos", (u.passos / 1e6).toFixed(1) + " M"); set("ep", u.episodio_s + " s");
+      set("vel", `${u.feito_cm_s} / ${u.pedido_cm_s}`); set("rec", u.recompensa);
+      let sps = +u.passos_por_s || 0;
+      if (!sps && p.length > 2) { const a = p[p.length - 2]; sps = (u.passos - a.passos) / ((u.minutos - a.minutos) * 60); }
+      set("sps", sps ? Math.round(sps).toLocaleString("pt-BR") : "–");
+      linha("g1", [{ v: p.map((r) => +r.recompensa), cor: "#e0571f" }]);
+      linha("g2", [{ v: p.map((r) => +r.episodio_s), cor: "#e0571f" }]);
+      linha("g3", [{ v: p.map((r) => +r.pedido_cm_s), cor: "#8a7a62" }, { v: p.map((r) => +r.feito_cm_s), cor: "#e0571f" }]);
+    }
+    if (e.passos !== null && e.versao !== ultimo) {
+      grav = await (await fetch("gravacao.json")).json(); ultimo = e.versao; quadro = 0; montar(grav);
+    }
+    const fase = !mq.treino_s ? "" : p.length < 2 ? (mq.uso < 5 ? " · compilando o treino (acontece uma vez)" : " · treinando; a próxima medição vem aos ~2 milhões de passos") : " · treinando";
+    document.getElementById("status").textContent =
+      (e.maquina_ok ? `ligado na máquina, atualizado há ${e.atraso_s} s` : "sem resposta da máquina (desligada ou ainda conectando)") +
+      fase + (grav ? ` · gravação dos 16 robôs aos ${(grav.passos / 1e6).toFixed(1)} milhões de passos, 6 s em repetição` : " · esperando a primeira gravação");
+  } catch (err) { document.getElementById("status").textContent = "painel sem resposta: " + err; }
+}
+atualizar(); setInterval(atualizar, 4000);
+let antes = 0;
+renderer.setAnimationLoop((t) => {
+  if (grav && t - antes >= 1000 / grav.fps) { antes = t; desenhar(quadro); if (!parado) quadro = (quadro + 1) % grav.pos.length; }
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

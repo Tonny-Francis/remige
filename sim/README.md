@@ -87,8 +87,10 @@ uv run $D python -I sim/treino/andar_treinar.py avaliar                 # segue 
 
 - **Comando:** velocidade para a frente de 0 a 15 cm/s e giro. 15% das vezes o comando é
   zero, e ele marca passo no lugar.
-- **Relógio de passada:** um ciclo de 0,6 s diz quando cada pé deve estar no ar.
-  Levantar o pé na hora certa ganha pontos; arrastar perde.
+- **Relógio de passada:** um ciclo de 0,9 s diz quando cada pé deve estar no ar.
+  Levantar o pé na hora certa ganha pontos; arrastar perde. Com comando zero, os dois
+  pés ficam no chão. A primeira versão (ciclo de 0,6 s, sem custo para o tronco que
+  sacode) saiu um trote.
 - **Variação:** atrito do chão (0,6 a 1,3), massa do tronco (±15%), força dos servos
   (±15%), ruído na IMU e empurrões leves.
 - **Dias de treino:** salva a cada ~1 milhão de passos e continua de onde parou. Ctrl+C

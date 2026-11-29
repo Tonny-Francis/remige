@@ -25,6 +25,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from andar_mjx import AndarMJX, randomization_fn  # noqa: E402
+from gravar import Gravador  # noqa: E402
 
 OUT = HERE / "saida"
 
@@ -69,7 +70,8 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutos", type=float, default=30)
-    ap.add_argument("--passos", type=int, default=300_000_000)
+    ap.add_argument("--passos", type=int, default=200_000_000)
+    ap.add_argument("--avaliacoes", type=int, default=101, help="quantas vezes salvar e medir ao longo dos passos")
     ap.add_argument("--envs", type=int, default=4096)
     ap.add_argument("--pesos", default=str(HERE / "pesos_iniciais.npz"))
     ap.add_argument("--teste", action="store_true", help="poucos robôs e passos, para conferir no Mac")
@@ -109,12 +111,15 @@ def main() -> None:
         q = float(metrics.get("eval/episode_quedas", np.nan))
         w.writerow([step, f"{mins:.1f}", f"{r:.0f}", f"{ln:.1f}", f"{ped:.1f}", f"{feito:.1f}", f"{q:.2f}"])
         log.flush()
-        print(f"{step:>12,} passos  {mins:5.1f} min  recompensa {r:7.0f}  episódio {ln:4.1f} s  "
+        sps = float(metrics.get("training/sps", 0.0))
+        print(f"{step:>12,} passos  {mins:5.1f} min  {sps:7.0f}/s  recompensa {r:7.0f}  episódio {ln:4.1f} s  "
               f"pedido {ped:4.1f} cm/s  feito {feito:4.1f} cm/s", flush=True)
         if mins > a.minutos:  # os pesos desta avaliação já foram salvos
             raise TempoAcabou
 
-    def save(_step, _make_policy, params):
+    gravador = Gravador(OUT)
+
+    def save(step, make_policy, params):
         _norm, policy, value = params[0], params[1], params[2] if len(params) > 2 else None
         if value is None:
             return
@@ -122,12 +127,13 @@ def main() -> None:
         tmp = OUT / "politica_tmp.npz"
         np.savez(tmp, meta=json.dumps({"origem": "gpu", "minutos": round((time.time() - t0) / 60, 1)}), **arr)
         tmp.replace(OUT / "politica_gpu.npz")
+        gravador(step, make_policy, params)  # 16 robôs andando, para a página web
 
-    num_evals = 3 if a.teste else 25
+    num_evals = 3 if a.teste else a.avaliacoes
     kw = dict(
         environment=env, num_timesteps=a.passos, num_evals=num_evals, episode_length=1000, action_repeat=1,
         num_envs=a.envs, num_eval_envs=min(a.envs, 128), batch_size=min(256, a.envs), num_minibatches=8 if a.teste else 32,
-        unroll_length=20, num_updates_per_batch=4, learning_rate=3e-4, entropy_cost=1e-3, discounting=0.98,
+        unroll_length=20, num_updates_per_batch=4, learning_rate=1e-4, entropy_cost=5e-4, discounting=0.98,
         gae_lambda=0.95, max_grad_norm=1.0, normalize_observations=False, reward_scaling=1.0,
         network_factory=factory, randomization_fn=randomization_fn(env), progress_fn=progress,
         policy_params_fn=save, seed=0, restore_params=restore, restore_value_fn=True, deterministic_eval=True,

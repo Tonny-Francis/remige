@@ -6,9 +6,11 @@ para o lado. O que muda:
 
 - Comando: a cada episódio (e às vezes no meio), uma velocidade para a frente (0 a 15 cm/s)
   e uma de giro. 15% das vezes o comando é zero: marcar passo no lugar.
-- Relógio de passada: um ciclo de 0,6 s diz quando cada pé deveria estar no ar
-  (esquerdo de 0 a 40% do ciclo, direito de 50 a 90%). Levantar o pé na hora certa ganha;
+- Relógio de passada: um ciclo de 0,9 s diz quando cada pé deveria estar no ar
+  (esquerdo de 0 a 30% do ciclo, direito de 50 a 80%). Levantar o pé na hora certa ganha;
   pé no chão na hora de estar no ar perde. Isso ensina a dar passo em vez de arrastar.
+  Com comando zero não há relógio: os dois pés ficam no chão. Tronco que sobe e desce ou
+  balança custa pontos, para o andar não virar trote.
 - Variação: atrito do chão, massa do tronco e força dos servos mudam a cada episódio, e há
   empurrões leves, para a política não decorar a simulação.
 
@@ -35,10 +37,10 @@ SCALE = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee": 0.60, "an
 ACTION_SCALE = np.array([SCALE[n.rsplit("_", 1)[0]] for n in LEGS])
 FILTER = 0.4
 EPISODE_S = 20.0
-GAIT_S = 0.6
-SWING = {"L": (0.0, 0.4), "R": (0.5, 0.9)}  # fração do ciclo em que cada pé fica no ar
+GAIT_S = 0.9  # passada calma: cada pé 30% do ciclo no ar, os dois no chão em 40%
+SWING = {"L": (0.0, 0.3), "R": (0.5, 0.8)}  # fração do ciclo em que cada pé fica no ar
 FOOT_CONTACT_Z = 0.012
-CLEARANCE = 0.025  # altura de pé que conta como passo bem dado
+CLEARANCE = 0.015  # altura de pé que conta como passo bem dado
 MAX_FWD, MAX_YAW = 0.15, 0.5
 
 
@@ -182,11 +184,12 @@ class Andar(gym.Env):
         # passada: cada pé no ar na hora dele, firme no chão no resto
         ph = self.phase()
         r_gait, slip = 0.0, 0.0
+        standing = abs(self.cmd[0]) < 0.01 and abs(self.cmd[2]) < 0.05  # parado: os dois pés no chão
         for side, g in self.feet.items():
             h = float(self.d.geom_xpos[g][2])
             down = h < FOOT_CONTACT_Z
             lo, hi = SWING[side]
-            if lo <= ph < hi:
+            if lo <= ph < hi and not standing:
                 r_gait += 0.6 * min(max(h - FOOT_CONTACT_Z, 0.0), CLEARANCE) / CLEARANCE - (0.4 if down else 0.0)
             else:
                 r_gait += 0.2 if down else -0.2
@@ -195,6 +198,9 @@ class Andar(gym.Env):
                     mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_GEOM, g, v, 0)
                     slip += float(v[3] ** 2 + v[4] ** 2)
         up = float(self._R()[2, 2])
+        tv = np.zeros(6)
+        mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, self.torso, tv, 0)
+        shake = 5.0 * tv[5] ** 2 + 0.1 * (tv[0] ** 2 + tv[1] ** 2)  # sobe e desce, e balança
         r = (
             0.5
             + r_vel
@@ -203,6 +209,7 @@ class Andar(gym.Env):
             - 2.0 * (1 - up)
             - 3.0 * abs(z - self.z0)
             - 40.0 * slip
+            - shake
             - 0.05 * float(np.sum((a - self.last) ** 2))
             - 0.0005 * float(np.sum(self.d.qvel[self.qvel_ids] ** 2))
             - 0.01 * float(np.sum((self.d.actuator_force[self.act_ids] / 1.9) ** 2))

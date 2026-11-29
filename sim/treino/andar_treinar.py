@@ -113,7 +113,10 @@ def train() -> None:
         except KeyboardInterrupt:
             atomic_save(model)
             print("parado e salvo; rode de novo para continuar", flush=True)
-    env.close()
+    try:
+        env.close()
+    except (BrokenPipeError, EOFError):  # no Ctrl+C os processos filhos já saíram
+        pass
 
 
 class PesosNumpy:

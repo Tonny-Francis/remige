@@ -20,19 +20,24 @@ from mujoco import mjx
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "sim" / "remige_fisica.xml"
 LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle")]
-SUBSTEPS = 10
+SUBSTEPS = 5
+TIMESTEP = 0.004  # física mais leve que a do Mac (0,002 s), para a GPU render
 SCALE = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee": 0.60, "ankle": 0.50}
 FILTER = 0.4
-GAIT_S = 0.6
-SWING = ((0.0, 0.4), (0.5, 0.9))  # esquerdo, direito
+GAIT_S = 0.9
+SWING = ((0.0, 0.3), (0.5, 0.8))  # esquerdo, direito
 FOOT_CONTACT_Z = 0.012
-CLEARANCE = 0.025
+CLEARANCE = 0.015
 MAX_FWD, MAX_YAW = 0.15, 0.5
 
 
 class AndarMJX(Env):
     def __init__(self, randomize: bool = True):
         self.mj = mujoco.MjModel.from_xml_path(str(MODEL))
+        # O padrão do MuJoCo (100 iterações do solver) é lento demais no MJX.
+        self.mj.opt.timestep = TIMESTEP
+        self.mj.opt.iterations = 4
+        self.mj.opt.ls_iterations = 8
         self.sys = mjx.put_model(self.mj)
         self.randomize_obs = randomize
         m = self.mj
@@ -107,8 +112,14 @@ class AndarMJX(Env):
         info = dict(state.info)
         rng, k_cmd, k_push, k_f, k_obs = jax.random.split(info["rng"], 5)
         a = jnp.clip(action, -1.0, 1.0)
-        target = info["target"] + FILTER * (a - info["target"])
         data = state.pipeline_state
+        # O auto-reset do Brax volta a física ao começo, mas não o info: sem isto o primeiro
+        # passo depois de uma queda mediria uma velocidade absurda (e uma punição enorme).
+        auto = (data.time < 1e-6) & (info["t"] > 0)
+        for k, v0 in (("target", 0.0), ("last", 0.0), ("t", 0.0), ("push_until", -1.0), ("next_push", 3.0), ("next_cmd", 5.0)):
+            info[k] = jnp.where(auto, v0, info[k])
+        prev_torso, prev_feet = data.xpos[self.torso], data.geom_xpos[self.feet]
+        target = info["target"] + FILTER * (a - info["target"])
         ctrl = data.ctrl.at[self.act_ids].set(target * self.scale)
 
         # empurrão leve, de vez em quando
@@ -135,7 +146,7 @@ class AndarMJX(Env):
         up = R[2, 2]
         z = data.xpos[self.torso][2]
         fell = (up < jnp.cos(jnp.deg2rad(40.0))) | (z < self.z0 - 0.07)
-        v = (data.xpos[self.torso] - info["prev_torso"]) / self.dt
+        v = (data.xpos[self.torso] - prev_torso) / self.dt
         fwd_dir = R[:, 1].at[2].set(0.0)
         fwd_dir = fwd_dir / (jnp.linalg.norm(fwd_dir) + 1e-9)
         right = jnp.array([fwd_dir[1], -fwd_dir[0], 0.0])
@@ -146,12 +157,13 @@ class AndarMJX(Env):
         r_yaw = 0.6 * jnp.exp(-((wz - cmd[2]) ** 2) / 0.1)
         ph = jnp.mod(info["phase0"] + t / GAIT_S, 1.0)
         feet = data.geom_xpos[self.feet]
-        feet_v = (feet - info["prev_feet"]) / self.dt
+        feet_v = (feet - prev_feet) / self.dt
         r_gait, slip = 0.0, 0.0
+        standing = (jnp.abs(cmd[0]) < 0.01) & (jnp.abs(cmd[2]) < 0.05)
         for i, (lo, hi) in enumerate(SWING):
             h = feet[i, 2]
             down = h < FOOT_CONTACT_Z
-            swing = (ph >= lo) & (ph < hi)
+            swing = (ph >= lo) & (ph < hi) & ~standing
             r_sw = 0.6 * jnp.clip(h - FOOT_CONTACT_Z, 0.0, CLEARANCE) / CLEARANCE - 0.4 * down
             r_st = jnp.where(down, 0.2, -0.2)
             r_gait = r_gait + jnp.where(swing, r_sw, r_st)
@@ -162,7 +174,9 @@ class AndarMJX(Env):
         r = (0.5 + r_vel + r_yaw + r_gait - 2.0 * (1 - up) - 3.0 * jnp.abs(z - self.z0) - 40.0 * slip
              - 0.05 * jnp.sum((a - info["last"]) ** 2) - 0.0005 * jnp.sum(qv ** 2) - 0.01 * jnp.sum(force ** 2)
              - 1.0 * jnp.sum(side ** 2))
-        r = r - 10.0 * fell
+        w = data.cvel[self.torso, :3]
+        r = r - 5.0 * v[2] ** 2 - 0.1 * (w[0] ** 2 + w[1] ** 2)  # sobe e desce, e balança
+        r = jnp.clip(r, -10.0, 10.0) - 10.0 * fell  # rede de segurança contra picos
 
         info.update(rng=rng, t=t, target=target, last=a, cmd=cmd, next_cmd=next_cmd, push=push,
                     push_until=push_until, next_push=next_push, prev_torso=data.xpos[self.torso], prev_feet=feet)
