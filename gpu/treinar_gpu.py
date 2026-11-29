@@ -93,7 +93,9 @@ def main() -> None:
         pol, val = to_brax(z)
         norm = running_statistics.init_state(specs.Array((env.observation_size,), jnp.dtype("float32")))
         restore = (norm, pol, val)
-        print(f"começando dos pesos do Mac ({meta.get('passos_no_mac', '?'):,} passos)", flush=True)
+        passos_mac = meta.get("passos_no_mac")  # um .npz salvo pela GPU não tem este campo
+        origem = f"pesos do Mac ({passos_mac:,} passos)" if passos_mac else f"pesos de {Path(a.pesos).name}"
+        print(f"começando dos {origem}", flush=True)
     else:
         print("sem pesos do Mac: começando do zero", flush=True)
 
