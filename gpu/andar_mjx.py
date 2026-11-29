@@ -1,5 +1,9 @@
 """O ambiente do andar (sim/treino/andar.py) em MJX/JAX, para treinar na GPU.
 
+Servo real (sim/servo.py): envelope torque × velocidade × tensão e custo do calor, iguais ao
+do Mac. Sem a queda de tensão do pack (o sorteio de 10,5 a 12,6 V cobre) e sem o corte por
+sobrecarga de 2 s.
+
 Mesma observação (41), mesma ação (10), mesma recompensa e mesmas regras do treino no
 Mac, para a política do Mac servir de ponto de partida aqui. Diferenças pequenas, por
 ser JAX: as velocidades do tronco e dos pés saem da diferença de posição entre dois
@@ -9,6 +13,7 @@ força dos servos vem do randomization_fn do Brax (uma por robô).
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import jax
@@ -18,6 +23,10 @@ from brax.envs.base import Env, State
 from mujoco import mjx
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "sim"))
+import servo as servo_real  # noqa: E402  (envelope e calor, iguais ao do Mac)
+
+VAR = servo_real.VARIANTES[servo_real.TREINO["variante"]]
 MODEL = ROOT / "sim" / "remige_fisica.xml"
 LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle")]
 SUBSTEPS = 5
@@ -96,8 +105,19 @@ class AndarMJX(Env):
         cmd = jnp.where(zero, jnp.zeros(3), jnp.array([fwd, 0.0, yaw]))
         return cmd, t + jax.random.uniform(k5, minval=4.0, maxval=10.0)
 
+    def _bateria(self, rng):
+        """Tensão da bateria e força de cada servo, sorteadas por episódio."""
+        k1, k2 = jax.random.split(rng)
+        if not self.randomize_obs:
+            return jnp.asarray(servo_real.TREINO["tensao_fixa"]), jnp.ones(10)
+        lo, hi = servo_real.TREINO["tensao"]
+        flo, fhi = servo_real.TREINO["forca"]
+        return jax.random.uniform(k1, minval=lo, maxval=hi), jax.random.uniform(k2, (10,), minval=flo, maxval=fhi)
+
     def reset(self, rng) -> State:
         rng, k_q, k_c, k_p, k_ph, k_o, k_d = jax.random.split(rng, 7)
+        rng, k_b = jax.random.split(rng)
+        tensao, forca = self._bateria(k_b)
         qpos = jnp.array(self.mj.qpos0).at[self.qpos_ids].add(jax.random.normal(k_q, (10,)) * 0.03)
         data = mjx.make_data(self.sys).replace(qpos=qpos)
         data = mjx.forward(self.sys, data)
@@ -109,9 +129,10 @@ class AndarMJX(Env):
             "next_cmd": next_cmd, "phase0": jax.random.uniform(k_ph), "next_push": jax.random.uniform(k_p, minval=2.0, maxval=5.0),
             "push_until": jnp.zeros(()) - 1.0, "push": jnp.zeros(3),
             "prev_torso": data.xpos[self.torso], "prev_feet": data.geom_xpos[self.feet],
+            "tensao": tensao, "forca": forca, "calor": jnp.zeros(10),
         }
         obs = self._obs(data, info, k_o)
-        metrics = {"fwd": jnp.zeros(()), "cmd_fwd": cmd[0], "quedas": jnp.zeros(())}
+        metrics = {"fwd": jnp.zeros(()), "cmd_fwd": cmd[0], "quedas": jnp.zeros(()), "calor_w": jnp.zeros(())}
         return State(data, obs, jnp.zeros(()), jnp.zeros(()), metrics, info)
 
     def step(self, state: State, action) -> State:
@@ -124,6 +145,11 @@ class AndarMJX(Env):
         auto = (data.time < 1e-6) & (info["t"] > 0)
         new_delay = jax.random.randint(k_d, (), 0, MAX_DELAY + 1) * int(self.randomize_obs)
         info["delay"] = jnp.where(auto, new_delay, info["delay"])
+        rng, k_b = jax.random.split(rng)
+        tensao, forca = self._bateria(k_b)
+        info["tensao"] = jnp.where(auto, tensao, info["tensao"])
+        info["forca"] = jnp.where(auto, forca, info["forca"])
+        info["calor"] = jnp.where(auto, 0.0, info["calor"])
         for k, v0 in (("target", 0.0), ("last", 0.0), ("last2", 0.0), ("vel_f", 0.0), ("t", 0.0), ("push_until", -1.0), ("next_push", 3.0), ("next_cmd", 5.0)):
             info[k] = jnp.where(auto, v0, info[k])
         prev_torso, prev_feet = data.xpos[self.torso], data.geom_xpos[self.feet]
@@ -142,8 +168,13 @@ class AndarMJX(Env):
         xfrc = data.xfrc_applied.at[self.torso, :3].set(jnp.where(t < push_until, push, 0.0))
         data = data.replace(ctrl=ctrl, xfrc_applied=xfrc)
 
+        sys_ = self.sys
+
         def body(_, d):
-            return mjx.step(self.sys, d)
+            # servo real: o torque máximo cai com a velocidade e com a tensão da bateria
+            lo, hi = servo_real.envelope(jnp, d.qvel[self.qvel_ids], info["tensao"], VAR, info["forca"])
+            fr = sys_.actuator_forcerange.at[self.act_ids, 0].set(lo).at[self.act_ids, 1].set(hi)
+            return mjx.step(sys_.replace(actuator_forcerange=fr), d)
 
         data = jax.lax.fori_loop(0, SUBSTEPS, body, data)
         t = t + self.dt
@@ -179,10 +210,13 @@ class AndarMJX(Env):
             r_gait = r_gait + jnp.where(swing, r_sw, r_st)
             slip = slip + jnp.where(~swing & down, feet_v[i, 0] ** 2 + feet_v[i, 1] ** 2, 0.0)
         qv = data.qvel[self.qvel_ids]
-        force = data.actuator_force[self.act_ids] / 1.9
+        perda = servo_real.perda(jnp, data.actuator_force[self.act_ids], VAR)
+        calor_ema = info["calor"] + (self.dt / servo_real.CALOR_EMA_S) * (perda - info["calor"])
+        custo_calor = (servo_real.PESO_CALOR * jnp.sum(perda)
+                       + servo_real.PESO_CALOR_EXCESSO * jnp.sum(jnp.maximum(calor_ema - servo_real.CALOR_LIMITE_W, 0.0)))
         side = data.qpos[self.qpos_ids][self.side_ids]
         r = (0.5 + r_vel + r_yaw + r_gait - 2.0 * (1 - up) - 3.0 * jnp.abs(z - self.z0) - 40.0 * slip
-             - 0.05 * jnp.sum((a - info["last"]) ** 2) - 0.0005 * jnp.sum(qv ** 2) - 0.01 * jnp.sum(force ** 2)
+             - 0.05 * jnp.sum((a - info["last"]) ** 2) - 0.0005 * jnp.sum(qv ** 2) - custo_calor
              - 1.0 * jnp.sum(side ** 2))
         w = data.cvel[self.torso, :3]
         r = r - 5.0 * v[2] ** 2 - 0.1 * (w[0] ** 2 + w[1] ** 2)  # sobe e desce, e balança
@@ -193,14 +227,15 @@ class AndarMJX(Env):
         r = r - 8.0 * lean - 20.0 * jnp.maximum(FOOT_SEP_MIN - sep, 0.0)
         r = r - 0.02 * jnp.sum(jnp.maximum(jnp.abs(qv) - JVEL_SOFT, 0.0) ** 2)
         lifted = jnp.sum(feet[:, 2] >= FOOT_CONTACT_Z)
-        r = r - standing * (0.5 * lifted + 0.01 * jnp.sum(qv ** 2))
+        r = r - standing * (2.0 * lifted + 0.05 * jnp.sum(qv ** 2))  # parado de verdade
         r = jnp.clip(r, -10.0, 10.0) - 10.0 * fell  # rede de segurança contra picos
 
         info.update(rng=rng, t=t, target=target, last=a, last2=info["last"], vel_f=vel_f, cmd=cmd, next_cmd=next_cmd, push=push,
-                    push_until=push_until, next_push=next_push, prev_torso=data.xpos[self.torso], prev_feet=feet)
+                    push_until=push_until, next_push=next_push, prev_torso=data.xpos[self.torso], prev_feet=feet,
+                    calor=calor_ema)
         obs = self._obs(data, info, k_obs)
         metrics = dict(state.metrics)  # os wrappers do Brax põem chaves próprias aqui
-        metrics.update(fwd=fwd, cmd_fwd=cmd[0], quedas=fell.astype(jnp.float32))
+        metrics.update(fwd=fwd, cmd_fwd=cmd[0], quedas=fell.astype(jnp.float32), calor_w=jnp.sum(perda))
         return state.replace(pipeline_state=data, obs=obs, reward=r, done=fell.astype(jnp.float32),
                              metrics=metrics, info=info)
 
@@ -213,7 +248,7 @@ def randomization_fn(env: AndarMJX):
         @jax.vmap
         def one(key):
             k1, k2, k3 = jax.random.split(key, 3)
-            f = jax.random.uniform(k1, minval=0.6, maxval=1.3)
+            f = jax.random.uniform(k1, minval=0.3, maxval=1.2)  # porcelanato com poeira a borracha
             friction = sys.geom_friction.at[feet, 0].set(sys.geom_friction[feet, 0] * f)
             mass = sys.body_mass.at[torso].set(sys.body_mass[torso] * jax.random.uniform(k2, minval=0.85, maxval=1.15))
             kp = sys.actuator_gainprm[acts, 0] * jax.random.uniform(k3, (acts.shape[0],), minval=0.85, maxval=1.15)

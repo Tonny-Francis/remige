@@ -1,0 +1,795 @@
+{
+  "politica": "gpu/pesos_iniciais.npz",
+  "fisica": "precisa",
+  "n_por_comando": 50,
+  "servo": {
+    "variante": "ideal",
+    "bateria": "2s",
+    "carga": "nominal"
+  },
+  "portao1": [
+    {
+      "criterio": "quedas",
+      "valor": 0.6666666666666667,
+      "limite": 1.0,
+      "unidade": "%",
+      "passa": true
+    },
+    {
+      "criterio": "erro de velocidade",
+      "valor": 1.8224968209361163,
+      "limite": 1.5,
+      "unidade": "cm/s",
+      "passa": false
+    },
+    {
+      "criterio": "inclinação média",
+      "valor": 10.082322596471592,
+      "limite": 5.0,
+      "unidade": "graus",
+      "passa": false
+    },
+    {
+      "criterio": "inclinação máxima (99% das tentativas)",
+      "valor": 18.36324826306181,
+      "limite": 15.0,
+      "unidade": "graus",
+      "passa": false
+    },
+    {
+      "criterio": "parado: deriva em 20 s",
+      "valor": 7.41504621798411,
+      "limite": 5.0,
+      "unidade": "cm",
+      "passa": false
+    },
+    {
+      "criterio": "parado: pés saindo do chão",
+      "valor": 2.257742257742296,
+      "limite": 0.2,
+      "unidade": "por s",
+      "passa": false
+    },
+    {
+      "criterio": "torque eficaz da pior junta",
+      "valor": 0.5676070914661362,
+      "limite": 0.392266,
+      "unidade": "N·m (80% do nominal)",
+      "passa": false
+    },
+    {
+      "criterio": "temperatura em regime da pior junta (estimada)",
+      "valor": 93.88559375142194,
+      "limite": 60.0,
+      "unidade": "°C",
+      "passa": false
+    },
+    {
+      "criterio": "tempo no limite do servo, pior junta",
+      "valor": 0.0,
+      "limite": 5.0,
+      "unidade": "%",
+      "passa": true
+    },
+    {
+      "criterio": "velocidade das juntas",
+      "valor": 5.719790177661544,
+      "limite": 5.445427266222308,
+      "unidade": "rad/s (sem carga, tensão nominal)",
+      "passa": false
+    },
+    {
+      "criterio": "pés arrastando",
+      "valor": 1.226767189528211,
+      "limite": 2.0,
+      "unidade": "cm/s",
+      "passa": true
+    },
+    {
+      "criterio": "pernas se tocando",
+      "valor": 1.3333333333333335,
+      "limite": 0.0,
+      "unidade": "% das tentativas",
+      "passa": false
+    }
+  ],
+  "portao1_cumprido": false,
+  "portao2_cumprido": 0.0,
+  "normal": {
+    "pior_junta": "knee_L",
+    "torque_eficaz_pior_nm": 0.5676070914661362,
+    "temp_regime_pior_c": 93.88559375142194,
+    "no_limite_pior_pct": 0.0,
+    "tensao_min_v": null,
+    "por_junta": {
+      "hip_yaw_L": {
+        "torque_eficaz_nm": 0.06406059802283179,
+        "perda_w": 0.16172919522831347,
+        "temp_regime_c": 39.043229880707834,
+        "no_limite": 0.0
+      },
+      "hip_roll_L": {
+        "torque_eficaz_nm": 0.2713215562028251,
+        "perda_w": 0.7539965001308531,
+        "temp_regime_c": 53.84991250327133,
+        "no_limite": 0.0
+      },
+      "hip_pitch_L": {
+        "torque_eficaz_nm": 0.14951763390557993,
+        "perda_w": 0.3532718429495494,
+        "temp_regime_c": 43.83179607373874,
+        "no_limite": 0.0
+      },
+      "knee_L": {
+        "torque_eficaz_nm": 0.5676070914661362,
+        "perda_w": 2.355423750056877,
+        "temp_regime_c": 93.88559375142194,
+        "no_limite": 0.0
+      },
+      "ankle_L": {
+        "torque_eficaz_nm": 0.24691737943472708,
+        "perda_w": 0.6616838655375862,
+        "temp_regime_c": 51.54209663843966,
+        "no_limite": 0.0
+      },
+      "hip_yaw_R": {
+        "torque_eficaz_nm": 0.052005985097738856,
+        "perda_w": 0.14065672205789695,
+        "temp_regime_c": 38.516418051447424,
+        "no_limite": 0.0
+      },
+      "hip_roll_R": {
+        "torque_eficaz_nm": 0.26928552633511144,
+        "perda_w": 0.7460645009265022,
+        "temp_regime_c": 53.651612523162555,
+        "no_limite": 0.0
+      },
+      "hip_pitch_R": {
+        "torque_eficaz_nm": 0.2616768920455217,
+        "perda_w": 0.7167938964120399,
+        "temp_regime_c": 52.919847410301,
+        "no_limite": 0.0
+      },
+      "knee_R": {
+        "torque_eficaz_nm": 0.5528850386799105,
+        "perda_w": 2.254880500970045,
+        "temp_regime_c": 91.37201252425112,
+        "no_limite": 0.0
+      },
+      "ankle_R": {
+        "torque_eficaz_nm": 0.4023124778945867,
+        "perda_w": 1.3524671167760463,
+        "temp_regime_c": 68.81167791940115,
+        "no_limite": 0.0
+      }
+    },
+    "tentativas": 300,
+    "quedas_pct": 0.6666666666666667,
+    "erro_vel_cm_s": 1.8224968209361163,
+    "erro_giro": 0.0730087441340412,
+    "tilt_med": 10.082322596471592,
+    "tilt_max_p99": 18.36324826306181,
+    "torque_med_pct": 12.03114098911741,
+    "torque_p99_pct": 50.725857395255034,
+    "jvel_p995": 5.719790177661544,
+    "slip_cm_s": 1.226767189528211,
+    "pernas_se_tocam_pct": 1.3333333333333335,
+    "parado_deriva_cm": 7.41504621798411,
+    "parado_levantadas_por_s": 2.257742257742296
+  },
+  "estresse": {
+    "pior_junta": "hip_pitch_L",
+    "torque_eficaz_pior_nm": 1.0475273861374323,
+    "temp_regime_pior_c": 205.84867919569362,
+    "no_limite_pior_pct": 0.0,
+    "tensao_min_v": null,
+    "por_junta": {
+      "hip_yaw_L": {
+        "torque_eficaz_nm": 0.34398716681735564,
+        "perda_w": 1.0645496459401316,
+        "temp_regime_c": 61.613741148503294,
+        "no_limite": 0.0
+      },
+      "hip_roll_L": {
+        "torque_eficaz_nm": 0.527291735945693,
+        "perda_w": 2.0853126459983553,
+        "temp_regime_c": 87.13281614995888,
+        "no_limite": 0.0
+      },
+      "hip_pitch_L": {
+        "torque_eficaz_nm": 1.0475273861374323,
+        "perda_w": 6.833947167827745,
+        "temp_regime_c": 205.84867919569362,
+        "no_limite": 0.0
+      },
+      "knee_L": {
+        "torque_eficaz_nm": 0.8968430338267965,
+        "perda_w": 5.17681140224992,
+        "temp_regime_c": 164.42028505624802,
+        "no_limite": 0.0
+      },
+      "ankle_L": {
+        "torque_eficaz_nm": 0.8249242658288006,
+        "perda_w": 4.46688270548384,
+        "temp_regime_c": 146.672067637096,
+        "no_limite": 0.0
+      },
+      "hip_yaw_R": {
+        "torque_eficaz_nm": 0.25988815410645516,
+        "perda_w": 0.7099976155160308,
+        "temp_regime_c": 52.74994038790077,
+        "no_limite": 0.0
+      },
+      "hip_roll_R": {
+        "torque_eficaz_nm": 0.5183939108752565,
+        "perda_w": 2.027912879331583,
+        "temp_regime_c": 85.69782198328957,
+        "no_limite": 0.0
+      },
+      "hip_pitch_R": {
+        "torque_eficaz_nm": 1.0037361038984465,
+        "perda_w": 6.328676107695364,
+        "temp_regime_c": 193.2169026923841,
+        "no_limite": 0.0
+      },
+      "knee_R": {
+        "torque_eficaz_nm": 1.0001542715879252,
+        "perda_w": 6.2882067509154735,
+        "temp_regime_c": 192.20516877288685,
+        "no_limite": 0.0
+      },
+      "ankle_R": {
+        "torque_eficaz_nm": 0.5803660137036935,
+        "perda_w": 2.4443337445464137,
+        "temp_regime_c": 96.10834361366034,
+        "no_limite": 0.0
+      }
+    },
+    "tentativas": 300,
+    "quedas_pct": 98.33333333333333,
+    "erro_vel_cm_s": 2.688735137444746,
+    "erro_giro": 0.06576323032547973,
+    "tilt_med": 12.778102384523505,
+    "tilt_max_p99": 47.986539676930704,
+    "torque_med_pct": 30.67418266621428,
+    "torque_p99_pct": 91.67381786644182,
+    "jvel_p995": 8.562802720923353,
+    "slip_cm_s": 5.417142091764138,
+    "pernas_se_tocam_pct": 9.333333333333334,
+    "parado_deriva_cm": 8.291204372094796,
+    "parado_levantadas_por_s": 3.952843940435209
+  },
+  "quedas_por_fator_pct": {
+    "atrito": 0.0,
+    "massa": 0.0,
+    "forca": 1.6666666666666667,
+    "atraso": 100.0,
+    "imu": 3.3333333333333335,
+    "juntas": 0.0,
+    "empurrao": 35.0
+  },
+  "por_comando": [
+    {
+      "frente_cm_s": 0.0,
+      "giro": 0.0,
+      "pior_junta": "knee_L",
+      "torque_eficaz_pior_nm": 0.5968017864726344,
+      "temp_regime_pior_c": 99.032329738947,
+      "no_limite_pior_pct": 0.0,
+      "tensao_min_v": null,
+      "por_junta": {
+        "hip_yaw_L": {
+          "torque_eficaz_nm": 0.04943242099651413,
+          "perda_w": 0.13634836878655943,
+          "temp_regime_c": 38.40870921966398,
+          "no_limite": 0.0
+        },
+        "hip_roll_L": {
+          "torque_eficaz_nm": 0.27939126873314335,
+          "perda_w": 0.785847181452628,
+          "temp_regime_c": 54.6461795363157,
+          "no_limite": 0.0
+        },
+        "hip_pitch_L": {
+          "torque_eficaz_nm": 0.13815046721258922,
+          "perda_w": 0.3235329614117366,
+          "temp_regime_c": 43.08832403529341,
+          "no_limite": 0.0
+        },
+        "knee_L": {
+          "torque_eficaz_nm": 0.5968017864726344,
+          "perda_w": 2.5612931895578797,
+          "temp_regime_c": 99.032329738947,
+          "no_limite": 0.0
+        },
+        "ankle_L": {
+          "torque_eficaz_nm": 0.2651990994468255,
+          "perda_w": 0.7302711006750556,
+          "temp_regime_c": 53.25677751687639,
+          "no_limite": 0.0
+        },
+        "hip_yaw_R": {
+          "torque_eficaz_nm": 0.05873132387591658,
+          "perda_w": 0.1522318585748048,
+          "temp_regime_c": 38.80579646437012,
+          "no_limite": 0.0
+        },
+        "hip_roll_R": {
+          "torque_eficaz_nm": 0.27335089369012777,
+          "perda_w": 0.7619441634709484,
+          "temp_regime_c": 54.04860408677371,
+          "no_limite": 0.0
+        },
+        "hip_pitch_R": {
+          "torque_eficaz_nm": 0.25576871125355166,
+          "perda_w": 0.6944689859935073,
+          "temp_regime_c": 52.36172464983768,
+          "no_limite": 0.0
+        },
+        "knee_R": {
+          "torque_eficaz_nm": 0.5773433869335522,
+          "perda_w": 2.4231218203586673,
+          "temp_regime_c": 95.57804550896668,
+          "no_limite": 0.0
+        },
+        "ankle_R": {
+          "torque_eficaz_nm": 0.407979974283111,
+          "perda_w": 1.3822789635207187,
+          "temp_regime_c": 69.55697408801797,
+          "no_limite": 0.0
+        }
+      },
+      "tentativas": 50,
+      "quedas_pct": 0.0,
+      "erro_vel_cm_s": 0.271817292190718,
+      "erro_giro": 0.025565081662159147,
+      "tilt_med": 8.168909130793953,
+      "tilt_max_p99": 15.176837847298094,
+      "torque_med_pct": 12.269485110807434,
+      "torque_p99_pct": 51.40176321236588,
+      "jvel_p995": 5.722809864040273,
+      "slip_cm_s": 1.0408975111182182,
+      "pernas_se_tocam_pct": 0.0,
+      "parado_deriva_cm": 7.41504621798411,
+      "parado_levantadas_por_s": 2.257742257742296,
+      "vel_cm_s": 0.271817292190718
+    },
+    {
+      "frente_cm_s": 5.0,
+      "giro": 0.0,
+      "pior_junta": "knee_L",
+      "torque_eficaz_pior_nm": 0.5844196988997374,
+      "temp_regime_pior_c": 96.82316141959576,
+      "no_limite_pior_pct": 0.0,
+      "tensao_min_v": null,
+      "por_junta": {
+        "hip_yaw_L": {
+          "torque_eficaz_nm": 0.05146657033713826,
+          "perda_w": 0.13974814742534036,
+          "temp_regime_c": 38.493703685633506,
+          "no_limite": 0.0
+        },
+        "hip_roll_L": {
+          "torque_eficaz_nm": 0.27177929980707405,
+          "perda_w": 0.755785560164937,
+          "temp_regime_c": 53.89463900412343,
+          "no_limite": 0.0
+        },
+        "hip_pitch_L": {
+          "torque_eficaz_nm": 0.12890044430991926,
+          "perda_w": 0.30029776149808174,
+          "temp_regime_c": 42.507444037452046,
+          "no_limite": 0.0
+        },
+        "knee_L": {
+          "torque_eficaz_nm": 0.5844196988997374,
+          "perda_w": 2.4729264567838305,
+          "temp_regime_c": 96.82316141959576,
+          "no_limite": 0.0
+        },
+        "ankle_L": {
+          "torque_eficaz_nm": 0.2534222583112838,
+          "perda_w": 0.6857005637807179,
+          "temp_regime_c": 52.14251409451795,
+          "no_limite": 0.0
+        },
+        "hip_yaw_R": {
+          "torque_eficaz_nm": 0.04953113325617529,
+          "perda_w": 0.13651238515301498,
+          "temp_regime_c": 38.41280962882537,
+          "no_limite": 0.0
+        },
+        "hip_roll_R": {
+          "torque_eficaz_nm": 0.27048826032088935,
+          "perda_w": 0.7507450618429548,
+          "temp_regime_c": 53.76862654607387,
+          "no_limite": 0.0
+        },
+        "hip_pitch_R": {
+          "torque_eficaz_nm": 0.25918116581734796,
+          "perda_w": 0.707320351211634,
+          "temp_regime_c": 52.68300878029085,
+          "no_limite": 0.0
+        },
+        "knee_R": {
+          "torque_eficaz_nm": 0.56172892315211,
+          "perda_w": 2.315016208754309,
+          "temp_regime_c": 92.87540521885772,
+          "no_limite": 0.0
+        },
+        "ankle_R": {
+          "torque_eficaz_nm": 0.4136887550453791,
+          "perda_w": 1.4126365244431998,
+          "temp_regime_c": 70.31591311108,
+          "no_limite": 0.0
+        }
+      },
+      "tentativas": 50,
+      "quedas_pct": 0.0,
+      "erro_vel_cm_s": 0.8269119076529995,
+      "erro_giro": 0.02761422116002356,
+      "tilt_med": 9.2109153233727,
+      "tilt_max_p99": 15.729048748468605,
+      "torque_med_pct": 12.072888926618717,
+      "torque_p99_pct": 50.941678979199665,
+      "jvel_p995": 5.682662596743309,
+      "slip_cm_s": 1.0683498152737698,
+      "pernas_se_tocam_pct": 0.0,
+      "parado_deriva_cm": null,
+      "parado_levantadas_por_s": null,
+      "vel_cm_s": 4.173088092347001
+    },
+    {
+      "frente_cm_s": 10.0,
+      "giro": 0.0,
+      "pior_junta": "knee_L",
+      "torque_eficaz_pior_nm": 0.5677134511545585,
+      "temp_regime_pior_c": 93.9039526240664,
+      "no_limite_pior_pct": 0.0,
+      "tensao_min_v": null,
+      "por_junta": {
+        "hip_yaw_L": {
+          "torque_eficaz_nm": 0.062438546051438955,
+          "perda_w": 0.15880810401539597,
+          "temp_regime_c": 38.9702026003849,
+          "no_limite": 0.0
+        },
+        "hip_roll_L": {
+          "torque_eficaz_nm": 0.26913098865414037,
+          "perda_w": 0.7454641630300888,
+          "temp_regime_c": 53.63660407575222,
+          "no_limite": 0.0
+        },
+        "hip_pitch_L": {
+          "torque_eficaz_nm": 0.14662619905596594,
+          "perda_w": 0.3455832656097772,
+          "temp_regime_c": 43.63958164024443,
+          "no_limite": 0.0
+        },
+        "knee_L": {
+          "torque_eficaz_nm": 0.5677134511545585,
+          "perda_w": 2.356158104962656,
+          "temp_regime_c": 93.9039526240664,
+          "no_limite": 0.0
+        },
+        "ankle_L": {
+          "torque_eficaz_nm": 0.24968282197255032,
+          "perda_w": 0.6718418550993632,
+          "temp_regime_c": 51.79604637748408,
+          "no_limite": 0.0
+        },
+        "hip_yaw_R": {
+          "torque_eficaz_nm": 0.044750292273983,
+          "perda_w": 0.12868197216563054,
+          "temp_regime_c": 38.217049304140765,
+          "no_limite": 0.0
+        },
+        "hip_roll_R": {
+          "torque_eficaz_nm": 0.26767072145111764,
+          "perda_w": 0.7398033415719232,
+          "temp_regime_c": 53.49508353929808,
+          "no_limite": 0.0
+        },
+        "hip_pitch_R": {
+          "torque_eficaz_nm": 0.27020825606840515,
+          "perda_w": 0.7496540899082679,
+          "temp_regime_c": 53.7413522477067,
+          "no_limite": 0.0
+        },
+        "knee_R": {
+          "torque_eficaz_nm": 0.5482851542135766,
+          "perda_w": 2.2239155392982806,
+          "temp_regime_c": 90.59788848245702,
+          "no_limite": 0.0
+        },
+        "ankle_R": {
+          "torque_eficaz_nm": 0.409650091302244,
+          "perda_w": 1.3911260153143736,
+          "temp_regime_c": 69.77815038285934,
+          "no_limite": 0.0
+        }
+      },
+      "tentativas": 50,
+      "quedas_pct": 0.0,
+      "erro_vel_cm_s": 2.1664583302326785,
+      "erro_giro": 0.027529738675898478,
+      "tilt_med": 10.454506949833352,
+      "tilt_max_p99": 17.28715815548449,
+      "torque_med_pct": 12.04381409449253,
+      "torque_p99_pct": 51.37703723876964,
+      "jvel_p995": 5.712393872648855,
+      "slip_cm_s": 1.3104568480833594,
+      "pernas_se_tocam_pct": 2.0,
+      "parado_deriva_cm": null,
+      "parado_levantadas_por_s": null,
+      "vel_cm_s": 7.833541669767324
+    },
+    {
+      "frente_cm_s": 15.0,
+      "giro": 0.0,
+      "pior_junta": "knee_L",
+      "torque_eficaz_pior_nm": 0.5515138388619145,
+      "temp_regime_pior_c": 91.14069055745951,
+      "no_limite_pior_pct": 0.0,
+      "tensao_min_v": null,
+      "por_junta": {
+        "hip_yaw_L": {
+          "torque_eficaz_nm": 0.0719349528264045,
+          "perda_w": 0.17628811814342124,
+          "temp_regime_c": 39.40720295358553,
+          "no_limite": 0.0
+        },
+        "hip_roll_L": {
+          "torque_eficaz_nm": 0.26221142643926304,
+          "perda_w": 0.7188311337678577,
+          "temp_regime_c": 52.97077834419645,
+          "no_limite": 0.0
+        },
+        "hip_pitch_L": {
+          "torque_eficaz_nm": 0.17380854757637568,
+          "perda_w": 0.42120385013229483,
+          "temp_regime_c": 45.53009625330737,
+          "no_limite": 0.0
+        },
+        "knee_L": {
+          "torque_eficaz_nm": 0.5515138388619145,
+          "perda_w": 2.24562762229838,
+          "temp_regime_c": 91.14069055745951,
+          "no_limite": 0.0
+        },
+        "ankle_L": {
+          "torque_eficaz_nm": 0.2601022853234595,
+          "perda_w": 0.7108094978733827,
+          "temp_regime_c": 52.77023744683457,
+          "no_limite": 0.0
+        },
+        "hip_yaw_R": {
+          "torque_eficaz_nm": 0.044549143773292846,
+          "perda_w": 0.12835758603939104,
+          "temp_regime_c": 38.208939650984775,
+          "no_limite": 0.0
+        },
+        "hip_roll_R": {
+          "torque_eficaz_nm": 0.2575658987665609,
+          "perda_w": 0.7012225406247299,
+          "temp_regime_c": 52.53056351561825,
+          "no_limite": 0.0
+        },
+        "hip_pitch_R": {
+          "torque_eficaz_nm": 0.29238946209199246,
+          "perda_w": 0.838535656259178,
+          "temp_regime_c": 55.96339140647945,
+          "no_limite": 0.0
+        },
+        "knee_R": {
+          "torque_eficaz_nm": 0.5500365476900503,
+          "perda_w": 2.235680125800611,
+          "temp_regime_c": 90.89200314501528,
+          "no_limite": 0.0
+        },
+        "ankle_R": {
+          "torque_eficaz_nm": 0.4045498559206772,
+          "perda_w": 1.3641972223903645,
+          "temp_regime_c": 69.10493055975911,
+          "no_limite": 0.0
+        }
+      },
+      "tentativas": 50,
+      "quedas_pct": 0.0,
+      "erro_vel_cm_s": 4.392729579147083,
+      "erro_giro": 0.01234936556061243,
+      "tilt_med": 11.39419050775709,
+      "tilt_max_p99": 17.633856590562527,
+      "torque_med_pct": 12.13798645816564,
+      "torque_p99_pct": 49.85789255577474,
+      "jvel_p995": 6.0121055731897135,
+      "slip_cm_s": 1.1845551485829413,
+      "pernas_se_tocam_pct": 2.0,
+      "parado_deriva_cm": null,
+      "parado_levantadas_por_s": null,
+      "vel_cm_s": 10.607270420852915
+    },
+    {
+      "frente_cm_s": 8.0,
+      "giro": 0.4,
+      "pior_junta": "knee_L",
+      "torque_eficaz_pior_nm": 0.6458032033682022,
+      "temp_regime_pior_c": 108.15540779154107,
+      "no_limite_pior_pct": 0.0,
+      "tensao_min_v": null,
+      "por_junta": {
+        "hip_yaw_L": {
+          "torque_eficaz_nm": 0.06288632432695108,
+          "perda_w": 0.15961183067320586,
+          "temp_regime_c": 38.990295766830144,
+          "no_limite": 0.0
+        },
+        "hip_roll_L": {
+          "torque_eficaz_nm": 0.2718330072162674,
+          "perda_w": 0.7559956109179923,
+          "temp_regime_c": 53.899890272949804,
+          "no_limite": 0.0
+        },
+        "hip_pitch_L": {
+          "torque_eficaz_nm": 0.18144239128891568,
+          "perda_w": 0.4437855812476447,
+          "temp_regime_c": 46.09463953119112,
+          "no_limite": 0.0
+        },
+        "knee_L": {
+          "torque_eficaz_nm": 0.6458032033682022,
+          "perda_w": 2.926216311661643,
+          "temp_regime_c": 108.15540779154107,
+          "no_limite": 0.0
+        },
+        "ankle_L": {
+          "torque_eficaz_nm": 0.25375618263795785,
+          "perda_w": 0.68694500043594,
+          "temp_regime_c": 52.173625010898505,
+          "no_limite": 0.0
+        },
+        "hip_yaw_R": {
+          "torque_eficaz_nm": 0.06201150958931789,
+          "perda_w": 0.15804349719000843,
+          "temp_regime_c": 38.95108742975021,
+          "no_limite": 0.0
+        },
+        "hip_roll_R": {
+          "torque_eficaz_nm": 0.2735845857004465,
+          "perda_w": 0.7628620663854963,
+          "temp_regime_c": 54.07155165963741,
+          "no_limite": 0.0
+        },
+        "hip_pitch_R": {
+          "torque_eficaz_nm": 0.25268684100590016,
+          "perda_w": 0.6829638606270422,
+          "temp_regime_c": 52.074096515676054,
+          "no_limite": 0.0
+        },
+        "knee_R": {
+          "torque_eficaz_nm": 0.5389596577243495,
+          "perda_w": 2.1617962198933065,
+          "temp_regime_c": 89.04490549733266,
+          "no_limite": 0.0
+        },
+        "ankle_R": {
+          "torque_eficaz_nm": 0.3897950327294463,
+          "perda_w": 1.2877751193397677,
+          "temp_regime_c": 67.19437798349419,
+          "no_limite": 0.0
+        }
+      },
+      "tentativas": 50,
+      "quedas_pct": 2.0,
+      "erro_vel_cm_s": 1.5698601960952532,
+      "erro_giro": 0.15171887376528734,
+      "tilt_med": 8.528876262974098,
+      "tilt_max_p99": 28.29279687113354,
+      "torque_med_pct": 12.510178057025879,
+      "torque_p99_pct": 53.59874142584909,
+      "jvel_p995": 5.7907189211519565,
+      "slip_cm_s": 1.1779290384989332,
+      "pernas_se_tocam_pct": 0.0,
+      "parado_deriva_cm": null,
+      "parado_levantadas_por_s": null,
+      "vel_cm_s": 6.430139803904748
+    },
+    {
+      "frente_cm_s": 8.0,
+      "giro": -0.4,
+      "pior_junta": "knee_R",
+      "torque_eficaz_pior_nm": 0.5409565623658235,
+      "temp_regime_pior_c": 89.37560086882891,
+      "no_limite_pior_pct": 0.0,
+      "tensao_min_v": null,
+      "por_junta": {
+        "hip_yaw_L": {
+          "torque_eficaz_nm": 0.08620477359854384,
+          "perda_w": 0.2042702388078341,
+          "temp_regime_c": 40.10675597019585,
+          "no_limite": 0.0
+        },
+        "hip_roll_L": {
+          "torque_eficaz_nm": 0.2735833463670638,
+          "perda_w": 0.7628571970349812,
+          "temp_regime_c": 54.071429925874526,
+          "no_limite": 0.0
+        },
+        "hip_pitch_L": {
+          "torque_eficaz_nm": 0.12817775398971357,
+          "perda_w": 0.2985188912625597,
+          "temp_regime_c": 42.46297228156399,
+          "no_limite": 0.0
+        },
+        "knee_L": {
+          "torque_eficaz_nm": 0.4593905700397712,
+          "perda_w": 1.667551200718872,
+          "temp_regime_c": 76.6887800179718,
+          "no_limite": 0.0
+        },
+        "ankle_L": {
+          "torque_eficaz_nm": 0.19934162891628432,
+          "perda_w": 0.49904551116016127,
+          "temp_regime_c": 47.476137779004034,
+          "no_limite": 0.0
+        },
+        "hip_yaw_R": {
+          "torque_eficaz_nm": 0.05246250781774773,
+          "perda_w": 0.14142797588021813,
+          "temp_regime_c": 38.53569939700545,
+          "no_limite": 0.0
+        },
+        "hip_roll_R": {
+          "torque_eficaz_nm": 0.2730527980815266,
+          "perda_w": 0.7607740960178009,
+          "temp_regime_c": 54.01935240044502,
+          "no_limite": 0.0
+        },
+        "hip_pitch_R": {
+          "torque_eficaz_nm": 0.23982691603593334,
+          "perda_w": 0.635992797399456,
+          "temp_regime_c": 50.8998199349864,
+          "no_limite": 0.0
+        },
+        "knee_R": {
+          "torque_eficaz_nm": 0.5409565623658235,
+          "perda_w": 2.1750240347531564,
+          "temp_regime_c": 89.37560086882891,
+          "no_limite": 0.0
+        },
+        "ankle_R": {
+          "torque_eficaz_nm": 0.38821115808666223,
+          "perda_w": 1.2797024127062686,
+          "temp_regime_c": 66.99256031765671,
+          "no_limite": 0.0
+        }
+      },
+      "tentativas": 50,
+      "quedas_pct": 2.0,
+      "erro_vel_cm_s": 1.6996948483494134,
+      "erro_giro": 0.19733593029613297,
+      "tilt_med": 12.73653740409837,
+      "tilt_max_p99": 29.84237268754473,
+      "torque_med_pct": 11.152493287594268,
+      "torque_p99_pct": 47.17803095957119,
+      "jvel_p995": 5.398050238195157,
+      "slip_cm_s": 1.578414775612045,
+      "pernas_se_tocam_pct": 4.0,
+      "parado_deriva_cm": null,
+      "parado_levantadas_por_s": null,
+      "vel_cm_s": 6.300305151650586
+    }
+  ],
+  "saturacao": {
+    "hip_yaw_L": 0.03784704184704185,
+    "hip_roll_L": 0.2565596625596624,
+    "hip_pitch_L": 0.5062525622525623,
+    "knee_L": 0.08972346172346178,
+    "ankle_L": 0.09886668886668878,
+    "hip_yaw_R": 0.49568364968364914,
+    "hip_roll_R": 0.35978014578014583,
+    "hip_pitch_R": 0.35762533762533766,
+    "knee_R": 0.3065422725422721,
+    "ankle_R": 0.3367365227365227
+  }
+}

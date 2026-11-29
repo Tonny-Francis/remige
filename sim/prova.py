@@ -25,6 +25,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "treino"))
 import andar  # noqa: E402
+sys.path.insert(0, str(HERE))
+import servo as servo_real  # noqa: E402
 from andar_treinar import load_policy  # noqa: E402
 
 # (frente em m/s, giro em rad/s)
@@ -33,18 +35,23 @@ TORQUE_MAX = 1.9       # N·m, STS3215 a 7,4 V (catálogo, a medir)
 VEL_MAX = 4.7          # rad/s, STS3215 sem carga (catálogo, a medir)
 
 _env = _pol = None
+SERVO = {"variante": "ideal", "bateria": "2s", "carga": "nominal"}
 
 
-def _init(path: str, leve: bool) -> None:
+def _init(path: str, leve: bool, servo: dict | None = None) -> None:
     global _env, _pol
+    if servo:
+        SERVO.update(servo)
     if leve:
         andar.SUBSTEPS = 5
-    _env = andar.Andar(seed=0, randomize=False)
+    _env = andar.Andar(seed=0, randomize=False, servo=None)
     if leve:
         _env.m.opt.timestep, _env.m.opt.iterations, _env.m.opt.ls_iterations = 0.004, 4, 8
     _env.nominal = {k: getattr(_env.m, k).copy() for k in
                     ("geom_friction", "body_mass", "actuator_gainprm", "actuator_biasprm", "actuator_forcerange")}
     _pol = load_policy(Path(path))
+    if SERVO["variante"] != "ideal":
+        _env.servos = servo_real.Servos(_env.m, _env.act_ids, _env.qvel_ids, **SERVO)
 
 
 # cada condição do portão 2, para medir também uma de cada vez
@@ -68,6 +75,10 @@ def episodio(args: tuple[int, int, tuple]) -> dict:
         m.actuator_gainprm[env.act_ids, 0] = env.nominal["actuator_gainprm"][env.act_ids, 0] * forca
         m.actuator_biasprm[env.act_ids, 1] = env.nominal["actuator_biasprm"][env.act_ids, 1] * forca
         m.actuator_forcerange[env.act_ids] = env.nominal["actuator_forcerange"][env.act_ids] * forca[:, None]
+        if env.servos is not None:
+            env.servos.forca = forca
+    elif env.servos is not None:
+        env.servos.forca = np.ones(len(env.act_ids))
     if "atraso" in estresse:
         atraso = int(rng.integers(1, 3))  # 20 ou 40 ms (o ambiente aplica)
     if "imu" in estresse:
@@ -82,6 +93,7 @@ def episodio(args: tuple[int, int, tuple]) -> dict:
                     ("pe_L", "canela_g_R"), ("pe_R", "canela_g_L"))}
     ids = {frozenset(m.geom(n).id for n in p) for p in pares_perna}
     vel, wz, tilt, torque, jvel, slip, sat = [], [], [], [], [], [], []
+    tau_nm, limite, tensao = [], [], []
     toques, levantadas, no_chao = 0, 0, [True, True]
     done = trunc = False
     while not (done or trunc):
@@ -113,6 +125,10 @@ def episodio(args: tuple[int, int, tuple]) -> dict:
         tilt.append(env.tilt_deg())
         sat.append(np.abs(aplicar) > 0.95)
         torque.append(np.abs(d.actuator_force[env.act_ids]) / TORQUE_MAX)
+        tau_nm.append(d.actuator_force[env.act_ids].copy())
+        if env.servos is not None:
+            limite.append(env.servos.no_limite(d))
+            tensao.append(env.servos.tensao)
         jvel.append(np.abs(d.qvel[env.qvel_ids]))
         if env.t > 2.0:
             vel.append(info["fwd"])
@@ -128,6 +144,9 @@ def episodio(args: tuple[int, int, tuple]) -> dict:
         "jvel_p995": float(np.percentile(jvel, 99.5)), "slip_cm_s": float(np.mean(slip)) * 100 if slip else 0.0,
         "pernas_se_tocam": toques > 0, "deriva_cm": float(np.linalg.norm(env.d.xpos[env.torso][:2] - inicio)) * 100,
         "levantadas_por_s": levantadas / env.t, "saturacao": np.mean(sat, axis=0).tolist(),
+        "tau_rms": np.sqrt(np.mean(np.square(tau_nm), axis=0)).tolist(),
+        "no_limite": (np.mean(limite, axis=0) if limite else np.zeros(len(env.act_ids))).tolist(),
+        "tensao_min": float(np.min(tensao)) if tensao else None,
     }
 
 
@@ -136,9 +155,34 @@ def media(eps: list[dict], k: str) -> float | None:
     return float(np.mean(v)) if v else None
 
 
+def _variante() -> servo_real.Variante:
+    return servo_real.VARIANTES["7v4" if SERVO["variante"] == "ideal" else SERVO["variante"]]
+
+
+def por_junta(eps: list[dict]) -> dict:
+    """Torque eficaz, calor e tempo no limite de cada junta (média das tentativas)."""
+    v = _variante()
+    rms = np.mean([e["tau_rms"] for e in eps], axis=0)
+    i = rms / v.kt + v.i0
+    perda = i ** 2 * v.r_motor
+    temp = servo_real.T_AMBIENTE + servo_real.R_TERMICA * perda
+    lim = np.mean([e["no_limite"] for e in eps], axis=0)
+    return {n: {"torque_eficaz_nm": float(a), "perda_w": float(b), "temp_regime_c": float(c), "no_limite": float(d)}
+            for n, a, b, c, d in zip(andar.LEGS, rms, perda, temp, lim)}
+
+
 def resumo(eps: list[dict]) -> dict:
     parado = [e for e in eps if e["comando"] == 0]
+    pj = por_junta(eps)
+    pior = max(pj, key=lambda n: pj[n]["torque_eficaz_nm"])
+    tmin = [e["tensao_min"] for e in eps if e["tensao_min"] is not None]
     return {
+        "pior_junta": pior,
+        "torque_eficaz_pior_nm": pj[pior]["torque_eficaz_nm"],
+        "temp_regime_pior_c": max(x["temp_regime_c"] for x in pj.values()),
+        "no_limite_pior_pct": 100 * max(x["no_limite"] for x in pj.values()),
+        "tensao_min_v": float(min(tmin)) if tmin else None,
+        "por_junta": pj,
         "tentativas": len(eps), "quedas_pct": 100 * np.mean([e["caiu"] for e in eps]),
         "erro_vel_cm_s": media([e for e in eps if not e["caiu"]], "erro_vel_cm_s"),
         "erro_giro": media([e for e in eps if not e["caiu"]], "erro_giro"),
@@ -155,8 +199,11 @@ PORTAO1 = [("quedas", "quedas_pct", 1.0, "%"), ("erro de velocidade", "erro_vel_
            ("inclinação média", "tilt_med", 5.0, "graus"), ("inclinação máxima (99% das tentativas)", "tilt_max_p99", 15.0, "graus"),
            ("parado: deriva em 20 s", "parado_deriva_cm", 5.0, "cm"),
            ("parado: pés saindo do chão", "parado_levantadas_por_s", 0.2, "por s"),
-           ("torque médio", "torque_med_pct", 40.0, "% do máximo"), ("torque de pico", "torque_p99_pct", 80.0, "% do máximo"),
-           ("velocidade das juntas", "jvel_p995", VEL_MAX, "rad/s"), ("pés arrastando", "slip_cm_s", 2.0, "cm/s"),
+           ("torque eficaz da pior junta", "torque_eficaz_pior_nm", None, "N·m (80% do nominal)"),
+           ("temperatura em regime da pior junta (estimada)", "temp_regime_pior_c", 60.0, "°C"),
+           ("tempo no limite do servo, pior junta", "no_limite_pior_pct", 5.0, "%"),
+           ("velocidade das juntas", "jvel_p995", None, "rad/s (sem carga, tensão nominal)"),
+           ("pés arrastando", "slip_cm_s", 2.0, "cm/s"),
            ("pernas se tocando", "pernas_se_tocam_pct", 0.0, "% das tentativas")]
 
 
@@ -166,19 +213,31 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=50, help="tentativas por comando em cada prova")
     ap.add_argument("--leve", action="store_true", help="física da GPU (4 ms) em vez da precisa")
     ap.add_argument("--nome")
+    ap.add_argument("--servo", choices=["ideal", *servo_real.VARIANTES], default="ideal",
+                    help="ideal = atuador do MJCF; 7v4/12v = envelope do STS3215 (sim/servo.py)")
+    ap.add_argument("--bateria", choices=list(servo_real.BATERIAS), default=None)
+    ap.add_argument("--carga", choices=["cheia", "nominal", "baixa", "vazia"], default="nominal")
     a = ap.parse_args()
+    bat = a.bateria or ("3s" if a.servo == "12v" else "2s")
+    servo = {"variante": a.servo, "bateria": bat, "carga": a.carga}
+    SERVO.update(servo)
+    v = _variante()
+    v_nom = servo_real.BATERIAS[bat]["nominal"]
+    limites = {"torque_eficaz_pior_nm": 0.8 * v.nominal, "jvel_p995": v.w0 * min(v_nom, v.v_max) / v.v_ref}
     tarefas = [(1000 * int(bool(s)) + 10 * c + k * 100000, c, s) for s in ((), FATORES)
                for c in range(len(COMANDOS)) for k in range(a.n)]
     um_a_um = [(7000 + 10 * c + k * 100000, c, (f,)) for f in FATORES for c in range(len(COMANDOS)) for k in range(10)]
-    with ProcessPoolExecutor(8, initializer=_init, initargs=(str(Path(a.politica).resolve()), a.leve)) as ex:
+    with ProcessPoolExecutor(8, initializer=_init, initargs=(str(Path(a.politica).resolve()), a.leve, servo)) as ex:
         eps = list(ex.map(episodio, tarefas, chunksize=2))
         eps_f = list(ex.map(episodio, um_a_um, chunksize=2))
     normal, estresse = [e for e in eps if not e["estresse"]], [e for e in eps if e["estresse"]]
     por_fator = {f: 100 * float(np.mean([e["caiu"] for e in eps_f if tuple(e["estresse"]) == (f,)])) for f in FATORES}
     r1, r2 = resumo(normal), resumo(estresse)
+    print(f"\nservo: {a.servo} ({v.nome}), bateria {bat} {a.carga}")
     print(f"\nPORTÃO 1: prova ({r1['tentativas']} tentativas, física {'leve' if a.leve else 'precisa'})")
     linhas = []
     for nome, k, lim, un in PORTAO1:
+        lim = limites.get(k, lim)
         v = r1[k]
         ok = v is not None and v <= lim + 1e-9
         linhas.append({"criterio": nome, "valor": v, "limite": lim, "unidade": un, "passa": bool(ok)})
@@ -192,6 +251,11 @@ def main() -> None:
     juntas = [n.replace("hip_", "quadril ").replace("knee", "joelho").replace("ankle", "tornozelo") for n in andar.LEGS]
     sat = np.mean([e["saturacao"] for e in normal], axis=0)
     print("\ncomando no limite (fração do tempo): " + ", ".join(f"{j} {s:.0%}" for j, s in zip(juntas, sat)))
+    print("\npor junta (sem estresse): torque eficaz, perda no cobre, temperatura em regime estimada, tempo no limite")
+    for n, x in r1["por_junta"].items():
+        print(f"  {n:<12} {x['torque_eficaz_nm']:.3f} N·m  {x['perda_w']:.2f} W  {x['temp_regime_c']:5.1f} °C  {x['no_limite']:.0%}")
+    if r1["tensao_min_v"] is not None:
+        print(f"  tensão mínima no servo: {r1['tensao_min_v']:.2f} V")
     print("\npor comando (sem estresse):")
     por_cmd = []
     for c, (f, y) in enumerate(COMANDOS):
@@ -205,7 +269,7 @@ def main() -> None:
     out.mkdir(exist_ok=True)
     nome = a.nome or f"{datetime.now():%Y-%m-%d_%H%M}_{Path(a.politica).stem}{'_leve' if a.leve else ''}"
     (out / f"{nome}.json").write_text(json.dumps(
-        {"politica": a.politica, "fisica": "leve" if a.leve else "precisa", "n_por_comando": a.n,
+        {"politica": a.politica, "fisica": "leve" if a.leve else "precisa", "n_por_comando": a.n, "servo": servo,
          "portao1": linhas, "portao1_cumprido": p1, "portao2_cumprido": p2, "normal": r1, "estresse": r2,
          "quedas_por_fator_pct": por_fator,
          "por_comando": por_cmd, "saturacao": dict(zip(andar.LEGS, sat.tolist()))},

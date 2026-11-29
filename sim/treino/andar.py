@@ -31,6 +31,11 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
+import sys as _sys
+
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import servo as servo_real  # noqa: E402
+
 MODEL = Path(__file__).resolve().parents[1] / "remige.xml"
 LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle")]
 SUBSTEPS = 10
@@ -52,7 +57,7 @@ MAX_FWD, MAX_YAW = 0.15, 0.5
 class Andar(gym.Env):
     metadata = {"render_modes": ["rgb_array"], "render_fps": 50}
 
-    def __init__(self, seed: int | None = None, randomize: bool = True):
+    def __init__(self, seed: int | None = None, randomize: bool = True, servo: str | None = "12v"):
         self.m = mujoco.MjModel.from_xml_path(str(MODEL))
         self.d = mujoco.MjData(self.m)
         self.randomize = randomize
@@ -73,6 +78,13 @@ class Andar(gym.Env):
         self.renderer = None
         self.cmd = np.zeros(3)
         self.fixed_cmd: np.ndarray | None = None
+        # sim/servo.py: envelope do servo real (torque × velocidade × tensão); None = atuador ideal
+        self.servos = None
+        if servo is not None:
+            bat = "3s" if servo == "12v" else "2s"
+            self.servos = servo_real.Servos(self.m, self.act_ids, self.qvel_ids, servo, bat, "nominal")
+            if servo == servo_real.TREINO["variante"]:
+                self.servos.v_aberto = servo_real.TREINO["tensao_fixa"]
         self._reset_state()
 
     # -- variação e comando
@@ -80,7 +92,7 @@ class Andar(gym.Env):
         if not self.randomize:
             return
         self.m.body_mass[self.torso] = self.mass0 * self.rng.uniform(0.85, 1.15)
-        f = self.rng.uniform(0.6, 1.3)
+        f = self.rng.uniform(0.3, 1.2)  # porcelanato com poeira a borracha
         for i, g in enumerate((self.feet["L"], self.feet["R"])):
             self.m.geom_friction[g, 0] = self.fric0[i] * f
         kp = self.kp0 * self.rng.uniform(0.85, 1.15, len(self.kp0))
@@ -100,6 +112,11 @@ class Andar(gym.Env):
 
     def _reset_state(self) -> None:
         self._randomize()
+        if getattr(self, "servos", None) is not None:
+            if self.randomize:
+                self.servos.sortear(self.rng)
+            self.servos.reset()
+        self.calor = np.zeros(10)
         mujoco.mj_resetData(self.m, self.d)
         self.d.qpos[self.qpos_ids] += self.rng.normal(0, 0.03, 10)
         mujoco.mj_forward(self.m, self.d)
@@ -161,6 +178,14 @@ class Andar(gym.Env):
         lin = v[3:]
         return float(lin @ fwd), float(lin @ right), float(v[2])
 
+    def _calor(self, dt: float) -> float:
+        """Custo do calor nos servos: perda no cobre agora e média acima do limite."""
+        v = self.servos.v if self.servos is not None else servo_real.VARIANTES[servo_real.TREINO["variante"]]
+        p = servo_real.perda(np, self.d.actuator_force[self.act_ids], v)
+        self.calor += (dt / servo_real.CALOR_EMA_S) * (p - self.calor)
+        excesso = np.maximum(self.calor - servo_real.CALOR_LIMITE_W, 0.0)
+        return servo_real.PESO_CALOR * float(p.sum()) + servo_real.PESO_CALOR_EXCESSO * float(excesso.sum())
+
     # -- gym
     def reset(self, *, seed: int | None = None, options=None):
         if seed is not None:
@@ -181,6 +206,8 @@ class Andar(gym.Env):
             self.next_push = self.t + self.rng.uniform(2.0, 5.0)
         self.d.xfrc_applied[self.torso, :3] = self.push if self.t < self.push_until else 0.0
         for _ in range(SUBSTEPS):
+            if self.servos is not None:
+                self.servos.aplicar(self.m, self.d)
             mujoco.mj_step(self.m, self.d)
         self.t += SUBSTEPS * self.m.opt.timestep
         if self.t >= self.next_cmd:
@@ -223,9 +250,10 @@ class Andar(gym.Env):
         extra += 0.02 * float(np.sum(np.maximum(np.abs(self.d.qvel[self.qvel_ids]) - JVEL_SOFT, 0.0) ** 2))
         if standing:
             lifted = sum(float(self.d.geom_xpos[g][2] >= FOOT_CONTACT_Z) for g in self.feet.values())
-            extra += 0.5 * lifted + 0.01 * float(np.sum(self.d.qvel[self.qvel_ids] ** 2))
+            extra += 2.0 * lifted + 0.05 * float(np.sum(self.d.qvel[self.qvel_ids] ** 2))  # parado de verdade
         tv = np.zeros(6)
         mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, self.torso, tv, 0)
+        calor = self._calor(SUBSTEPS * self.m.opt.timestep)
         shake = 5.0 * tv[5] ** 2 + 0.1 * (tv[0] ** 2 + tv[1] ** 2)  # sobe e desce, e balança
         r = (
             0.5
@@ -239,7 +267,7 @@ class Andar(gym.Env):
             - extra
             - 0.05 * float(np.sum((a - self.last) ** 2))
             - 0.0005 * float(np.sum(self.d.qvel[self.qvel_ids] ** 2))
-            - 0.01 * float(np.sum((self.d.actuator_force[self.act_ids] / 1.9) ** 2))
+            - calor
             - 1.0 * float(np.sum(self.d.qpos[self.qpos_ids][self.side_ids] ** 2))
         )
         if fell:

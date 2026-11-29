@@ -6,6 +6,18 @@ decisão registrada aqui, com o motivo.
 
 **Estado atual: antes do portão 1.**
 
+**Mudança de 29/11/2026, após a [revisão de engenharia](revisao-engenharia.md):** o portão 4
+(servo medido) passa a vir **antes** de novos treinos na GPU, com exceção de compra aprovada
+(2 STS3215 de 12 V e o adaptador USB). Decididos também: servos de 12 V com bateria 3S, andar
+rodando no ESP32-S3, roll da cabeça mantido. Antes da próxima rodada, a simulação ganha o
+modelo de servo real (curva torque × velocidade, tensão, calor) e os critérios por junta.
+Feito no mesmo dia (`sim/servo.py`, `prova.py --servo 12v`): a política atual anda, mas o joelho
+passa ~19% do tempo no limite do servo e esquentaria além do corte; parado, ela marcha. Detalhe
+e próximos passos do treino em [revisao-engenharia.md](revisao-engenharia.md#resultado-do-d-s1-a-política-atual-com-o-servo-real-29112026).
+O treino (Mac e MJX) já usa esse servo, com custo de calor e "parado de verdade"; falta a
+rodada na GPU, que pela ordem nova espera a medição do servo. Parado em pé, o joelho já passa
+do limite de calor estimado: candidato a mola no joelho ou a braço menor.
+
 ## Antes da prova
 
 - [x] Contato entre as pernas na simulação (29/11): pés, canelas e coxas colidem entre si.
