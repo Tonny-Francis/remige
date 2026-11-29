@@ -1,9 +1,9 @@
 """Treino do andar no Mac, para rodar por dias. A GPU depois só refina.
 
-    D="--no-project --with mujoco --with gymnasium --with stable-baselines3"
-    caffeinate -i uv run $D python -I sim/treino/andar_treinar.py treinar      # começa ou continua
-    uv run $D python -I sim/treino/andar_treinar.py avaliar [pesos.npz]        # segue o comando?
-    uv run $D mjpython -I sim/treino/andar_treinar.py ver [pesos.npz]          # janela 3D ao vivo
+    D=(--no-project --with mujoco --with gymnasium --with stable-baselines3)
+    caffeinate -i uv run "${D[@]}" python -I sim/treino/andar_treinar.py treinar      # começa ou continua
+    uv run "${D[@]}" python -I sim/treino/andar_treinar.py avaliar [pesos.npz]        # segue o comando?
+    uv run "${D[@]}" mjpython -I sim/treino/andar_treinar.py ver [pesos.npz]          # janela 3D ao vivo
     (com um .npz do gpu/saida, mostra a política que veio da GPU)
 
 Roda até você parar (Ctrl+C salva antes de sair). Rodar de novo continua de onde parou.
@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from andar import Andar  # noqa: E402
 
-OUT = HERE / "andar"
+OUT = HERE / "andar_v2"  # v2: observação de 51 e atraso nos comandos (a pasta andar é a v1)
 POLICY = OUT / "politica.zip"
 SAVE_EVERY = 1_000_000
 MILESTONE = 50_000_000
@@ -40,7 +40,7 @@ NET = [256, 256]
 def export_weights(model, path: Path) -> None:
     """Rede da política em formato neutro: camadas (W, b) da entrada até a ação e o desvio do ruído."""
     sd = model.policy.state_dict()
-    arrays, meta = {}, {"ativacao": "elu", "camadas": [], "obs": 41, "acao": 10}
+    arrays, meta = {}, {"ativacao": "elu", "camadas": [], "obs": 51, "acao": 10}
     i = 0
     for k in sorted(k for k in sd if k.startswith("mlp_extractor.policy_net") and k.endswith("weight")):
         arrays[f"W{i}"] = sd[k].cpu().numpy()

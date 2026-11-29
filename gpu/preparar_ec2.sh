@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Prepara uma EC2 com GPU NVIDIA e roda o refino do andar. Depois desliga a máquina sozinha.
 #
-#   bash preparar_ec2.sh [minutos de treino] [limite em minutos]
+#   bash preparar_ec2.sh [minutos de treino] [limite em minutos]     (padrão 60 e 80)
 #
 # Feito para a AMI "Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04)" (já vem com
 # o driver da NVIDIA). O desligamento é "shutdown", que na EC2 para a instância (stop) se o
 # comportamento de desligamento estiver no padrão: a hora da GPU para de contar, o disco fica.
 set -euo pipefail
 
-MINUTOS="${1:-30}"
-LIMITE="${2:-55}"
+MINUTOS="${1:-60}"
+LIMITE="${2:-80}"
 
 echo "== rede de segurança: a máquina desliga em ${LIMITE} min, aconteça o que acontecer"
 sudo shutdown -h "+${LIMITE}" "Rémige: limite de tempo"
@@ -35,7 +35,7 @@ uv pip install --python .venv-gpu "jax[cuda12]==0.8.2" mujoco==4.0.1 mujoco-mjx=
 
 echo "== refino por ${MINUTOS} min"
 mkdir -p gpu/saida
-.venv-gpu/bin/python gpu/treinar_gpu.py --minutos "${MINUTOS}" 2>&1 | grep --line-buffered -v -i "warp\|deprecat" | tee gpu/saida/log.txt
+.venv-gpu/bin/python -u gpu/treinar_gpu.py --minutos "${MINUTOS}" --passos 800000000 --avaliacoes 201 2>&1 | grep --line-buffered -v -i "warp\|deprecat" | tee gpu/saida/log.txt
 
 echo "== pronto. Traga gpu/saida para o Mac. A máquina desliga em 10 min."
 sudo shutdown -c || true

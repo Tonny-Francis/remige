@@ -34,11 +34,11 @@ pé e aguentar empurrões. Ela usa o mesmo modelo e o que o robô de verdade lê
 (gravidade e giroscópio) e posição e velocidade dos servos.
 
 ```bash
-D="--no-project --with mujoco --with gymnasium --with stable-baselines3 --with imageio[ffmpeg]"
-uv run $D python -I sim/treino/treinar.py base              # sem aprender
-uv run $D python -I sim/treino/treinar.py treinar 3000000   # PPO, 8 robôs em paralelo
-uv run $D python -I sim/treino/treinar.py avaliar           # compara com a base
-uv run $D python -I sim/treino/treinar.py video             # renders/sim_equilibrio.mp4
+D=(--no-project --with mujoco --with gymnasium --with stable-baselines3 --with "imageio[ffmpeg]")
+uv run "${D[@]}" python -I sim/treino/treinar.py base              # sem aprender
+uv run "${D[@]}" python -I sim/treino/treinar.py treinar 3000000   # PPO, 8 robôs em paralelo
+uv run "${D[@]}" python -I sim/treino/treinar.py avaliar           # compara com a base
+uv run "${D[@]}" python -I sim/treino/treinar.py video             # renders/sim_equilibrio.mp4
 ```
 
 - **Ação:** quanto cada um dos 10 servos das pernas sai da pose de pé, a 50 Hz. A perna
@@ -75,14 +75,18 @@ Duas lições do primeiro treino, já incorporadas:
 
 ## Andar no Mac (a GPU só refina)
 
+> Desde 29/11/2026 a observação tem 51 números (as duas últimas ações) e o comando chega
+> com atraso. O treino antigo do Mac (pasta `andar`, 41) fica guardado; um treino novo no
+> Mac começa em `andar_v2`. A prova de qualquer política é o `sim/prova.py`.
+
 O treino do andar roda no Mac por dias. Quando houver GPU, ela refina a partir daqui, em
 vez de começar do zero.
 
 ```bash
-D="--no-project --with mujoco --with gymnasium --with stable-baselines3"
-caffeinate -i uv run $D python -I sim/treino/andar_treinar.py treinar   # começa ou continua
-uv run $D mjpython -I sim/treino/andar_treinar.py ver                   # janela 3D ao vivo
-uv run $D python -I sim/treino/andar_treinar.py avaliar                 # segue o comando?
+D=(--no-project --with mujoco --with gymnasium --with stable-baselines3)
+caffeinate -i uv run "${D[@]}" python -I sim/treino/andar_treinar.py treinar   # começa ou continua
+uv run "${D[@]}" mjpython -I sim/treino/andar_treinar.py ver                   # janela 3D ao vivo
+uv run "${D[@]}" python -I sim/treino/andar_treinar.py avaliar                 # segue o comando?
 ```
 
 - **Comando:** velocidade para a frente de 0 a 15 cm/s e giro. 15% das vezes o comando é

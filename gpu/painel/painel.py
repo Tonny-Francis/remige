@@ -143,7 +143,9 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
-    host = sys.argv[1] if len(sys.argv) > 1 else None
+    # o IP muda a cada máquina nova: passe no comando ou grave em gpu/painel/host.txt
+    hostfile = HERE / "host.txt"
+    host = sys.argv[1] if len(sys.argv) > 1 else (hostfile.read_text().strip() or None if hostfile.exists() else None)
     if host:
         key = sys.argv[2] if len(sys.argv) > 2 else str(Path.home() / "Downloads" / "remige.pem")
         threading.Thread(target=sync, args=(host, key), daemon=True).start()

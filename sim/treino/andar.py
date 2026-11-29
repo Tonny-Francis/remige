@@ -14,8 +14,9 @@ para o lado. O que muda:
 - Variação: atrito do chão, massa do tronco e força dos servos mudam a cada episódio, e há
   empurrões leves, para a política não decorar a simulação.
 
-Observação (41): gravidade (3), giroscópio (3), comando (3: frente, lado, giro),
-relógio (2: seno e cosseno), juntas (10), velocidades (10), última ação (10).
+Observação (51): gravidade (3), giroscópio (3), comando (3: frente, lado, giro),
+relógio (2: seno e cosseno), juntas (10), velocidades (10), as duas
+últimas ações (20). O comando chega ao servo com 0 a 40 ms de atraso, sorteado.
 Ação (10): quanto cada servo sai da pose de pé, a 50 Hz, filtrado como um servo real.
 
 Eixos do droid: y é a frente, x a direita, z para cima.
@@ -34,6 +35,10 @@ MODEL = Path(__file__).resolve().parents[1] / "remige.xml"
 LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle")]
 SUBSTEPS = 10
 SCALE = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee": 0.60, "ankle": 0.50}
+MAX_DELAY = 2          # atraso do comando, em passos de 20 ms, sorteado a cada episódio
+VEL_EMA = 0.06         # suavização da velocidade na recompensa (~0,3 s, meia passada)
+JVEL_SOFT = 4.0        # rad/s; o STS3215 faz ~4,7 sem carga (catálogo)
+FOOT_SEP_MIN = 0.065   # distância lateral entre os pés abaixo da qual perde pontos
 ACTION_SCALE = np.array([SCALE[n.rsplit("_", 1)[0]] for n in LEGS])
 FILTER = 0.4
 EPISODE_S = 20.0
@@ -62,7 +67,7 @@ class Andar(gym.Env):
         self.mass0 = float(self.m.body_mass[self.torso])
         self.fric0 = self.m.geom_friction[[self.feet["L"], self.feet["R"]], 0].copy()
         self.kp0 = self.m.actuator_gainprm[self.act_ids, 0].copy()
-        self.observation_space = gym.spaces.Box(-np.inf, np.inf, (41,), np.float32)
+        self.observation_space = gym.spaces.Box(-np.inf, np.inf, (51,), np.float32)
         self.action_space = gym.spaces.Box(-1.0, 1.0, (10,), np.float32)
         self.rng = np.random.default_rng(seed)
         self.renderer = None
@@ -85,7 +90,7 @@ class Andar(gym.Env):
     def _new_cmd(self) -> None:
         if self.fixed_cmd is not None:
             self.cmd = self.fixed_cmd.copy()
-        elif self.rng.random() < 0.15:
+        elif self.rng.random() < 0.2:
             self.cmd = np.zeros(3)
         else:
             self.cmd = np.array([self.rng.uniform(0.0, MAX_FWD), 0.0, self.rng.uniform(-MAX_YAW, MAX_YAW)])
@@ -100,7 +105,10 @@ class Andar(gym.Env):
         mujoco.mj_forward(self.m, self.d)
         self.z0 = float(self.d.xpos[self.torso][2])
         self.last = np.zeros(10)
+        self.last2 = np.zeros(10)
         self.target = np.zeros(10)
+        self.vel_f = 0.0
+        self.delay = int(self.rng.integers(0, MAX_DELAY + 1)) if self.randomize else 0
         self.t = 0.0
         self.phase0 = self.rng.uniform(0, 1)
         self._new_cmd()
@@ -129,10 +137,14 @@ class Andar(gym.Env):
             self.d.qpos[self.qpos_ids],
             self.d.qvel[self.qvel_ids] * 0.05,
             self.last,
+            self.last2,
         ])
         if self.randomize:
             o[:6] += self.rng.normal(0, 0.02, 6)  # IMU de verdade tem ruído
         return o.astype(np.float32)
+
+    def standing(self) -> bool:
+        return abs(self.cmd[0]) < 0.01 and abs(self.cmd[2]) < 0.05
 
     def tilt_deg(self) -> float:
         return math.degrees(math.acos(max(-1.0, min(1.0, float(self._R()[2, 2])))))
@@ -158,7 +170,8 @@ class Andar(gym.Env):
 
     def step(self, action):
         a = np.clip(np.asarray(action, dtype=np.float64), -1, 1)
-        self.target = self.target + FILTER * (a - self.target)
+        applied = (a, self.last, self.last2)[self.delay]  # o servo recebe com atraso
+        self.target = self.target + FILTER * (applied - self.target)
         self.d.ctrl[self.act_ids] = self.target * ACTION_SCALE
         if self.randomize and self.t >= self.next_push:
             ang = self.rng.uniform(0, 2 * math.pi)
@@ -179,12 +192,14 @@ class Andar(gym.Env):
         fwd, lat, wz = self.body_velocity()
 
         # seguir o comando
-        r_vel = 1.5 * math.exp(-((fwd - self.cmd[0]) ** 2 + lat ** 2) / 0.0025)
+        # velocidade suavizada: a oscilação dentro da passada não conta como erro
+        self.vel_f += VEL_EMA * (fwd - self.vel_f)
+        r_vel = 1.5 * math.exp(-((self.vel_f - self.cmd[0]) ** 2 + lat ** 2) / 0.0016) - 3.0 * abs(self.vel_f - self.cmd[0])
         r_yaw = 0.6 * math.exp(-((wz - self.cmd[2]) ** 2) / 0.1)
         # passada: cada pé no ar na hora dele, firme no chão no resto
         ph = self.phase()
         r_gait, slip = 0.0, 0.0
-        standing = abs(self.cmd[0]) < 0.01 and abs(self.cmd[2]) < 0.05  # parado: os dois pés no chão
+        standing = self.standing()  # parado: os dois pés no chão
         for side, g in self.feet.items():
             h = float(self.d.geom_xpos[g][2])
             down = h < FOOT_CONTACT_Z
@@ -197,7 +212,18 @@ class Andar(gym.Env):
                     v = np.zeros(6)
                     mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_GEOM, g, v, 0)
                     slip += float(v[3] ** 2 + v[4] ** 2)
-        up = float(self._R()[2, 2])
+        R = self._R()
+        up = float(R[2, 2])
+        lean = float(R[2, 0] ** 2 + R[2, 1] ** 2)  # inclinação do tronco (seno ao quadrado)
+        pl, pr = (self.d.geom_xpos[g] for g in self.feet.values())
+        right = np.array([R[0, 0], R[1, 0]])
+        right = right / (np.linalg.norm(right) + 1e-9)
+        sep = float((pr[:2] - pl[:2]) @ right)
+        extra = 8.0 * lean + 20.0 * max(0.0, FOOT_SEP_MIN - sep)
+        extra += 0.02 * float(np.sum(np.maximum(np.abs(self.d.qvel[self.qvel_ids]) - JVEL_SOFT, 0.0) ** 2))
+        if standing:
+            lifted = sum(float(self.d.geom_xpos[g][2] >= FOOT_CONTACT_Z) for g in self.feet.values())
+            extra += 0.5 * lifted + 0.01 * float(np.sum(self.d.qvel[self.qvel_ids] ** 2))
         tv = np.zeros(6)
         mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, self.torso, tv, 0)
         shake = 5.0 * tv[5] ** 2 + 0.1 * (tv[0] ** 2 + tv[1] ** 2)  # sobe e desce, e balança
@@ -210,6 +236,7 @@ class Andar(gym.Env):
             - 3.0 * abs(z - self.z0)
             - 40.0 * slip
             - shake
+            - extra
             - 0.05 * float(np.sum((a - self.last) ** 2))
             - 0.0005 * float(np.sum(self.d.qvel[self.qvel_ids] ** 2))
             - 0.01 * float(np.sum((self.d.actuator_force[self.act_ids] / 1.9) ** 2))
@@ -217,6 +244,7 @@ class Andar(gym.Env):
         )
         if fell:
             r -= 10.0
+        self.last2 = self.last
         self.last = a
         truncated = self.t >= EPISODE_S
         self.sum_fwd += fwd

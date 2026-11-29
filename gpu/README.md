@@ -6,69 +6,70 @@ refinar: começa da política do Mac e usa as horas pagas para muitos mais robô
 ```
 andar_mjx.py        o ambiente do andar em MJX/JAX: mesma observação, ação e recompensa do Mac
 treinar_gpu.py      PPO do Brax, começando de pesos_iniciais.npz; para sozinho no tempo dado
-preparar_pesos.py   converte a política do Mac em pesos_iniciais.npz (rode no Mac antes)
+adaptar_pesos.py    gera pesos_iniciais.npz da última política (rode no Mac antes)
+preparar_pesos.py   o mesmo, a partir do treino antigo do Mac (stable-baselines3, v1)
+painel/             página no Mac com 16 robôs e os números do treino
 preparar_ec2.sh     prepara a EC2, roda o refino e desliga a máquina
 saida/              resultado: politica_gpu.npz, progresso.csv, log.txt (fora do git)
 ```
 
-Testado no Mac em CPU (`python gpu/treinar_gpu.py --teste`): a conversão dos pesos é exata
-nos dois sentidos, e a cadeia inteira roda, salva e para. Ainda não rodou numa GPU.
+Rodou numa g6e.xlarge em 29/11/2026: ~210 mil passos por segundo depois de compilar, 213
+milhões de passos em 40 min. `painel/painel.py` mostra o treino numa página no Mac.
 
-## Passo a passo (1 hora de EC2)
+## Orçamento: US$ 10 por mês
 
-**No Mac, antes de ligar a máquina:**
+Teto combinado em 29/11/2026 para a máquina de treino. Preços aproximados em us-east-1;
+a fatura da AWS é a que vale.
 
-1. Gere os pesos com a política mais recente do Mac, faça o commit e o push. A EC2 baixa o
-   repositório do GitHub.
+| Item | Custo | O que fazer |
+|---|---|---|
+| g6e.xlarge ligada | ~US$ 1,86 por hora | uma rodada de 40 min sai ~US$ 1,25 |
+| Disco de 100 GB com a máquina parada | ~US$ 8 por mês | **apagar a instância** depois de copiar `gpu/saida` |
+| Preparo a cada rodada nova | ~7 min (~US$ 0,22) | já está no custo da rodada |
 
-   ```bash
-   uv run --no-project --with mujoco --with gymnasium --with stable-baselines3 python -I gpu/preparar_pesos.py
-   ```
+Apagando a instância entre as rodadas, cabem cerca de **5 horas de GPU por mês**, ou umas
+7 rodadas de 40 minutos. Guardando o disco, sobra pouco mais de 1 hora.
 
-**Na AWS, ao criar a instância:**
+## Próxima sessão: rodada 2, 1 hora de treino
 
-2. AMI **Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04)**, tipo `g6e.xlarge` (ou
-   `g6.xlarge`), disco root de 100 GB gp3, SSH só do seu IP, chave `remige`. Em *Advanced
-   details*, deixe *Shutdown behavior* como **Stop**.
+Estado em 29/11/2026: pesos, ambiente e prova prontos. Custo estimado: ~US$ 2,40
+(g6e.xlarge ~1 h 15 min). Gasto em novembro: ~US$ 2,20 dos US$ 10.
 
-**Na máquina (usuário `ubuntu`):**
-
-3. Entre por SSH e rode o preparo em segundo plano (continua mesmo se a conexão cair):
-
-   ```bash
-   ssh -i remige.pem ubuntu@IP_DA_MAQUINA
-   ```
-
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/Tonny-Francis/remige/main/gpu/preparar_ec2.sh -o preparar.sh && nohup bash preparar.sh 30 55 > rodada.log 2>&1 &
-   ```
+1. **No Mac:** enviar os commits (`git push`); a máquina baixa o repositório do GitHub.
+2. **AWS:** criar a instância (conta do console, us-east-1): imagem
+   `ami-0ba1ac2e319bff082` ou a "Deep Learning Base OSS Nvidia Driver, Ubuntu 24.04" mais
+   nova, g6e.xlarge, chave `remige`, grupo `remige-ssh` (atualizar o IP de SSH se mudou),
+   disco gp3 de 100 GB apagado junto com a instância, *shutdown behavior* **stop**. Como
+   *user data*, para o treino começar sozinho:
 
    ```bash
-   tail -f rodada.log
+   #!/bin/bash
+   sudo -u ubuntu -H bash -c 'cd ~ && curl -fsSL https://raw.githubusercontent.com/Tonny-Francis/remige/main/gpu/preparar_ec2.sh -o preparar.sh && bash preparar.sh 60 80 > rodada.log 2>&1'
    ```
 
-   `30` são os minutos de treino; `55` é o limite: a máquina desliga sozinha nesse tempo,
-   aconteça o que acontecer. Ao terminar o treino, ela desliga 10 minutos depois.
-
-**De volta no Mac:**
-
-4. Traga o resultado e veja o Rémige andando com a política da GPU:
+3. **No Mac:** pôr `ubuntu@IP` em `gpu/painel/host.txt` e abrir o painel:
 
    ```bash
-   scp -i remige.pem -r ubuntu@IP_DA_MAQUINA:~/remige/gpu/saida ./gpu/
+   uv run --no-project --with numpy --with mujoco python gpu/painel/painel.py
+   ```
+
+4. **Fim:** copiar `~/remige/gpu/saida` da máquina, conferir, rodar a prova, e **apagar a
+   instância** (disco junto).
+
+   ```bash
+   scp -i ~/Downloads/remige.pem -r ubuntu@IP:remige/gpu/saida ./gpu/saida/rodada4
    ```
 
    ```bash
-   uv run --no-project --with mujoco --with gymnasium --with stable-baselines3 mjpython -I sim/treino/andar_treinar.py ver gpu/saida/politica_gpu.npz
+   uv run --no-project --with mujoco --with gymnasium --with stable-baselines3 python -I sim/prova.py gpu/saida/rodada4/saida/politica_gpu.npz --nome rodada2
    ```
 
-5. Confira na AWS se a instância ficou **stopped**. Parada, ela cobra só o disco (~US$ 8/mês
-   por 100 GB) e o IP público, se houver um Elastic IP guardado.
+5. Para a rodada seguinte, os pesos iniciais saem dessa política:
 
-## O que esperar da primeira hora
+   ```bash
+   uv run --no-project --with numpy python gpu/adaptar_pesos.py gpu/saida/rodada4/saida/politica_gpu.npz TOTAL_DE_PASSOS
+   ```
 
-- ~10 min de preparo (instalar e compilar o JAX na primeira vez).
-- ~30 min de treino. O `log.txt` mostra a cada avaliação a recompensa, quanto dura o
-  episódio e a velocidade pedida contra a feita; o `progresso.csv` guarda o mesmo.
-- O número que importa desta rodada é a **velocidade do treino na GPU** (passos por
-  segundo). Com ele dá para planejar as próximas rodadas e o custo de verdade.
+O que olhar na rodada 2: quedas com atraso (era 100%), inclinação média (era 10°) e o
+robô parado sem marchar (eram 2,3 passos por segundo). Com a recompensa nova, ele pode
+piorar nas primeiras medições antes de melhorar.

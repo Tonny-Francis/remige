@@ -23,6 +23,10 @@ LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pit
 SUBSTEPS = 5
 TIMESTEP = 0.004  # física mais leve que a do Mac (0,002 s), para a GPU render
 SCALE = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee": 0.60, "ankle": 0.50}
+MAX_DELAY = 2
+VEL_EMA = 0.06
+JVEL_SOFT = 4.0
+FOOT_SEP_MIN = 0.065
 FILTER = 0.4
 GAIT_S = 0.9
 SWING = ((0.0, 0.3), (0.5, 0.8))  # esquerdo, direito
@@ -57,7 +61,7 @@ class AndarMJX(Env):
     # -- brax
     @property
     def observation_size(self) -> int:
-        return 41
+        return 51
 
     @property
     def action_size(self) -> int:
@@ -75,7 +79,7 @@ class AndarMJX(Env):
         ph = 2 * jnp.pi * self._phase(info)
         o = jnp.concatenate([
             g, w * 0.25, info["cmd"] * jnp.array([5.0, 5.0, 1.0]), jnp.array([jnp.sin(ph), jnp.cos(ph)]),
-            data.qpos[self.qpos_ids], data.qvel[self.qvel_ids] * 0.05, info["last"],
+            data.qpos[self.qpos_ids], data.qvel[self.qvel_ids] * 0.05, info["last"], info["last2"],
         ])
         noise = jax.random.normal(rng, (6,)) * 0.02 * self.randomize_obs
         return o.at[:6].add(noise)
@@ -88,18 +92,20 @@ class AndarMJX(Env):
         fwd = jax.random.uniform(k1, minval=0.0, maxval=MAX_FWD)
         yaw = jax.random.uniform(k2, minval=-MAX_YAW, maxval=MAX_YAW)
         yaw = jnp.where(jax.random.uniform(k3) < 0.3, 0.0, yaw)
-        zero = jax.random.uniform(k4) < 0.15
+        zero = jax.random.uniform(k4) < 0.2
         cmd = jnp.where(zero, jnp.zeros(3), jnp.array([fwd, 0.0, yaw]))
         return cmd, t + jax.random.uniform(k5, minval=4.0, maxval=10.0)
 
     def reset(self, rng) -> State:
-        rng, k_q, k_c, k_p, k_ph, k_o = jax.random.split(rng, 6)
+        rng, k_q, k_c, k_p, k_ph, k_o, k_d = jax.random.split(rng, 7)
         qpos = jnp.array(self.mj.qpos0).at[self.qpos_ids].add(jax.random.normal(k_q, (10,)) * 0.03)
         data = mjx.make_data(self.sys).replace(qpos=qpos)
         data = mjx.forward(self.sys, data)
         cmd, next_cmd = self._new_cmd(k_c, 0.0)
         info = {
             "rng": rng, "t": jnp.zeros(()), "target": jnp.zeros(10), "last": jnp.zeros(10), "cmd": cmd,
+            "last2": jnp.zeros(10), "vel_f": jnp.zeros(()),
+            "delay": jax.random.randint(k_d, (), 0, MAX_DELAY + 1) * int(self.randomize_obs),
             "next_cmd": next_cmd, "phase0": jax.random.uniform(k_ph), "next_push": jax.random.uniform(k_p, minval=2.0, maxval=5.0),
             "push_until": jnp.zeros(()) - 1.0, "push": jnp.zeros(3),
             "prev_torso": data.xpos[self.torso], "prev_feet": data.geom_xpos[self.feet],
@@ -110,16 +116,19 @@ class AndarMJX(Env):
 
     def step(self, state: State, action) -> State:
         info = dict(state.info)
-        rng, k_cmd, k_push, k_f, k_obs = jax.random.split(info["rng"], 5)
+        rng, k_cmd, k_push, k_f, k_obs, k_d = jax.random.split(info["rng"], 6)
         a = jnp.clip(action, -1.0, 1.0)
         data = state.pipeline_state
         # O auto-reset do Brax volta a física ao começo, mas não o info: sem isto o primeiro
         # passo depois de uma queda mediria uma velocidade absurda (e uma punição enorme).
         auto = (data.time < 1e-6) & (info["t"] > 0)
-        for k, v0 in (("target", 0.0), ("last", 0.0), ("t", 0.0), ("push_until", -1.0), ("next_push", 3.0), ("next_cmd", 5.0)):
+        new_delay = jax.random.randint(k_d, (), 0, MAX_DELAY + 1) * int(self.randomize_obs)
+        info["delay"] = jnp.where(auto, new_delay, info["delay"])
+        for k, v0 in (("target", 0.0), ("last", 0.0), ("last2", 0.0), ("vel_f", 0.0), ("t", 0.0), ("push_until", -1.0), ("next_push", 3.0), ("next_cmd", 5.0)):
             info[k] = jnp.where(auto, v0, info[k])
         prev_torso, prev_feet = data.xpos[self.torso], data.geom_xpos[self.feet]
-        target = info["target"] + FILTER * (a - info["target"])
+        applied = jnp.stack([a, info["last"], info["last2"]])[info["delay"]]  # servo com atraso
+        target = info["target"] + FILTER * (applied - info["target"])
         ctrl = data.ctrl.at[self.act_ids].set(target * self.scale)
 
         # empurrão leve, de vez em quando
@@ -153,7 +162,8 @@ class AndarMJX(Env):
         fwd, lat = v @ fwd_dir, v @ right
         wz = data.cvel[self.torso, 2]
 
-        r_vel = 1.5 * jnp.exp(-((fwd - cmd[0]) ** 2 + lat ** 2) / 0.0025)
+        vel_f = info["vel_f"] + VEL_EMA * (fwd - info["vel_f"])
+        r_vel = 1.5 * jnp.exp(-((vel_f - cmd[0]) ** 2 + lat ** 2) / 0.0016) - 3.0 * jnp.abs(vel_f - cmd[0])
         r_yaw = 0.6 * jnp.exp(-((wz - cmd[2]) ** 2) / 0.1)
         ph = jnp.mod(info["phase0"] + t / GAIT_S, 1.0)
         feet = data.geom_xpos[self.feet]
@@ -176,9 +186,17 @@ class AndarMJX(Env):
              - 1.0 * jnp.sum(side ** 2))
         w = data.cvel[self.torso, :3]
         r = r - 5.0 * v[2] ** 2 - 0.1 * (w[0] ** 2 + w[1] ** 2)  # sobe e desce, e balança
+        feet_right = jnp.array([R[0, 0], R[1, 0]])
+        feet_right = feet_right / (jnp.linalg.norm(feet_right) + 1e-9)
+        sep = (feet[1, :2] - feet[0, :2]) @ feet_right
+        lean = R[2, 0] ** 2 + R[2, 1] ** 2
+        r = r - 8.0 * lean - 20.0 * jnp.maximum(FOOT_SEP_MIN - sep, 0.0)
+        r = r - 0.02 * jnp.sum(jnp.maximum(jnp.abs(qv) - JVEL_SOFT, 0.0) ** 2)
+        lifted = jnp.sum(feet[:, 2] >= FOOT_CONTACT_Z)
+        r = r - standing * (0.5 * lifted + 0.01 * jnp.sum(qv ** 2))
         r = jnp.clip(r, -10.0, 10.0) - 10.0 * fell  # rede de segurança contra picos
 
-        info.update(rng=rng, t=t, target=target, last=a, cmd=cmd, next_cmd=next_cmd, push=push,
+        info.update(rng=rng, t=t, target=target, last=a, last2=info["last"], vel_f=vel_f, cmd=cmd, next_cmd=next_cmd, push=push,
                     push_until=push_until, next_push=next_push, prev_torso=data.xpos[self.torso], prev_feet=feet)
         obs = self._obs(data, info, k_obs)
         metrics = dict(state.metrics)  # os wrappers do Brax põem chaves próprias aqui
