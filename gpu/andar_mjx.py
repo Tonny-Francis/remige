@@ -36,9 +36,9 @@ SCALE = acao.SCALE
 MAX_DELAY = 2
 VEL_EMA = 0.06
 JVEL_SOFT = 4.0
-FOOT_SEP_MIN = 0.065
+FOOT_SEP_MIN = 0.070
 FOOT_SEP_MAX_PARADO = 0.10
-PESO_INCLINACAO = 15.0
+PESO_INCLINACAO = 20.0
 PESO_PE_INCLINADO = 10.0
 FILTER = 0.4
 GAIT_S = 0.9
@@ -220,8 +220,7 @@ class AndarMJX(Env):
         qv = data.qvel[self.qvel_ids]
         perda = servo_real.perda(jnp, data.actuator_force[self.act_ids], VAR)
         calor_ema = info["calor"] + (self.dt / servo_real.CALOR_EMA_S) * (perda - info["calor"])
-        custo_calor = (servo_real.PESO_CALOR * jnp.sum(perda)
-                       + servo_real.PESO_CALOR_EXCESSO * jnp.sum(jnp.maximum(calor_ema - servo_real.CALOR_LIMITE_W, 0.0)))
+        custo_calor = servo_real.custo_calor(jnp, perda, calor_ema)
         side = data.qpos[self.qpos_ids][self.side_ids]
         r = (0.5 + r_vel + r_yaw + r_gait - 2.0 * (1 - up) - 3.0 * jnp.abs(z - self.z0) - 40.0 * slip
              - 0.05 * jnp.sum((a - info["last"]) ** 2) - 0.0005 * jnp.sum(qv ** 2) - custo_calor

@@ -158,6 +158,25 @@ construir, junto com os portões.
   A política da rodada 5 não serve mais (o corpo mudou e pesa ~30% mais): a próxima rodada
   de GPU treina neste corpo, com a mola, desde os pesos atuais.
 
+- **Rodadas 6 e 7 (30/11/2026), corpo v8.3, servo 12 V** (g6.xlarge; a 7 emendada na mesma
+  máquina, com pé plano, pés na largura do quadril parado e inclinação mais cara):
+
+  | Portão 1 | Rodada 6 | Rodada 7 | Limite |
+  |---|---|---|---|
+  | Quedas | 1,3% | **0%** | até 1% |
+  | Erro de velocidade | 0,4 | 0,6 cm/s | até 1,5 |
+  | Inclinação média / máxima | 9,5° / 40° | 6,6° / 16° | 5° / 15° |
+  | Parado: deriva / pés no ar | 4 cm / 0 | 1,8 cm / 0 | 5 / 0,2 |
+  | Joelho: torque eficaz | 0,47 | 0,45 N·m | até 0,60 |
+  | Calor da pior junta [E] | 80 °C | 77 °C (joelho dir., 1,7 W; esq. 1,3 W) | até 60 °C |
+  | Pernas se tocando | 1,3% | 1,3% | 0% |
+  | Estresse (tudo junto) | 62% | 60% | até 5% |
+  | Só empurrões | 13% | 20% | — |
+
+  Rodada 7 passa em 8 de 12. Rodada 8 (emendada): calor mais caro (0,10 por W e 1,5 por W
+  acima de 1 W), simetria (0,5 por W de diferença entre as pernas), inclinação 20 e pés a
+  pelo menos 7 cm.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso

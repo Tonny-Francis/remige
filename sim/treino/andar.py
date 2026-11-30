@@ -44,9 +44,9 @@ SCALE = acao.SCALE
 MAX_DELAY = 2          # atraso do comando, em passos de 20 ms, sorteado a cada episódio
 VEL_EMA = 0.06         # suavização da velocidade na recompensa (~0,3 s, meia passada)
 JVEL_SOFT = 4.0        # rad/s; o STS3215 faz ~4,7 sem carga (catálogo)
-FOOT_SEP_MIN = 0.065   # distância lateral entre os pés abaixo da qual perde pontos
+FOOT_SEP_MIN = 0.070   # distância lateral entre os pés abaixo da qual perde pontos (era 0,065; pernas ainda se tocavam)
 FOOT_SEP_MAX_PARADO = 0.10  # parado, acima disto perde pontos (rodada 5 parava com 14 a 15 cm)
-PESO_INCLINACAO = 15.0  # tronco inclinado (seno²); era 8, e a rodada 5 andava a ~11°
+PESO_INCLINACAO = 20.0  # tronco inclinado (seno²); era 8 (rodada 5, ~11°), 15 na rodada 7 (~6,6°)
 PESO_PE_INCLINADO = 10.0  # pé apoiado inclinado de lado (seno²)
 ACTION_SCALE = np.array(acao.vetor(SCALE))
 FILTER = 0.4
@@ -189,8 +189,7 @@ class Andar(gym.Env):
         v = self.servos.v if self.servos is not None else servo_real.VARIANTES[servo_real.TREINO["variante"]]
         p = servo_real.perda(np, self.d.actuator_force[self.act_ids], v)
         self.calor += (dt / servo_real.CALOR_EMA_S) * (p - self.calor)
-        excesso = np.maximum(self.calor - servo_real.CALOR_LIMITE_W, 0.0)
-        return servo_real.PESO_CALOR * float(p.sum()) + servo_real.PESO_CALOR_EXCESSO * float(excesso.sum())
+        return float(servo_real.custo_calor(np, p, self.calor))
 
     # -- gym
     def reset(self, *, seed: int | None = None, options=None):
