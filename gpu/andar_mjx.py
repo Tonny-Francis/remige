@@ -37,6 +37,9 @@ MAX_DELAY = 2
 VEL_EMA = 0.06
 JVEL_SOFT = 4.0
 FOOT_SEP_MIN = 0.065
+FOOT_SEP_MAX_PARADO = 0.10
+PESO_INCLINACAO = 15.0
+PESO_PE_INCLINADO = 10.0
 FILTER = 0.4
 GAIT_S = 0.9
 SWING = ((0.0, 0.3), (0.5, 0.8))  # esquerdo, direito
@@ -229,7 +232,11 @@ class AndarMJX(Env):
         feet_right = feet_right / (jnp.linalg.norm(feet_right) + 1e-9)
         sep = (feet[1, :2] - feet[0, :2]) @ feet_right
         lean = R[2, 0] ** 2 + R[2, 1] ** 2
-        r = r - 8.0 * lean - 20.0 * jnp.maximum(FOOT_SEP_MIN - sep, 0.0)
+        r = r - PESO_INCLINACAO * lean - 20.0 * jnp.maximum(FOOT_SEP_MIN - sep, 0.0)
+        # pé plano quando apoiado, e parado sem abrir as pernas em "V" (iguais ao Mac)
+        feet_rx = data.geom_xmat[self.feet][:, 2, 0]
+        r = r - PESO_PE_INCLINADO * jnp.sum(jnp.where(feet[:, 2] < FOOT_CONTACT_Z, feet_rx ** 2, 0.0))
+        r = r - standing * 20.0 * jnp.maximum(sep - FOOT_SEP_MAX_PARADO, 0.0)
         r = r - 0.02 * jnp.sum(jnp.maximum(jnp.abs(qv) - JVEL_SOFT, 0.0) ** 2)
         lifted = jnp.sum(feet[:, 2] >= FOOT_CONTACT_Z)
         r = r - standing * (2.0 * lifted + 0.05 * jnp.sum(qv ** 2))  # parado de verdade

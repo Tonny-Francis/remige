@@ -45,6 +45,9 @@ MAX_DELAY = 2          # atraso do comando, em passos de 20 ms, sorteado a cada 
 VEL_EMA = 0.06         # suavização da velocidade na recompensa (~0,3 s, meia passada)
 JVEL_SOFT = 4.0        # rad/s; o STS3215 faz ~4,7 sem carga (catálogo)
 FOOT_SEP_MIN = 0.065   # distância lateral entre os pés abaixo da qual perde pontos
+FOOT_SEP_MAX_PARADO = 0.10  # parado, acima disto perde pontos (rodada 5 parava com 14 a 15 cm)
+PESO_INCLINACAO = 15.0  # tronco inclinado (seno²); era 8, e a rodada 5 andava a ~11°
+PESO_PE_INCLINADO = 10.0  # pé apoiado inclinado de lado (seno²)
 ACTION_SCALE = np.array(acao.vetor(SCALE))
 FILTER = 0.4
 EPISODE_S = 20.0
@@ -249,7 +252,14 @@ class Andar(gym.Env):
         right = np.array([R[0, 0], R[1, 0]])
         right = right / (np.linalg.norm(right) + 1e-9)
         sep = float((pr[:2] - pl[:2]) @ right)
-        extra = 8.0 * lean + 20.0 * max(0.0, FOOT_SEP_MIN - sep)
+        extra = PESO_INCLINACAO * lean + 20.0 * max(0.0, FOOT_SEP_MIN - sep)
+        # pé plano: o tornozelo só dobra para a frente e para trás, então pé apoiado inclinado de
+        # lado fica na borda da sola (rodada 5: 9° em média parado)
+        for g in self.feet.values():
+            if float(self.d.geom_xpos[g][2]) < FOOT_CONTACT_Z:
+                extra += PESO_PE_INCLINADO * float(self.d.geom_xmat[g][6]) ** 2  # R[2, 0]²
+        if self.standing():  # parado: pés na largura do quadril, sem abrir em "V"
+            extra += 20.0 * max(0.0, sep - FOOT_SEP_MAX_PARADO)
         extra += 0.02 * float(np.sum(np.maximum(np.abs(self.d.qvel[self.qvel_ids]) - JVEL_SOFT, 0.0) ** 2))
         if standing:
             lifted = sum(float(self.d.geom_xpos[g][2] >= FOOT_CONTACT_Z) for g in self.feet.values())
