@@ -45,6 +45,24 @@ VARIANTES = {
     "joelho_3,5cm_cm_tras_1cm": ({"knee_y": -0.035}, -0.01),
 }
 
+# Mais leve (estimativa do que dá para tirar sem mudar o desenho): pés com bolsões por dentro
+# (−20 g cada), casca do tronco de 1,8 para 1,3 mm com nervuras (−47 g), casca da cabeça idem
+# (−24 g). Massa a tirar de cada corpo, em kg.
+LEVE = {"pe_L": 0.020, "pe_R": 0.020, "tronco": 0.047, "cabeca": 0.024}
+
+
+def grade() -> dict:
+    """Só parado: joelho × mola × peso, para escolher antes de treinar."""
+    out = {}
+    for jn, ky in (("5,8", None), ("4,5", -0.045), ("3,5", -0.035)):
+        for mn, tq in (("sem mola", 0.0), ("mola 0,15", 0.15), ("mola 0,25", 0.25)):
+            for pn, leve in (("", None), (" leve", LEVE)):
+                perna = {} if ky is None else {"knee_y": ky}
+                if tq:
+                    perna["knee_spring"] = {"k": 0.3, "torque_em_pe": tq}
+                out[f"joelho {jn} · {mn}{pn}"] = (perna, 0.0, leve)
+    return out
+
 
 def gerar(perna: dict, pasta: Path) -> Path:
     """Roda o gerar_mjcf.py com medidas trocadas, escrevendo só numa pasta temporária."""
@@ -55,8 +73,10 @@ def gerar(perna: dict, pasta: Path) -> Path:
     P = copy.deepcopy(BASE)
     if "knee_y" in perna:
         P["leg"]["knee"][0] = perna["knee_y"]
+    if "knee_spring" in perna:
+        P["leg"]["knee_spring"] = perna["knee_spring"]
     pasta.mkdir(parents=True, exist_ok=True)
-    ns["P"], ns["HERE"], ns["ROOT"] = P, pasta, pasta
+    ns["P"], ns["HERE"] = P, pasta  # ROOT fica: as massas vêm de fit/massas.json
     ns["visual"] = lambda xml: xml.replace("MALHAS_ASSET", "")
     ns["print"] = lambda *a, **k: None
     ns["main"]()
@@ -67,10 +87,15 @@ def montar(nome: str, pasta: Path):
     import andar
     import servo as servo_real
 
-    perna, dcm = VARIANTES[nome]
-    andar.MODEL = gerar(perna, pasta / nome)
+    perna, dcm, *resto = {**VARIANTES, **grade()}[nome]  # nos processos filhos a grade é refeita
+    andar.MODEL = gerar(perna, pasta / nome.replace(" ", "_").replace("·", "-"))
     env = andar.Andar(seed=0, randomize=False, servo=None)
     env.m.body_ipos[env.torso][1] += dcm
+    for corpo, dm in ((resto[0] or {}) if resto else {}).items():
+        b = env.m.body(corpo).id
+        k = (env.m.body_mass[b] - dm) / env.m.body_mass[b]
+        env.m.body_mass[b] -= dm
+        env.m.body_inertia[b] *= k
     env.servos = servo_real.Servos(env.m, env.act_ids, env.qvel_ids, "12v", "3s", "nominal")
     return env
 
@@ -102,7 +127,8 @@ def rodar(args: tuple[str, str, int]) -> dict:
     import prova
     from andar_treinar import load_policy
 
-    with tempfile.TemporaryDirectory() as tmp:
+    (HERE / "_tmp").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=HERE / "_tmp") as tmp:
         env = montar(nome, Path(tmp))
         out = {"variante": nome, **parado(env)}
         env = montar(nome, Path(tmp))
@@ -126,7 +152,33 @@ def rodar(args: tuple[str, str, int]) -> dict:
         return out
 
 
+def so_parado(nome: str) -> dict:
+    (HERE / "_tmp").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=HERE / "_tmp") as tmp:
+        env = montar(nome, Path(tmp))
+        massa = float(env.m.body_mass.sum())
+        mola = float(np.abs(env.m.jnt_stiffness[env.m.joint("knee_L").id] * (0 - env.m.qpos_spring[env.m.jnt_qposadr[env.m.joint("knee_L").id]])))
+        return {"variante": nome, "massa_kg": massa, "mola_nm": mola, **parado(env)}
+
+
+def main_parado() -> None:
+    """Só o corpo parado em pé, sem política: joelho × mola × peso."""
+    global VARIANTES
+    VARIANTES = grade()
+    with ProcessPoolExecutor(8) as ex:
+        res = list(ex.map(so_parado, list(VARIANTES)))
+    print(f"\n{'variante':<34}{'massa':>8}{'mola':>8}{'joelho N·m':>12}{'W':>7}{'incl.°':>8}")
+    for r in res:
+        print(f"{r['variante']:<34}{r['massa_kg']:>8.3f}{r['mola_nm']:>8.2f}{r['joelho_parado_nm']:>12.3f}"
+              f"{r['joelho_parado_w']:>7.2f}{r['inclinacao_parado']:>8.1f}")
+    out = HERE / "provas" / "variantes_parado.json"
+    out.write_text(json.dumps({"variantes": res}, ensure_ascii=False, indent=2) + "\n")
+    print(f"\nsalvo em {out.relative_to(ROOT)}")
+
+
 def main() -> None:
+    if "--parado" in sys.argv:
+        return main_parado()
     politica = str(Path(sys.argv[1]).resolve())
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 20
     with ProcessPoolExecutor(min(8, len(VARIANTES))) as ex:

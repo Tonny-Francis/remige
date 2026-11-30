@@ -34,3 +34,4 @@ gpu/saida/
 gpu/painel/host.txt
 fit/variantes/
 renders/var_*.png
+sim/_tmp/

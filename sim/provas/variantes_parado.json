@@ -1,0 +1,184 @@
+{
+  "variantes": [
+    {
+      "variante": "joelho 5,8 · sem mola",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.0,
+      "inclinacao_parado": 5.66377288911528,
+      "joelho_parado_nm": 0.660919194541485,
+      "joelho_parado_w": 2.8912488638396603,
+      "quadril_parado_nm": 0.29711355882861756,
+      "tornozelo_parado_nm": 0.2153328671072941
+    },
+    {
+      "variante": "joelho 5,8 · sem mola leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.0,
+      "inclinacao_parado": 5.170802845417821,
+      "joelho_parado_nm": 0.6148553693948222,
+      "joelho_parado_w": 2.596107594292235,
+      "quadril_parado_nm": 0.2720016814482128,
+      "tornozelo_parado_nm": 0.18665809741807782
+    },
+    {
+      "variante": "joelho 5,8 · mola 0,15",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.15001104920891262,
+      "inclinacao_parado": 4.637644317830781,
+      "joelho_parado_nm": 0.4803746270103162,
+      "joelho_parado_w": 1.825347102530141,
+      "quadril_parado_nm": 0.2870167000539353,
+      "tornozelo_parado_nm": 0.19485978033433238
+    },
+    {
+      "variante": "joelho 5,8 · mola 0,15 leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.15001104920891262,
+      "inclinacao_parado": 4.165667286118649,
+      "joelho_parado_nm": 0.436421837696511,
+      "joelho_parado_w": 1.6027947192501288,
+      "quadril_parado_nm": 0.2622395377340776,
+      "tornozelo_parado_nm": 0.16795978461855346
+    },
+    {
+      "variante": "joelho 5,8 · mola 0,25",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.2500184153481877,
+      "inclinacao_parado": 4.013995995065287,
+      "joelho_parado_nm": 0.3714051205342489,
+      "joelho_parado_w": 1.3001074446338268,
+      "quadril_parado_nm": 0.28014628374033856,
+      "tornozelo_parado_nm": 0.18240479034296891
+    },
+    {
+      "variante": "joelho 5,8 · mola 0,25 leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.2500184153481877,
+      "inclinacao_parado": 3.5451139155774873,
+      "joelho_parado_nm": 0.32762447109113846,
+      "joelho_parado_w": 1.1141157460577917,
+      "quadril_parado_nm": 0.2554398088338753,
+      "tornozelo_parado_nm": 0.15583931164322434
+    },
+    {
+      "variante": "joelho 4,5 · sem mola",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.0,
+      "inclinacao_parado": 5.0715595166677065,
+      "joelho_parado_nm": 0.5564957273462592,
+      "joelho_parado_w": 2.2449967125903707,
+      "quadril_parado_nm": 0.2914364422132657,
+      "tornozelo_parado_nm": 0.20364416700648602
+    },
+    {
+      "variante": "joelho 4,5 · sem mola leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.0,
+      "inclinacao_parado": 4.61715586374228,
+      "joelho_parado_nm": 0.5160733807611957,
+      "joelho_parado_w": 2.016749745081159,
+      "quadril_parado_nm": 0.26688487927066923,
+      "tornozelo_parado_nm": 0.17663552580710673
+    },
+    {
+      "variante": "joelho 4,5 · mola 0,15",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.15001104920891262,
+      "inclinacao_parado": 4.05210956172125,
+      "joelho_parado_nm": 0.3779861160860689,
+      "joelho_parado_w": 1.329305901989192,
+      "quadril_parado_nm": 0.2805721192224383,
+      "tornozelo_parado_nm": 0.18328118258960993
+    },
+    {
+      "variante": "joelho 4,5 · mola 0,15 leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.15001104920891262,
+      "inclinacao_parado": 3.611047718826824,
+      "joelho_parado_nm": 0.339123385018148,
+      "joelho_parado_w": 1.1615766006662926,
+      "quadril_parado_nm": 0.2561365924903558,
+      "tornozelo_parado_nm": 0.1572381074810878
+    },
+    {
+      "variante": "joelho 4,5 · mola 0,25",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.2500184153481877,
+      "inclinacao_parado": 3.4144340202986094,
+      "joelho_parado_nm": 0.26786490502879395,
+      "joelho_parado_w": 0.8834034974587844,
+      "quadril_parado_nm": 0.27307542857191763,
+      "tornozelo_parado_nm": 0.16972085859547542
+    },
+    {
+      "variante": "joelho 4,5 · mola 0,25 leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.2500184153481877,
+      "inclinacao_parado": 2.9837359145522995,
+      "joelho_parado_nm": 0.22973292234727033,
+      "joelho_parado_w": 0.7501615097519835,
+      "quadril_parado_nm": 0.2493444797565055,
+      "tornozelo_parado_nm": 0.1443085270337118
+    },
+    {
+      "variante": "joelho 3,5 · sem mola",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.0,
+      "inclinacao_parado": 4.61501182093958,
+      "joelho_parado_nm": 0.47596803476623806,
+      "joelho_parado_w": 1.8023822478160307,
+      "quadril_parado_nm": 0.2869319359372252,
+      "tornozelo_parado_nm": 0.19477859475777537
+    },
+    {
+      "variante": "joelho 3,5 · sem mola leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.0,
+      "inclinacao_parado": 4.1841754667130795,
+      "joelho_parado_nm": 0.4395352898835009,
+      "joelho_parado_w": 1.618083529985015,
+      "quadril_parado_nm": 0.26238161694853257,
+      "tornozelo_parado_nm": 0.1685704804331984
+    },
+    {
+      "variante": "joelho 3,5 · mola 0,15",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.15001104920891262,
+      "inclinacao_parado": 3.59214800763948,
+      "joelho_parado_nm": 0.2984281615606078,
+      "joelho_parado_w": 0.9980579655647053,
+      "quadril_parado_nm": 0.2751343913396071,
+      "tornozelo_parado_nm": 0.17367788878241275
+    },
+    {
+      "variante": "joelho 3,5 · mola 0,15 leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.15001104920891262,
+      "inclinacao_parado": 3.1794156676749155,
+      "joelho_parado_nm": 0.26383889126242144,
+      "joelho_parado_w": 0.8688216676467309,
+      "quadril_parado_nm": 0.25147080801488886,
+      "tornozelo_parado_nm": 0.14836051277718976
+    },
+    {
+      "variante": "joelho 3,5 · mola 0,25",
+      "massa_kg": 1.8754,
+      "mola_nm": 0.2500184153481877,
+      "inclinacao_parado": 2.9509481932361106,
+      "joelho_parado_nm": 0.18804962752319979,
+      "joelho_parado_w": 0.6169644243286354,
+      "quadril_parado_nm": 0.2677159229651038,
+      "tornozelo_parado_nm": 0.15956979480466804
+    },
+    {
+      "variante": "joelho 3,5 · mola 0,25 leve",
+      "massa_kg": 1.7643999999999997,
+      "mola_nm": 0.2500184153481877,
+      "inclinacao_parado": 2.5547867746751285,
+      "joelho_parado_nm": 0.15462208838518235,
+      "joelho_parado_w": 0.5195469408387404,
+      "quadril_parado_nm": 0.2449436866051144,
+      "tornozelo_parado_nm": 0.13554215897967553
+    }
+  ]
+}

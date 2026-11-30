@@ -756,6 +756,31 @@ peso e o joelho juntos:
 4. mola de assistência no joelho para a pose de pé;
 5. sentar e soltar os servos sempre que parado.
 
+## Joelho parado: geometria × mola × peso (29/11/2026)
+
+`sim/variantes_desenho.py --parado`: o corpo com as massas novas, de pé na pose de
+referência, servo 12 V, sem política (é o que o robô gasta só para ficar em pé). A mola é uma
+mola de torção no joelho (k = 0,3 N·m/rad) que faz 0,15 ou 0,25 N·m na pose de pé, no sentido
+que segura o peso (`params.json → leg.knee_spring`, opcional no `gerar_mjcf.py`). "Leve" tira
+o que dá sem mudar o desenho: bolsões nos pés (−20 g cada) e cascas do tronco e da cabeça de
+1,8 para 1,3 mm com nervuras (−71 g): 1,88 → 1,76 kg.
+
+| Joelho (atrás da linha do peso) | Sem mola | Mola 0,15 | Mola 0,25 | Mola 0,25 + leve |
+|---|---|---|---|---|
+| 5,8 cm (atual) | 0,66 N·m · 2,9 W | 0,48 · 1,8 W | 0,37 · 1,3 W | 0,33 · 1,1 W |
+| 4,5 cm | 0,56 · 2,2 W | 0,38 · 1,3 W | 0,27 · **0,9 W** | 0,23 · **0,75 W** |
+| 3,5 cm | 0,48 · 1,8 W | 0,30 · **1,0 W** | 0,19 · **0,6 W** | 0,16 · **0,5 W** |
+
+Limite estimado de calor: 1 W por junta. Nenhuma mudança sozinha resolve; a combinação sim.
+
+- **Recomendação:** joelho a **4,5 cm** + **mola de 0,25 N·m** + **corpo mais leve**: 0,23 N·m e
+  0,75 W parado, e o levantar de bruços perde só 5° no começo (85° em vez de 90°), contra 15°
+  no joelho de 3,5 cm.
+- A mola pesa poucos gramas e custa pouco, mas tem compromissos: ela ajuda a ficar em pé e a
+  levantar, e atrapalha quando o joelho dobra para o outro lado (−0,66 N·m no fim do curso).
+  O treino precisa tê-la desde o começo.
+- Nada disso está aplicado no `params.json` ainda.
+
 ## Decisões do usuário (29/11/2026)
 
 | Pergunta | Decisão | Consequência no projeto |

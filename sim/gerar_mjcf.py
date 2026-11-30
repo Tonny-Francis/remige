@@ -36,6 +36,19 @@ def part_mass(ids: set[str]) -> float:
     return sum(sp["massa_g"] for sp in P["parts"]["list"] if sp["id"] in ids) / 1000
 
 
+def knee_spring() -> str:
+    """Mola de assistência no joelho (params.json → leg.knee_spring), se houver.
+
+    torque = −k · (q − ref); "torque_em_pe" é o que ela faz na pose de pé (q = 0), no sentido
+    que segura o peso (o mesmo do servo parado)."""
+    ks = P["leg"].get("knee_spring")
+    if not ks:
+        return ""
+    k = ks["k"]
+    ref_deg = math.degrees(-ks["torque_em_pe"] / k)  # o compilador lê ângulos em graus
+    return f' stiffness="{k}" springref="{ref_deg:.2f}"'
+
+
 def leg(sd: str, sx: int) -> str:
     L = P["leg"]
     HS = L["hip_stack"]
@@ -68,7 +81,7 @@ def leg(sd: str, sx: int) -> str:
           <geom name="coxa_g_{sd}" type="capsule" fromto="{f(0, 0, 0, 0, *rel_knee)}" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_{sd}" type="box" size="{f(*S)}" pos="{f(0, *rel_knee)}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_{sd}" pos="{f(0, *rel_knee)}">
-            <joint name="knee_{sd}" axis="1 0 0" range="-120 78" {JOINT}/>
+            <joint name="knee_{sd}" axis="1 0 0" range="-120 78" {JOINT}{knee_spring()}/>
             <geom name="canela_g_{sd}" type="capsule" fromto="{f(0, 0, 0, 0, *rel_ankle)}" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_{sd}" type="box" size="{f(*S)}" pos="{f(0, *rel_ankle)}" mass="{STS['mass']}" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_{sd}" pos="{f(0, *rel_ankle)}">
