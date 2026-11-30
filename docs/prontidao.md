@@ -177,6 +177,14 @@ construir, junto com os portões.
   acima de 1 W), simetria (0,5 por W de diferença entre as pernas), inclinação 20 e pés a
   pelo menos 7 cm.
 
+- **Rodada 8 desandou na segunda metade.** Aos 27 min ela era a melhor até então (0% de
+  quedas, joelho mais frio: 1,54/1,17 W, estresse 50%), mas depois dos ~45 min os episódios
+  caíram de 19 para 11 s e, no fim, ela caía em 18% das provas. Causa: com as punições de
+  calor e simetria mais caras, cada passo passou a valer negativo e cair cedo virou a melhor
+  estratégia (a recompensa subia enquanto os episódios encurtavam). **Rodada 9** (emendada a
+  partir da política dos 27 min da rodada 8): bônus por passo em pé de 0,5 para 2, queda de
+  10 para 50, calor moderado (0,07 por W, 1,0 acima de 1 W) e simetria 0,3.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso

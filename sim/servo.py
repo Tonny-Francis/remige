@@ -70,9 +70,9 @@ BATERIAS = {
 TREINO = {"variante": "12v", "tensao": (10.5, 12.6), "forca": (0.85, 1.0), "tensao_fixa": 11.1}
 CALOR_EMA_S = 2.0    # média móvel da perda no cobre, como uma inércia térmica curta
 CALOR_LIMITE_W = 1.0  # por junta: 35 °C + 25 K/W × 1 W = 60 °C em regime [E]
-PESO_CALOR = 0.10     # pontos por W de perda instantânea, somada nas juntas (rodada 8: era 0,05)
-PESO_CALOR_EXCESSO = 1.5  # pontos por W da média acima do limite, por junta (rodada 8: era 0,5)
-PESO_ASSIMETRIA = 0.5  # pontos por W de diferença de calor médio entre a junta esquerda e a direita
+PESO_CALOR = 0.07     # pontos por W de perda instantânea, somada nas juntas (0,05 até a 7; 0,10 na 8)
+PESO_CALOR_EXCESSO = 1.0  # pontos por W da média acima do limite, por junta (0,5 até a 7; 1,5 na 8)
+PESO_ASSIMETRIA = 0.3  # pontos por W de diferença de calor médio entre a junta esquerda e a direita
 # (rodada 7: o joelho direito trabalhava 2,0 W e o esquerdo 1,3 W, andando reto)
 
 

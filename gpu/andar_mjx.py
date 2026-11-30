@@ -40,6 +40,8 @@ FOOT_SEP_MIN = 0.070
 FOOT_SEP_MAX_PARADO = 0.10
 PESO_INCLINACAO = 20.0
 PESO_PE_INCLINADO = 10.0
+BONUS_VIVO = 2.0   # iguais ao Mac: em pé precisa valer mais que as punições
+CUSTO_QUEDA = 50.0
 FILTER = 0.4
 GAIT_S = 0.9
 SWING = ((0.0, 0.3), (0.5, 0.8))  # esquerdo, direito
@@ -222,7 +224,7 @@ class AndarMJX(Env):
         calor_ema = info["calor"] + (self.dt / servo_real.CALOR_EMA_S) * (perda - info["calor"])
         custo_calor = servo_real.custo_calor(jnp, perda, calor_ema)
         side = data.qpos[self.qpos_ids][self.side_ids]
-        r = (0.5 + r_vel + r_yaw + r_gait - 2.0 * (1 - up) - 3.0 * jnp.abs(z - self.z0) - 40.0 * slip
+        r = (BONUS_VIVO + r_vel + r_yaw + r_gait - 2.0 * (1 - up) - 3.0 * jnp.abs(z - self.z0) - 40.0 * slip
              - 0.05 * jnp.sum((a - info["last"]) ** 2) - 0.0005 * jnp.sum(qv ** 2) - custo_calor
              - 1.0 * jnp.sum(side ** 2))
         w = data.cvel[self.torso, :3]
@@ -239,7 +241,7 @@ class AndarMJX(Env):
         r = r - 0.02 * jnp.sum(jnp.maximum(jnp.abs(qv) - JVEL_SOFT, 0.0) ** 2)
         lifted = jnp.sum(feet[:, 2] >= FOOT_CONTACT_Z)
         r = r - standing * (2.0 * lifted + 0.05 * jnp.sum(qv ** 2))  # parado de verdade
-        r = jnp.clip(r, -10.0, 10.0) - 10.0 * fell  # rede de segurança contra picos
+        r = jnp.clip(r, -10.0, 10.0) - CUSTO_QUEDA * fell  # rede de segurança contra picos
 
         info.update(rng=rng, t=t, target=target, last=a, last2=info["last"], vel_f=vel_f, cmd=cmd, next_cmd=next_cmd, push=push,
                     push_until=push_until, next_push=next_push, prev_torso=data.xpos[self.torso], prev_feet=feet,

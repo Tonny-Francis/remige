@@ -48,6 +48,10 @@ FOOT_SEP_MIN = 0.070   # distância lateral entre os pés abaixo da qual perde p
 FOOT_SEP_MAX_PARADO = 0.10  # parado, acima disto perde pontos (rodada 5 parava com 14 a 15 cm)
 PESO_INCLINACAO = 20.0  # tronco inclinado (seno²); era 8 (rodada 5, ~11°), 15 na rodada 7 (~6,6°)
 PESO_PE_INCLINADO = 10.0  # pé apoiado inclinado de lado (seno²)
+# Cada passo em pé precisa valer mais que as punições somadas; senão cair cedo vira a melhor
+# estratégia (rodada 8: episódios de 19 para 11 s enquanto a recompensa subia).
+BONUS_VIVO = 2.0   # era 0,5
+CUSTO_QUEDA = 50.0  # era 10
 ACTION_SCALE = np.array(acao.vetor(SCALE))
 FILTER = 0.4
 EPISODE_S = 20.0
@@ -268,7 +272,7 @@ class Andar(gym.Env):
         calor = self._calor(SUBSTEPS * self.m.opt.timestep)
         shake = 5.0 * tv[5] ** 2 + 0.1 * (tv[0] ** 2 + tv[1] ** 2)  # sobe e desce, e balança
         r = (
-            0.5
+            BONUS_VIVO
             + r_vel
             + r_yaw
             + r_gait
@@ -283,7 +287,7 @@ class Andar(gym.Env):
             - 1.0 * float(np.sum(self.d.qpos[self.qpos_ids][self.side_ids] ** 2))
         )
         if fell:
-            r -= 10.0
+            r -= CUSTO_QUEDA
         self.last2 = self.last
         self.last = a
         truncated = self.t >= EPISODE_S
