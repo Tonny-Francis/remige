@@ -130,6 +130,20 @@ construir, junto com os portões.
   de massa (parado o corpo fica a 3°); joelho mais perto da linha do peso (3,5 cm) tira 36%
   do torque do joelho sem treino novo. Detalhe em [revisao-engenharia.md](revisao-engenharia.md).
 
+- **Ajustes para a rodada 6 (29/11/2026), ainda sem treino:**
+  - parado, o relógio da passada some da observação (antes a política seguia o ritmo e
+    marchava);
+  - quadril com mais curso na ação: girar ±11,5° (era ±5,7°) e abrir ±14,3° (era ±8,6°), em
+    `sim/acao.py`, que agora é a fonte única da escala da ação no Mac e na GPU;
+  - `gpu/pesos_iniciais.npz` = rodada 5 convertida para a escala nova (`adaptar_pesos.py`
+    converte a última camada; os pesos passam a guardar a escala com que foram treinados).
+
+  Ponto de partida, na prova com o servo 12 V (`sim/provas/partida_rodada6.json`): parado
+  **deixa de marchar** (0,16 pés levantados por segundo, passa), mas cai em 24% das
+  tentativas paradas, porque a política nunca ficou de pé sem o relógio; no total 14% de
+  quedas. Andando também piora um pouco, porque o limite antigo cortava ações que agora
+  passam. É o treino que precisa ensinar as duas coisas: espera-se que piore no começo.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso

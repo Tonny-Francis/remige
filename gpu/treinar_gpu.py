@@ -127,7 +127,8 @@ def main() -> None:
             return
         arr = {k: np.asarray(v) for k, v in from_brax(policy, value).items()}
         tmp = OUT / "politica_tmp.npz"
-        np.savez(tmp, meta=json.dumps({"origem": "gpu", "minutos": round((time.time() - t0) / 60, 1)}), **arr)
+        np.savez(tmp, meta=json.dumps({"origem": "gpu", "minutos": round((time.time() - t0) / 60, 1),
+                                       "escala_acao": [float(x) for x in env.scale]}), **arr)
         tmp.replace(OUT / "politica_gpu.npz")
         gravador(step, make_policy, params)  # 16 robôs andando, para a página web
 

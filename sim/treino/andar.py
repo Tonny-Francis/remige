@@ -35,16 +35,17 @@ import sys as _sys
 
 _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import servo as servo_real  # noqa: E402
+import acao  # noqa: E402
 
 MODEL = Path(__file__).resolve().parents[1] / "remige.xml"
-LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle")]
+LEGS = acao.LEGS
 SUBSTEPS = 10
-SCALE = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee": 0.60, "ankle": 0.50}
+SCALE = acao.SCALE
 MAX_DELAY = 2          # atraso do comando, em passos de 20 ms, sorteado a cada episódio
 VEL_EMA = 0.06         # suavização da velocidade na recompensa (~0,3 s, meia passada)
 JVEL_SOFT = 4.0        # rad/s; o STS3215 faz ~4,7 sem carga (catálogo)
 FOOT_SEP_MIN = 0.065   # distância lateral entre os pés abaixo da qual perde pontos
-ACTION_SCALE = np.array([SCALE[n.rsplit("_", 1)[0]] for n in LEGS])
+ACTION_SCALE = np.array(acao.vetor(SCALE))
 FILTER = 0.4
 EPISODE_S = 20.0
 GAIT_S = 0.9  # passada calma: cada pé 30% do ciclo no ar, os dois no chão em 40%
@@ -146,11 +147,13 @@ class Andar(gym.Env):
         R = self._R()
         g = R.T @ np.array([0.0, 0.0, -1.0])
         ph = 2 * math.pi * self.phase()
+        # parado não tem passada: o relógio some, para a política não seguir o ritmo
+        relogio = [0.0, 0.0] if self.standing() else [math.sin(ph), math.cos(ph)]
         o = np.concatenate([
             g,
             self.d.sensordata[self.gyro:self.gyro + 3] * 0.25,
             self.cmd * np.array([5.0, 5.0, 1.0]),
-            [math.sin(ph), math.cos(ph)],
+            relogio,
             self.d.qpos[self.qpos_ids],
             self.d.qvel[self.qvel_ids] * 0.05,
             self.last,

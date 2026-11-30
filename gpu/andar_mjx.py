@@ -25,13 +25,14 @@ from mujoco import mjx
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "sim"))
 import servo as servo_real  # noqa: E402  (envelope e calor, iguais ao do Mac)
+import acao  # noqa: E402  (juntas e escala da ação, iguais às do Mac)
 
 VAR = servo_real.VARIANTES[servo_real.TREINO["variante"]]
 MODEL = ROOT / "sim" / "remige_fisica.xml"
-LEGS = [f"{j}_{s}" for s in ("L", "R") for j in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle")]
+LEGS = acao.LEGS
 SUBSTEPS = 5
 TIMESTEP = 0.004  # física mais leve que a do Mac (0,002 s), para a GPU render
-SCALE = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee": 0.60, "ankle": 0.50}
+SCALE = acao.SCALE
 MAX_DELAY = 2
 VEL_EMA = 0.06
 JVEL_SOFT = 4.0
@@ -61,7 +62,7 @@ class AndarMJX(Env):
         self.side_ids = jnp.array(side)
         self.torso = m.body("tronco").id
         self.feet = jnp.array([m.geom("pe_L").id, m.geom("pe_R").id])
-        self.scale = jnp.array([SCALE[n.rsplit("_", 1)[0]] for n in LEGS])
+        self.scale = jnp.array(acao.vetor(SCALE))
         self.dt = SUBSTEPS * m.opt.timestep
         d = mujoco.MjData(m)
         mujoco.mj_forward(m, d)
@@ -86,8 +87,12 @@ class AndarMJX(Env):
         g = R.T @ jnp.array([0.0, 0.0, -1.0])
         w = R.T @ data.cvel[self.torso, :3]
         ph = 2 * jnp.pi * self._phase(info)
+        # parado não tem passada: o relógio some, para a política não seguir o ritmo
+        cmd = info["cmd"]
+        parado = (jnp.abs(cmd[0]) < 0.01) & (jnp.abs(cmd[2]) < 0.05)
+        relogio = jnp.where(parado, 0.0, jnp.array([jnp.sin(ph), jnp.cos(ph)]))
         o = jnp.concatenate([
-            g, w * 0.25, info["cmd"] * jnp.array([5.0, 5.0, 1.0]), jnp.array([jnp.sin(ph), jnp.cos(ph)]),
+            g, w * 0.25, info["cmd"] * jnp.array([5.0, 5.0, 1.0]), relogio,
             data.qpos[self.qpos_ids], data.qvel[self.qvel_ids] * 0.05, info["last"], info["last2"],
         ])
         noise = jax.random.normal(rng, (6,)) * 0.02 * self.randomize_obs
