@@ -79,7 +79,7 @@ def main() -> None:
         return [("hip_yaw", yaw_c, Z, c0), ("hip_roll", roll_c, Y * sx, c1), ("hip_pitch", hip, X, c2),
                 ("knee", Vector((x, *L["knee"])), X, c3), ("ankle", Vector((x, *L["ankle"])), X, c4)]
 
-    head = {n for n in objs if bone[n] == "head" or bone[n].startswith("antenna")}
+    head = {n for n in objs if bone[n] in ("head", "acenar", "roll_cabeca") or bone[n].startswith("antenna")}
     neck2 = {n for n in objs if bone[n] == "neck2"}
     neck = {n for n in objs if bone[n] == "neck"}
     neck_chain = [("neck_pitch", Vector((0, *N["base"])), X, neck | neck2 | head),

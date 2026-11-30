@@ -69,7 +69,7 @@ class Corpo:
                 body = {"thigh": "coxa", "shin": "canela", "foot": "pe"}[kind] + f"_{sd}"
             elif b in ("neck", "neck2") or n.startswith("Servo cabeca pitch"):
                 body = "pescoco"
-            elif b == "head" or b.startswith("antenna"):
+            elif b in ("head", "acenar", "roll_cabeca") or b.startswith("antenna"):
                 body = "cabeca"
             else:
                 body = "tronco"

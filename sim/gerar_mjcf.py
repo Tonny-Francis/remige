@@ -117,6 +117,33 @@ def head() -> str:
     </body>"""
 
 
+def massas(xml: str) -> str:
+    """Massa, centro de massa e inércia de cada corpo a partir de fit/massas.json (blender/massas.py).
+
+    Sem o arquivo, ficam as massas das formas simples. Com ele, cada corpo ganha um <inertial>
+    explícito (o MuJoCo então ignora as massas das formas)."""
+    path = ROOT / "fit" / "massas.json"
+    if not path.exists():
+        return xml
+    import mujoco
+
+    m = mujoco.MjModel.from_xml_string(xml.replace("MALHAS_ASSET", ""))
+    d = mujoco.MjData(m)
+    mujoco.mj_kinematics(m, d)
+    corpos = json.loads(path.read_text())["corpos"]
+    for nome, c in corpos.items():
+        pos = [c["cm"][i] - d.xpos[m.body(nome).id][i] for i in range(3)]
+        I = c["inercia"]
+        tag = f'<body name="{nome}"'
+        at = xml.index(tag)
+        nl = xml.index("\n", at)
+        indent = " " * (len(xml[xml.rindex("\n", 0, at) + 1:at]) + 2)
+        line = (f'{indent}<inertial pos="{f(*pos)}" mass="{c["massa_kg"]:.4f}" '
+                f'fullinertia="{I[0][0]:.3e} {I[1][1]:.3e} {I[2][2]:.3e} {I[0][1]:.3e} {I[0][2]:.3e} {I[1][2]:.3e}"/>')
+        xml = xml[:nl + 1] + line + "\n" + xml[nl + 1:]
+    return xml
+
+
 def visual(xml: str) -> str:
     """Põe as malhas do render (sim/malhas, de blender/exportar_malhas.py) nos corpos.
 
@@ -221,6 +248,7 @@ MALHAS_ASSET  </asset>
   </sensor>
 </mujoco>
 """
+    xml = massas(xml)
     # Só física (sem as malhas do render): é o que o treino na GPU (MJX) usa.
     (HERE / "remige_fisica.xml").write_text(xml.replace("MALHAS_ASSET", ""))
     xml = visual(xml)

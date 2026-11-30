@@ -705,6 +705,57 @@ Falta: fixação da estrutura na carcaça e da bateria, peças estruturais de co
 a mesma ideia (rolamento ou eixo apoiado dos dois lados) nas outras juntas, e conferir as
 medidas do servo e dos furos com as peças na mão.
 
+## Bateria 3S e massas de baixo para cima (29/11/2026)
+
+**Correção de uma conferência minha.** A checagem da estrutura do tronco da v8.3 dizia
+"nenhuma colisão com as peças internas", mas estava errada: ela só olhava se as faces se
+cruzavam e não pegou as travessas atravessando a bateria nem uma parede do berço do pescoço
+encostando no computador. Com uma checagem por pontos, apareceu; as travessas agora passam na frente e atrás da bateria e o
+batente do servo do pescoço foi para a ponta da frente. Conferido de novo: nada atravessa
+nada, a estrutura fica dentro da carcaça e o `fit_check` passa.
+
+**Bateria 3S no projeto.** Três 18650 em triângulo (38 × 70 × 35 mm, ~155 g, ~33 Wh), no
+mesmo lugar da 2S; cabe com folga entre os servos do quadril, a placa e a bobina.
+
+**Massas.** `blender/massas.py` soma cada peça no corpo do MuJoCo que a carrega: catálogo
+para o que se compra, volume dos STL (PETG com 80% de enchimento efetivo) para o que se
+imprime, área × parede para as cascas, servo 61 g com disco e parafusos, e cabos. O
+`sim/gerar_mjcf.py` passou a usar esse arquivo (`fit/massas.json`). **Tudo é estimativa até
+pesar (E1).**
+
+| Corpo | Modelo antigo | De baixo para cima |
+|---|---|---|
+| Tronco (com bateria, estrutura, 3 servos) | 488 g | 703 g |
+| Cabeça | 168 g | 248 g |
+| Pescoço + estágios da cabeça | 64 g | 139 g |
+| Cada perna (pelve, coxa, canela, pé) | 315 g | 393 g |
+| **Total** | **1,39 kg** | **1,88 kg (+35%)** |
+
+O que pesa mais do que se supunha: bateria 3S (+50 g), servos com disco e parafusos (+6 g ×
+16), a estrutura nova (57 g), a casca do tronco (171 g), a cabeça (casca de 85 g + telas e
+lentes) e os pés impressos (42 g cada, mais o servo).
+
+**Efeito, com o servo 12 V:**
+
+| | Massas antigas | Massas novas |
+|---|---|---|
+| Joelho parado em pé (sem política) | 0,42 N·m, 1,5 W | **0,66 N·m, 2,9 W** |
+| Inclinação parado | 3° | 5,7° |
+| Política da rodada 5: quedas | 2,3% | **100%** |
+| Joelho andando (até cair) | 0,56 N·m | 1,06 N·m |
+
+A política da rodada 5 foi treinada com ±15% de massa só no tronco; com +35% no corpo todo,
+ela não fica em pé. Isso pede treino novo com as massas novas, mas o número que mais importa
+é o de parado: **só de ficar em pé, o joelho já usaria ~88% do torque nominal estimado da
+versão 12 V e esquentaria bem além do limite**. Antes de outra rodada de GPU, vale atacar o
+peso e o joelho juntos:
+
+1. joelho mais perto da linha do peso (3,5 cm tirava ~30% do torque parado);
+2. pés mais leves (hoje 42 g de plástico cada, longe do quadril mas somando no total);
+3. casca da cabeça e do tronco mais fina com nervuras;
+4. mola de assistência no joelho para a pose de pé;
+5. sentar e soltar os servos sempre que parado.
+
 ## Decisões do usuário (29/11/2026)
 
 | Pergunta | Decisão | Consequência no projeto |

@@ -23,25 +23,31 @@
     <geom name="chao" type="plane" size="3 3 0.05" material="chao" contype="1" conaffinity="1" friction="1.0 0.02 0.001" group="0"/>
     <light pos="0.5 -0.5 1.5" dir="-0.3 0.3 -1" diffuse="0.6 0.6 0.6"/>
     <body name="tronco" pos="0 0 0">
+      <inertial pos="0.0008 -0.0008 0.2583" mass="0.7031" fullinertia="1.176e-03 1.018e-03 1.286e-03 -3.270e-06 -1.360e-06 -7.998e-05"/>
       <freejoint name="raiz"/>
       <site name="imu" pos="0.0000 -0.0080 0.2630"/>
-      <geom name="tronco" type="box" size="0.0630 0.0760 0.0530" pos="0.0000 -0.0080 0.2630" mass="0.4880" rgba="0.85 0.6 0.4 1"/>
+      <geom name="tronco" type="box" size="0.0630 0.0760 0.0530" pos="0.0000 -0.0080 0.2630" mass="0.5380" rgba="0.85 0.6 0.4 1"/>
 
     <body name="pelve_yaw_L" pos="-0.0400 -0.0070 0.2215">
+      <inertial pos="-0.0091 0.0007 0.0033" mass="0.0795" fullinertia="1.762e-05 2.340e-05 2.406e-05 -5.000e-07 -1.550e-06 2.200e-07"/>
       <joint name="hip_yaw_L" axis="0 0 1" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
       <geom name="servo_roll_L" type="box" size="0.0226 0.0175 0.0123" pos="-0.0111 0.0000 0.0000" mass="0.068" rgba="0.12 0.12 0.14 1"/>
       <body name="pelve_roll_L">
+        <inertial pos="-0.0009 -0.0084 -0.0275" mass="0.0811" fullinertia="5.228e-05 2.854e-05 4.137e-05 5.500e-07 -5.000e-08 -1.303e-05"/>
         <joint name="hip_roll_L" axis="0 -1 0" range="-10 20" damping="0.08" armature="0.005" frictionloss="0.02"/>
         <geom name="servo_pitch_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_L" pos="0.0000 -0.0050 -0.0335">
+          <inertial pos="-0.0047 -0.0230 -0.0380" mass="0.0319" fullinertia="2.698e-05 3.085e-05 2.387e-05 0.000e+00 -0.000e+00 0.000e+00"/>
           <joint name="hip_pitch_L" axis="1 0 0" range="-64 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
           <geom name="coxa_g_L" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_L" pos="0.0000 -0.0460 -0.0760">
+            <inertial pos="-0.0017 0.0094 0.0004" mass="0.0828" fullinertia="7.203e-05 6.550e-05 3.496e-05 9.200e-07 -3.250e-06 1.288e-05"/>
             <joint name="knee_L" axis="1 0 0" range="-120 78" damping="0.08" armature="0.005" frictionloss="0.02"/>
             <geom name="canela_g_L" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_L" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0580 -0.0860" mass="0.055" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_L" pos="0.0000 0.0580 -0.0860">
+              <inertial pos="0.0007 0.0026 -0.0033" mass="0.1174" fullinertia="9.379e-05 6.040e-05 7.388e-05 -1.100e-06 2.390e-06 1.571e-05"/>
               <joint name="ankle_L" axis="1 0 0" range="-50 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
               <geom name="pe_L" type="box" size="0.0290 0.0425 0.0050" pos="0.0000 0.0160 -0.0210" mass="0.03" friction="1.0 0.02 0.001" rgba="0.3 0.3 0.33 1"/>
             </body>
@@ -51,20 +57,25 @@
     </body>
 
     <body name="pelve_yaw_R" pos="0.0400 -0.0070 0.2215">
+      <inertial pos="0.0091 0.0007 0.0033" mass="0.0795" fullinertia="1.762e-05 2.340e-05 2.406e-05 5.000e-07 1.550e-06 2.200e-07"/>
       <joint name="hip_yaw_R" axis="0 0 1" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
       <geom name="servo_roll_R" type="box" size="0.0226 0.0175 0.0123" pos="0.0111 0.0000 0.0000" mass="0.068" rgba="0.12 0.12 0.14 1"/>
       <body name="pelve_roll_R">
+        <inertial pos="0.0009 -0.0084 -0.0275" mass="0.0811" fullinertia="5.228e-05 2.854e-05 4.137e-05 -5.500e-07 5.000e-08 -1.303e-05"/>
         <joint name="hip_roll_R" axis="0 1 0" range="-20 10" damping="0.08" armature="0.005" frictionloss="0.02"/>
         <geom name="servo_pitch_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0161 -0.0335" mass="0.07200000000000001" rgba="0.12 0.12 0.14 1"/>
         <body name="coxa_R" pos="0.0000 -0.0050 -0.0335">
+          <inertial pos="0.0047 -0.0230 -0.0380" mass="0.0319" fullinertia="2.698e-05 3.085e-05 2.387e-05 -0.000e+00 0.000e+00 0.000e+00"/>
           <joint name="hip_pitch_R" axis="1 0 0" range="-64 120" damping="0.08" armature="0.005" frictionloss="0.02"/>
           <geom name="coxa_g_R" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 -0.0460 -0.0760" size="0.011" mass="0.02" rgba="0.85 0.6 0.4 1"/>
           <geom name="servo_joelho_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 -0.0460 -0.0760" mass="0.055" rgba="0.12 0.12 0.14 1"/>
           <body name="canela_R" pos="0.0000 -0.0460 -0.0760">
+            <inertial pos="0.0017 0.0094 0.0004" mass="0.0828" fullinertia="7.203e-05 6.550e-05 3.496e-05 -9.200e-07 3.250e-06 1.288e-05"/>
             <joint name="knee_R" axis="1 0 0" range="-120 78" damping="0.08" armature="0.005" frictionloss="0.02"/>
             <geom name="canela_g_R" type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0580 -0.0860" size="0.009" mass="0.015" rgba="0.5 0.5 0.55 1"/>
             <geom name="servo_tornozelo_R" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0580 -0.0860" mass="0.055" rgba="0.12 0.12 0.14 1"/>
             <body name="pe_R" pos="0.0000 0.0580 -0.0860">
+              <inertial pos="-0.0007 0.0026 -0.0033" mass="0.1174" fullinertia="9.379e-05 6.040e-05 7.388e-05 1.100e-06 -2.390e-06 1.571e-05"/>
               <joint name="ankle_R" axis="1 0 0" range="-50 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
               <geom name="pe_R" type="box" size="0.0290 0.0425 0.0050" pos="0.0000 0.0160 -0.0210" mass="0.03" friction="1.0 0.02 0.001" rgba="0.3 0.3 0.33 1"/>
             </body>
@@ -74,16 +85,20 @@
     </body>
 
     <body name="pescoco" pos="0.0000 0.0500 0.3000">
+      <inertial pos="0.0057 0.0092 0.0335" mass="0.1095" fullinertia="7.620e-05 6.987e-05 3.624e-05 2.400e-06 7.530e-06 -6.950e-06"/>
       <joint name="neck_pitch" axis="1 0 0" range="-90 50" damping="0.08" armature="0.005" frictionloss="0.02"/>
       <geom type="capsule" fromto="0.0000 0.0000 0.0000 0.0000 0.0220 0.0480" size="0.016" mass="0.025" rgba="0.85 0.6 0.4 1"/>
       <geom name="servo_acenar" type="box" size="0.0175 0.0226 0.0123" pos="0.0000 0.0110 0.0480" mass="0.055" rgba="0.12 0.12 0.14 1"/>
       <body name="acenar" pos="0.0000 0.0220 0.0480">
+        <inertial pos="0.0086 0.0152 0.0031" mass="0.0221" fullinertia="9.430e-06 4.550e-06 1.186e-05 2.720e-06 5.600e-07 -1.090e-06"/>
         <joint name="head_pitch" axis="-1 0 0" range="-30 40" damping="0.08" armature="0.005" frictionloss="0.02"/>
         <geom type="box" size="0.02 0.015 0.003" pos="0.0000 0.0323 -0.0014" mass="0.009" rgba="0.85 0.6 0.4 1"/>
         <body name="roll_cabeca" pos="0.0000 0.0323 0.0066">
+          <inertial pos="-0.0000 0.0061 0.0037" mass="0.0068" fullinertia="9.600e-07 5.800e-07 9.700e-07 -0.000e+00 0.000e+00 1.200e-07"/>
           <joint name="head_roll" axis="0 1 0" range="-25 25" damping="0.08" armature="0.005" frictionloss="0.02"/>
           <geom type="box" size="0.0115 0.0061 0.0113" mass="0.014" rgba="0.12 0.12 0.14 1"/>
           <body name="cabeca" pos="0.0000 -0.0068 0.0148">
+            <inertial pos="0.0002 0.0029 0.0328" mass="0.2485" fullinertia="3.167e-04 2.469e-04 3.635e-04 2.560e-06 1.800e-07 2.472e-05"/>
             <joint name="head_yaw" axis="0 0 1" range="-60 60" damping="0.08" armature="0.005" frictionloss="0.02"/>
             <geom name="cabeca" type="box" size="0.0490 0.0490 0.0340" pos="0.0000 -0.0035 0.0346" euler="-6 0 0" mass="0.1680" rgba="0.85 0.6 0.4 1"/>
           </body>

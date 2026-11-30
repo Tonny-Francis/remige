@@ -382,26 +382,26 @@
       {
         "id": "bateria",
         "nome": "Bateria",
-        "peca": "2S1P de 18650 (2× ~3000 mAh, ~22 Wh) com BMS 2S, células uma sobre a outra",
+        "peca": "3S1P de 18650 (3× ~3000 mAh, ~33 Wh) com BMS 3S de 20 A ou mais, células em triângulo (duas embaixo, uma em cima)",
         "frame": "body",
         "shape": "box",
         "size": [
-          0.019,
+          0.038,
           0.07,
-          0.038
+          0.035
         ],
         "center": [
           0,
           -0.012,
-          0.2455
+          0.244
         ],
-        "massa_g": 105,
-        "fonte": "medida de catálogo, conferir na compra"
+        "massa_g": 155,
+        "fonte": "v8.3 (29/11/2026): 3 células de ~47 g + BMS, fios e suporte; medidas de catálogo, conferir na compra"
       },
       {
         "id": "carga",
         "nome": "Placa de carga",
-        "peca": "receptor Qi + carregador 2S (sobe 5–9 V para 8,4 V)",
+        "peca": "receptor Qi + carregador 3S (sobe 5–9 V para 12,6 V)",
         "frame": "body",
         "shape": "box",
         "size": [

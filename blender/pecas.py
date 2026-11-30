@@ -753,9 +753,13 @@ def torso_pieces(report: dict) -> list:
     zf0 = min(zs) + 0.0003  # travessas um pouco acima do fundo das sapatas: sem faces coincidentes
     zf1 = zf0 + 0.006
     xin = L["hip_x"] + BR["od"] / 2 + t
-    y_front0 = max(sy1_all) - 0.008
+    # travessas fora da bateria (na frente e atrás dela), na altura das sapatas
+    bat = next(sp for sp in P["parts"]["list"] if sp["id"] == "bateria")
+    bat_y0 = bat["center"][1] - bat["size"][1] / 2
+    bat_y1 = bat["center"][1] + bat["size"][1] / 2
+    y_front0 = max(max(sy1_all) - 0.008, bat_y1 + 0.0008)
     front = box("travessa frente", (0, y_front0 + 0.004, (zf0 + zf1) / 2), (2 * L["hip_x"], 0.008, zf1 - zf0))  # termina dentro das sapatas: a carcaça estreita na frente
-    y_back = min(sy0_all) - 0.022
+    y_back = min(min(sy0_all) - 0.022, bat_y0 - 0.0008 - 0.008)
     back = box("travessa tras", (0, y_back + 0.004, (zf0 + zf1) / 2), (2 * xin, 0.008, zf1 - zf0))
     sides = [box(f"longarina {sx}", (sx * L["hip_x"], (y_back + min(sy0_all)) / 2 + 0.002, (zf0 + zf1) / 2),
                  (0.012, min(sy0_all) - y_back + 0.004, zf1 - zf0)) for sx in (-1, 1)]
@@ -770,7 +774,8 @@ def torso_pieces(report: dict) -> list:
     tz0, tz1 = zf1 - 0.0012, nz0 - 0.0012
     tower = box("torre", ((cx0 + cx1) / 2, y_front0 + 0.004, (tz0 + tz1) / 2), (cx1 - cx0 - 0.0004, 0.008, tz1 - tz0))
     cradle = box("berco pescoco", ((cx0 + cx1) / 2, (ny0 + ny1) / 2, nz0 - t / 2), (cx1 - cx0, ny1 - ny0, t))
-    rear_wall = box("berco pescoco tras", ((cx0 + cx1) / 2, ny0 - FIT - t / 2, nz0 + 0.004), (cx1 - cx0, t, 0.008 + t))
+    # batente na ponta da frente do servo (atrás dele fica o computador)
+    rear_wall = box("berco pescoco frente", ((cx0 + cx1) / 2, ny1 + FIT + t / 2, nz0 + 0.004), (cx1 - cx0, t, 0.008 + t))
     chassi = union(pads[0], pads[1], front, back, *sides, tower, cradle, rear_wall)
     chassi.name = "chassi"
     cut(chassi, *cutters, cyl("cabos", Vector((0, y_front0 + 0.004, (zf0 + zf1) / 2)), 0.004, 0.03, "y", 24))

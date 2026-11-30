@@ -154,10 +154,10 @@
   "chassi": {
     "malha_fechada": true,
     "arestas_abertas": 0,
-    "volume_cm3": 54.6,
+    "volume_cm3": 56.3,
     "medidas_mm": [
       117.0,
-      109.0,
+      120.1,
       58.6
     ],
     "arquivo": "pecas/tronco/chassi.stl",

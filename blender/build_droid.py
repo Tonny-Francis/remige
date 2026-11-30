@@ -518,11 +518,16 @@ def build() -> dict[str, list[bpy.types.Object]]:
         bev.width, bev.segments = 0.0015, 1
         return link(o)
 
-    add("neck", prism("Pescoco baixo", nb, nm, N["radius"]),
-        *servo("Servo pescoco", nb + X * (N["radius"] + 0.004), X, -Y, M))
+    # Servo da base do pescoço: o corpo fica preso no tronco (na torre da estrutura) e só o
+    # disco gira com o pescoço.
+    sp_body, sp_disc = servo("Servo pescoco", nb + X * (N["radius"] + 0.004), X, -Y, M)
+    add("body", sp_body)
+    add("neck", prism("Pescoco baixo", nb, nm, N["radius"]), sp_disc)
     add("neck2", prism("Pescoco alto", nm, nt, N["radius"] * 0.9))
     # O servo de acenar fica preso ao topo do pescoço (o disco move a cabeça).
-    add("neck2", *servo("Servo cabeca pitch", nt + X * (N["radius"] + 0.004), X, Y * N.get("head_pitch_along", 1), M))
+    hp_body, hp_disc = servo("Servo cabeca pitch", nt + X * (N["radius"] + 0.004), X, Y * N.get("head_pitch_along", 1), M)
+    add("neck2", hp_body)
+    add("acenar", hp_disc)  # o disco gira com o estágio de acenar
 
     # Cabeça expressiva: visor com dois olhos de 1,28" sob lentes, faixa de luz, câmera,
     # grades de som e antenas-orelhas articuladas.
@@ -596,11 +601,21 @@ def build() -> dict[str, list[bpy.types.Object]]:
     tilt = Matrix.Translation(hc) @ Matrix.Rotation(math.radians(H["tilt_deg"]), 4, "X") @ Matrix.Translation(-hc)
     pivot(head, hc, "X", H["tilt_deg"])
     add("head", *head)
+    # Entre o pescoço e a cabeça: o microservo de inclinar (roll) fica à vista, preso no estágio
+    # de acenar, com o disco para a frente; o disco gira com o estágio de inclinar.
     free = [real_part(sp, M) for sp in P["parts"]["list"] if sp["frame"] == "free"]
-    for o in free:
-        o.hide_render = True
     P["_inner"] += free
-    add("head", *free)
+    add("acenar", *free)
+    for sp in P["parts"]["list"]:
+        if sp["id"] == "servo_roll":
+            rc, rs = Vector(sp["center"]), Vector(sp["size"])
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.007, depth=0.002,
+                                                location=(0, rc.y + rs.y / 2 + 0.001, rc.z), rotation=(math.radians(90), 0, 0))
+            rd = bpy.context.object
+            rd.name = "Servo cabeca roll disco"
+            rd.data.materials.append(M["horn"])
+            add("roll_cabeca", link(smooth(rd)))
+            P["_roll_axis"] = Vector((0, rc.y, rc.z))
 
     # Antenas-orelhas: cada uma tem seu osso; o microservo fica dentro da cabeça.
     A = P["antenna"]
@@ -648,8 +663,8 @@ def build() -> dict[str, list[bpy.types.Object]]:
         ("body", "quadril/quadril_B_dir.stl", "Suporte quadril B.R"),
         ("body", "quadril/quadril_B_esq.stl", "Suporte quadril B.L"),
         ("neck", "pescoco/pescoco.stl", "Suporte pescoco"),
-        ("head", "pescoco/suporte_roll.stl", "Suporte roll"),
-        ("head", "pescoco/prato_yaw.stl", "Prato yaw"),
+        ("acenar", "pescoco/suporte_roll.stl", "Suporte roll"),
+        ("roll_cabeca", "pescoco/prato_yaw.stl", "Prato yaw"),
         ("foot.R", "pe/pe_dir.stl", "Pe.R"),
         ("foot.L", "pe/pe_esq.stl", "Pe.L"),
     ):
@@ -703,7 +718,13 @@ def rig(parts: dict[str, list[bpy.types.Object]]) -> bpy.types.Object:
     N, H = P["neck"], P["head"]
     bone("neck", fz(N["base"]), fz(N["mid"]), "body")
     bone("neck2", fz(N["mid"]), fz(N["top"]), "neck")
-    bone("head", fz(N["top"]), fz(H["center"]) + Vector((0, 0.03, 0.02)), "neck2")
+    # Três estágios entre o pescoço e a cabeça, como os servos: acenar (no topo do pescoço),
+    # inclinar (microservo deitado) e girar (servo dentro da cabeça, osso "head").
+    nt_ = fz(N["top"])
+    bone("acenar", nt_, nt_ + Vector((0, 0.015, 0)), "neck2")
+    ra = P.get("_roll_axis", nt_ + Vector((0, 0.03, 0.007)))
+    bone("roll_cabeca", ra, ra + Vector((0, 0.015, 0)), "acenar")
+    bone("head", nt_, fz(H["center"]) + Vector((0, 0.03, 0.02)), "roll_cabeca")
     for sd, (hub, tip) in P["_antenna"].items():
         bone(f"antenna.{sd}", hub, tip, "head")
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -719,7 +740,7 @@ def rig(parts: dict[str, list[bpy.types.Object]]) -> bpy.types.Object:
     # Limites aproximados dos servos, para a pose não atravessar o corpo.
     limits = {
         "thigh": (-60, 60), "shin": (-5, 120), "foot": (-45, 45),
-        "upperarm": (-60, 170), "forearm": (-130, 5), "neck": (-35, 35), "neck2": (-40, 40), "head": (-60, 60), "antenna": (-90, 90),
+        "upperarm": (-60, 170), "forearm": (-130, 5), "neck": (-35, 35), "neck2": (-40, 40), "acenar": (-40, 40), "roll_cabeca": (-25, 25), "head": (-60, 60), "antenna": (-90, 90),
     }
     for pb in rig_obj.pose.bones:
         lo, hi = limits.get(pb.name.split(".")[0], (-180, 180))

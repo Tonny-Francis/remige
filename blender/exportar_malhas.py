@@ -29,7 +29,8 @@ P["colors"] = {**P["colors"], **P["palettes"][PALETA]}
 
 # osso do Blender -> corpo do MuJoCo (sim/gerar_mjcf.py)
 BONE = {
-    "body": "tronco", "neck": "pescoco", "neck2": "pescoco", "head": "cabeca",
+    "body": "tronco", "neck": "pescoco", "neck2": "pescoco", "acenar": "acenar", "roll_cabeca": "roll_cabeca",
+    "head": "cabeca",
     "antenna.L": "cabeca", "antenna.R": "cabeca",
 }
 for sd in ("L", "R"):
@@ -45,7 +46,7 @@ def body_of(o) -> str | None:
             return f"pelve_yaw_{sd}"
         if n.startswith(f"Servo quadril pitch.{sd}"):
             return f"pelve_roll_{sd}"
-    if n.startswith("Servo cabeca pitch"):
+    if n.startswith("Servo cabeca pitch") and "disco" not in n:
         return "pescoco"
     for sd in ("L", "R"):  # suportes impressos do quadril (blender/pecas.py)
         if n.startswith(f"Suporte quadril A.{sd}"):
