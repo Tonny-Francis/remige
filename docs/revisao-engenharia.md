@@ -826,7 +826,8 @@ andando com a política da rodada 9 aos 50 min (treinada no corpo atual), servo 
 1,80 → 1,78 kg, joelho parado **0,12 N·m · 0,43 W**, inclinação parado 2,4°; tudo cabe. A meta
 de 180 g não foi atingida só com cascas: o que sobra de grande na cabeça é o servo de girar
 (STS3215, 55 g). Trocar por um microservo (~10 g) levaria a ~175 g, mas é a junta que leva
-pancada nas quedas de lado e o microservo ainda não tem ficha conferida: decisão pendente.
+pancada nas quedas de lado e o microservo ainda não tem ficha conferida. **Decidido em 30/11/2026: mantém o STS3215 no girar
+da cabeça** (cabeça fica em ~218 g).
 
 **Mola e levantar (estimativa, sem simulação dinâmica):** com k = 0,3 N·m/rad e 0,35 N·m em pé,
 a mola empurra o joelho para esticar sempre que ele está dobrado para agachar (no fim do
