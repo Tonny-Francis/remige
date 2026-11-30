@@ -42,6 +42,17 @@ com as peças na mão.
 Ordem para gerar tudo: `blender/pecas.py` (STL) → `blender/build_droid.py` (render, que
 importa estes STL) → `blender/exportar_malhas.py` e `sim/gerar_mjcf.py` (simulação).
 
+## Pé (v8.3)
+
+| Arquivo | Qtd | O que faz |
+|---|---|---|
+| `pe/pe_dir.stl`, `pe/pe_esq.stl` | 1 de cada | Sola plana com o contorno do pé (58 × 85 mm, 6 mm) e uma bota que abraça a ponta de baixo do servo do tornozelo, por baixo, pela frente, por trás e por dentro. A face do disco fica livre para a placa da canela. Imprimir com a sola na mesa; sola de TPU de 2 a 3 mm colada por baixo. |
+
+Conferido: o tornozelo gira de −60° a +60° sem a bota bater nas placas da canela, no servo do
+joelho nem no disco. Como fixar o servo na bota (parafusos no fundo da caixa ou abraçadeira)
+fica para conferir com o servo na mão. Cada pé tem ~41 cm³ de plástico (o modelo da
+simulação ainda supõe 30 g por pé; atualizar quando pesar).
+
 ## Material e configuração
 
 PETG, camada de 0,2 mm, 3 perímetros, 25% de preenchimento giroide. Os suportes e o

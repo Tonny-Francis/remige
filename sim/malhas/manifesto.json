@@ -255,17 +255,6 @@
  {
   "arquivo": "pe_L__23.stl",
   "corpo": "pe_L",
-  "material": "Carcaca escura",
-  "rgba": [
-   0.606,
-   0.513,
-   0.377,
-   1.0
-  ]
- },
- {
-  "arquivo": "pe_L__24.stl",
-  "corpo": "pe_L",
   "material": "Destaque",
   "rgba": [
    0.875,
@@ -275,13 +264,24 @@
   ]
  },
  {
-  "arquivo": "pe_L__25.stl",
+  "arquivo": "pe_L__24.stl",
   "corpo": "pe_L",
   "material": "Disco do servo",
   "rgba": [
    0.72,
    0.74,
    0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_L__25.stl",
+  "corpo": "pe_L",
+  "material": "Peca impressa",
+  "rgba": [
+   0.606,
+   0.513,
+   0.377,
    1.0
   ]
  },
@@ -299,17 +299,6 @@
  {
   "arquivo": "pe_R__27.stl",
   "corpo": "pe_R",
-  "material": "Carcaca escura",
-  "rgba": [
-   0.606,
-   0.513,
-   0.377,
-   1.0
-  ]
- },
- {
-  "arquivo": "pe_R__28.stl",
-  "corpo": "pe_R",
   "material": "Destaque",
   "rgba": [
    0.875,
@@ -319,13 +308,24 @@
   ]
  },
  {
-  "arquivo": "pe_R__29.stl",
+  "arquivo": "pe_R__28.stl",
   "corpo": "pe_R",
   "material": "Disco do servo",
   "rgba": [
    0.72,
    0.74,
    0.767,
+   1.0
+  ]
+ },
+ {
+  "arquivo": "pe_R__29.stl",
+  "corpo": "pe_R",
+  "material": "Peca impressa",
+  "rgba": [
+   0.606,
+   0.513,
+   0.377,
    1.0
   ]
  },

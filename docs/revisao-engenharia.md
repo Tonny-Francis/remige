@@ -698,7 +698,10 @@ Atende D-G1 (mancal no yaw) e parte de D-G5 (estrutura interna):
 - Os suportes do quadril, as peças do pescoço e a estrutura agora aparecem no render e na
   janela da simulação.
 
-Falta: fixação da estrutura na carcaça e da bateria, peças estruturais de coxa, canela e pé,
+- Pé impresso (`pecas/pe/`): sola plana e bota no servo do tornozelo, que antes ficava
+  solto em cima do pé desenhado. Gira ±60° sem bater.
+
+Falta: fixação da estrutura na carcaça e da bateria, peças estruturais de coxa e canela,
 a mesma ideia (rolamento ou eixo apoiado dos dois lados) nas outras juntas, e conferir as
 medidas do servo e dos furos com as peças na mão.
 

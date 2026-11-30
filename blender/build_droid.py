@@ -411,8 +411,10 @@ def build() -> dict[str, list[bpy.types.Object]]:
         add(f"foot.{side}", *servo(f"Servo tornozelo.{side}", ankle + horn_at, out, knee - ankle, M))
         f = L["foot"]
         fc = Vector((x, f["forward"], f["height"] / 2))
+        # v8.3: com o pé impresso (pecas/pe), ele substitui o pé desenhado (ver o fim do build)
+        if not (BODY / "pecas" / "pe" / "pe_dir.stl").exists():
+            add(f"foot.{side}", ellipsoid(f"Pe.{side}", fc, (f["width"] / 2, f["length"] / 2, f["height"] / 2), M["shell_dark"]))
         add(f"foot.{side}",
-            ellipsoid(f"Pe.{side}", fc, (f["width"] / 2, f["length"] / 2, f["height"] / 2), M["shell_dark"]),
             ellipsoid(f"Ponta do pe.{side}", fc + Vector((0, f["length"] * 0.36, 0.0012)),
                       (f["width"] * 0.36, f["length"] * 0.14, f["height"] * 0.55), M["accent"]))
 
@@ -549,8 +551,16 @@ def build() -> dict[str, list[bpy.types.Object]]:
         lens = ellipsoid(f"Lente.{sd}", ec + Vector((0, 0.0004, 0)), (E["radius"], E["lens_bulge"], E["radius"]), M["glass"])
         head.append(lens)
     LS = H["led_strip"]
-    head.append(box_at("Faixa de luz", vc + Vector((0, front - LS["size"][1] / 2 + 0.0008, -vh / 2 - LS["below_visor"])),
-                       LS["size"], M["strip"], 0.0008, 1))
+    # A faixa fica no chanfro de baixo da frente da cabeça, logo abaixo do visor, deitada a 45°
+    # como o chanfro e meio afundada nele (antes ficava solta no ar, à frente do chanfro).
+    bev = H["bevel"]
+    cz = -h / 2 + bev * 0.25                      # um quarto do chanfro a partir de baixo
+    cy = ln / 2 - bev + (cz + h / 2)              # ponto do chanfro nessa altura
+    nrm = Vector((0, 1, -1)).normalized()
+    strip = box_at("Faixa de luz", hc + Vector((0, cy, cz)) + nrm * (LS["size"][1] / 2 - 0.001),
+                   LS["size"], M["strip"], 0.0008, 1)
+    strip.rotation_euler = (math.radians(-45), 0, 0)
+    head.append(strip)
     C = H["camera"]
     cam_at = vc + Vector((0, front + 0.0004, C["above_eyes"]))
     head.append(disc("Camera", cam_at, C["radius"], M["joint"]))
@@ -640,6 +650,8 @@ def build() -> dict[str, list[bpy.types.Object]]:
         ("neck", "pescoco/pescoco.stl", "Suporte pescoco"),
         ("head", "pescoco/suporte_roll.stl", "Suporte roll"),
         ("head", "pescoco/prato_yaw.stl", "Prato yaw"),
+        ("foot.R", "pe/pe_dir.stl", "Pe.R"),
+        ("foot.L", "pe/pe_esq.stl", "Pe.L"),
     ):
         path = BODY / "pecas" / fname
         if not path.exists():

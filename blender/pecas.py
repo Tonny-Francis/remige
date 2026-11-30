@@ -648,6 +648,59 @@ def preview(head: list, neck: list, ants: list) -> None:
         bpy.ops.render.render(write_still=True)
 
 
+# ---------------------------------------------------------------- pé
+
+
+def foot_pieces(report: dict) -> None:
+    """Pé impresso (lado direito; o esquerdo sai espelhado): sola plana com o contorno do pé e
+    uma bota que abraça a ponta de baixo do servo do tornozelo.
+
+    O corpo do servo do tornozelo anda com o pé; o disco (por fora) e o eixo traseiro (por
+    dentro) seguram as placas da canela. A bota fica entre as placas: por baixo, pela frente,
+    por trás e por dentro do servo, e deixa a face do disco livre."""
+    L = P["leg"]
+    F = L["foot"]
+    x = L["hip_x"]
+    ankle = Vector((x, L["ankle"][0], L["ankle"][1]))
+    knee = Vector((x, L["knee"][0], L["knee"][1]))
+    axis = Vector((1, 0, 0))
+    along = (knee - ankle)
+    along = (along - axis * along.dot(axis)).normalized()
+    side = axis.cross(along)
+    e, Ls, W, H = S["shaft_from_end"], S["length"], S["width"], S["height"]
+    w = 0.0025
+    sole_t = 0.006
+    # sola: contorno elíptico do pé, fundo plano (a TPU da sola vai colada por baixo)
+    fc = Vector((x, F["forward"], 0))
+    ring = [fc + Vector((F["width"] / 2 * math.cos(a), F["length"] / 2 * math.sin(a), 0))
+            for a in [2 * math.pi * i / 64 for i in range(64)]]
+    sole = hull("sola", [p for q in ring for p in (q, q + Vector((0, 0, sole_t)))])
+    # bota: casco convexo da ponta do servo (com parede) e de um retângulo no topo da sola
+    def local(a_, b_, c_):  # coordenadas no servo: ao longo do eixo (x), ao longo do corpo, de lado
+        return ankle + axis * a_ + along * b_ + side * c_
+    xa0, xa1 = -H / 2 - FIT - w, H / 2 - 0.0005
+    pts = [local(a_, b_, c_) for a_ in (xa0, xa1) for b_ in (-e - FIT - w, -e + 0.016) for c_ in (-W / 2 - FIT - w, W / 2 + FIT + w)]
+    low = min(p.z for p in pts)
+    foot_rect = [Vector((x + a_, y_, sole_t - 0.0005)) for a_ in (xa0, xa1)
+                 for y_ in (min(p.y for p in pts), max(p.y for p in pts))]
+    boot = hull("bota", pts + foot_rect)
+    pe = union(sole, boot)
+    pe.name = "pe"
+    case = box("caixa servo", ankle + axis * 0 + along * ((Ls - 2 * e) / 2 + 0.02),
+               (H + 2 * FIT, Ls + 0.04, W + 2 * FIT), rot=Matrix((axis, along, side)).transposed().to_4x4())
+    cut(pe, case)
+    report.setdefault("_pe", {})["servo_mais_baixo_mm"] = round(low * 1000, 1)
+    export(pe, "pe", "pe_dir", report,
+           "Imprimir com a sola na mesa. A ponta de baixo do servo do tornozelo entra na bota; a face do disco "
+           "fica livre para a placa da canela. Sola de TPU de 2 a 3 mm colada por baixo. Lado direito.")
+    mir = pe.copy()
+    mir.data = pe.data.copy()
+    bpy.context.scene.collection.objects.link(mir)
+    mir.data.transform(Matrix.Scale(-1, 4, (1, 0, 0)))
+    mir.data.flip_normals()
+    export(mir, "pe", "pe_esq", report, "Igual ao direito, espelhado. Lado esquerdo.")
+
+
 # ---------------------------------------------------------------- tronco
 
 
@@ -737,6 +790,7 @@ def main() -> None:
     sweep_report(report)
     hip_pieces(report)
     torso_pieces(report)
+    foot_pieces(report)
     if "--render" in argv:
         preview(head, neck, ants)
     (OUT / "relatorio.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
