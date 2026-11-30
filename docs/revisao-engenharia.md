@@ -821,6 +821,19 @@ andando com a política da rodada 9 aos 50 min (treinada no corpo atual), servo 
   de treino para conferir os empurrões. A mola mais forte ainda precisa de conferência no
   levantar (o estudo do levantar ignora a mola).
 
+**Aplicado em 30/11/2026:** mola de 0,35 N·m; casca da cabeça de 1,4 para 1,2 mm, visor de
+1,5 para 1,2 mm e lentes como cascas finas (1,5 mm). Resultado: cabeça 236 → **218 g**, total
+1,80 → 1,78 kg, joelho parado **0,12 N·m · 0,43 W**, inclinação parado 2,4°; tudo cabe. A meta
+de 180 g não foi atingida só com cascas: o que sobra de grande na cabeça é o servo de girar
+(STS3215, 55 g). Trocar por um microservo (~10 g) levaria a ~175 g, mas é a junta que leva
+pancada nas quedas de lado e o microservo ainda não tem ficha conferida: decisão pendente.
+
+**Mola e levantar (estimativa, sem simulação dinâmica):** com k = 0,3 N·m/rad e 0,35 N·m em pé,
+a mola empurra o joelho para esticar sempre que ele está dobrado para agachar (no fim do
+curso, ~0,76 N·m). Isso ajuda a levantar e a ficar agachado; custa torque ao dobrar o joelho
+com a perna no ar (a perna é leve) e ao manter as pernas dobradas deitado (~26% da trava do
+servo de 12 V). Conferir no treino do levantar.
+
 ## Decisões do usuário (29/11/2026)
 
 | Pergunta | Decisão | Consequência no projeto |

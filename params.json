@@ -51,8 +51,8 @@
     },
     "knee_spring": {
       "k": 0.3,
-      "torque_em_pe": 0.25,
-      "_doc": "v8.3 (30/11/2026): mola de torção no joelho, k em N·m/rad; faz 0,25 N·m na pose de pé, no sentido que segura o peso. Com o joelho a 4,5 cm da linha do peso e o corpo mais leve, o joelho parado cai de 0,66 para ~0,23 N·m (docs/revisao-engenharia.md)."
+      "torque_em_pe": 0.35,
+      "_doc": "v8.3 (30/11/2026): mola de torção no joelho, k em N·m/rad; faz 0,25 N·m na pose de pé, no sentido que segura o peso. Com o joelho a 4,5 cm da linha do peso e o corpo mais leve, o joelho parado cai de 0,66 para ~0,23 N·m (docs/revisao-engenharia.md). 30/11/2026: de 0,25 para 0,35 N·m (teste de mudanças no corpo: joelho parado 0,25 → 0,14 N·m)."
     }
   },
   "body": {

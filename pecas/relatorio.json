@@ -2,7 +2,7 @@
   "cabeca_frente": {
     "malha_fechada": true,
     "arestas_abertas": 0,
-    "volume_cm3": 23.3,
+    "volume_cm3": 21.3,
     "medidas_mm": [
       98.0,
       35.0,
@@ -14,7 +14,7 @@
   "cabeca_traseira": {
     "malha_fechada": true,
     "arestas_abertas": 0,
-    "volume_cm3": 38.8,
+    "volume_cm3": 34.1,
     "medidas_mm": [
       98.0,
       69.0,

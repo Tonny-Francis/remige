@@ -1,6 +1,6 @@
 {
  "_doc": "Estimativa de baixo para cima (blender/massas.py); substituir pelos pesos medidos no E1.",
- "total_kg": 1.796,
+ "total_kg": 1.778,
  "corpos": {
   "acenar": {
    "massa_kg": 0.0221,
@@ -45,33 +45,33 @@
    ]
   },
   "cabeca": {
-   "massa_kg": 0.2362,
+   "massa_kg": 0.2183,
    "cm": [
-    0.00022,
-    0.10076,
-    0.40209
+    0.00024,
+    0.09963,
+    0.40225
    ],
    "inercia": [
     [
-     0.00029963,
-     2.58e-06,
-     1.7e-07
+     0.00027059,
+     2.52e-06,
+     1.8e-07
     ],
     [
-     2.58e-06,
-     0.00023114,
-     2.457e-05
+     2.52e-06,
+     0.00021165,
+     2.217e-05
     ],
     [
-     1.7e-07,
-     2.457e-05,
-     0.00034241
+     1.8e-07,
+     2.217e-05,
+     0.0003066
     ]
    ],
    "pecas": [
     {
      "nome": "Cabeca",
-     "g": 73.0,
+     "g": 62.6,
      "como": "casca"
     },
     {
@@ -81,7 +81,7 @@
     },
     {
      "nome": "Visor",
-     "g": 18.7,
+     "g": 14.9,
      "como": "casca"
     },
     {
@@ -120,14 +120,14 @@
      "como": "catálogo"
     },
     {
-     "nome": "Lente.R",
-     "g": 5.6,
-     "como": "volume"
+     "nome": "Lente.L",
+     "g": 3.7,
+     "como": "casca"
     },
     {
-     "nome": "Lente.L",
-     "g": 5.6,
-     "como": "volume"
+     "nome": "Lente.R",
+     "g": 3.7,
+     "como": "casca"
     },
     {
      "nome": "Peca Câmera",
