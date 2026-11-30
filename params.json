@@ -8,14 +8,14 @@
       0.188
     ],
     "knee": [
-      -0.058,
+      -0.045,
       0.112
     ],
     "ankle": [
       0.0,
       0.026
     ],
-    "_knee": "A junta visível dobra para trás, como o calcanhar de uma ave.",
+    "_knee": "A junta visível dobra para trás, como o calcanhar de uma ave. v8.3 (30/11/2026): joelho 1,3 cm mais perto da linha do peso (era −0,058), para o servo esforçar menos parado.",
     "thigh_size": [
       0.022,
       0.03
@@ -48,6 +48,11 @@
         "od": 0.032,
         "w": 0.007
       }
+    },
+    "knee_spring": {
+      "k": 0.3,
+      "torque_em_pe": 0.25,
+      "_doc": "v8.3 (30/11/2026): mola de torção no joelho, k em N·m/rad; faz 0,25 N·m na pose de pé, no sentido que segura o peso. Com o joelho a 4,5 cm da linha do peso e o corpo mais leve, o joelho parado cai de 0,66 para ~0,23 N·m (docs/revisao-engenharia.md)."
     }
   },
   "body": {

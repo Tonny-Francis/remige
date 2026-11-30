@@ -153,6 +153,11 @@ construir, junto com os portões.
   Próximo ajuste do treino: punir pé inclinado de lado quando apoiado e afastamento dos pés
   acima de ~10 cm parado.
 
+- **v8.3 aplicada (30/11/2026):** joelho a 4,5 cm, mola de 0,25 N·m no joelho e corpo mais
+  leve (1,80 kg). Parado, o joelho cai para 0,25 N·m (~0,8 W, abaixo do limite estimado).
+  A política da rodada 5 não serve mais (o corpo mudou e pesa ~30% mais): a próxima rodada
+  de GPU treina neste corpo, com a mola, desde os pesos atuais.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso

@@ -96,7 +96,7 @@
     "espaco_haste_raio_mm": 12.4,
     "haste_raio_mm": 8.0,
     "haste_ok": true,
-    "raio_max_topo_mm": 64.7,
+    "raio_max_topo_mm": 65.1,
     "bobina_raio_mm": 22.0
   },
   "movimento": {

@@ -779,7 +779,23 @@ Limite estimado de calor: 1 W por junta. Nenhuma mudança sozinha resolve; a com
 - A mola pesa poucos gramas e custa pouco, mas tem compromissos: ela ajuda a ficar em pé e a
   levantar, e atrapalha quando o joelho dobra para o outro lado (−0,66 N·m no fim do curso).
   O treino precisa tê-la desde o começo.
-- Nada disso está aplicado no `params.json` ainda.
+- **Aplicado em 30/11/2026** (decisão do usuário): joelho a −0,045 m, `leg.knee_spring`
+  (k = 0,3 N·m/rad, 0,25 N·m em pé), casca da cabeça de 2 para 1,4 mm, casca do tronco
+  estimada em 1,3 mm com nervuras, sola do pé de 6 para 4 mm com bolsões e a bota oca.
+  Resultado medido no modelo:
+
+  | | Antes | Depois |
+  |---|---|---|
+  | Massa total | 1,88 kg | 1,80 kg |
+  | Joelho parado | 0,66 N·m · 2,9 W | **0,25 N·m · 0,8 W** |
+  | Quadril parado | 0,16 N·m | 0,26 N·m |
+  | Inclinação parado | 5,7° | 3,3° |
+  | Levantar de bruços (sem contar a mola) | 18%, começa a 90° | 26% da trava de 7,4 V (~18% da de 12 V), começa a 85° |
+
+  Tudo cabe (`fit_check`), a estrutura não encosta em nada, o tornozelo gira ±60° sem bater e
+  o quadril gira com 3,2 mm de folga. Os pés caíram de 41 para 28 cm³ de plástico e a cabeça
+  impressa de 82 para 62 cm³. As nervuras das cascas ainda não estão desenhadas: a massa delas
+  é estimada (+10% de área).
 
 ## Decisões do usuário (29/11/2026)
 

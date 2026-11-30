@@ -37,7 +37,8 @@ BD, P, body_of = EM["BD"], EM["P"], EM["body_of"]
 
 PETG = 1270.0             # kg/m³, filamento sólido
 DENSIDADE = 0.80 * PETG   # peça impressa com 3 a 4 perímetros e 25% de preenchimento [estimativa]
-PAREDE = {"Corpo": 0.0018, "Cabeca": 0.0018, "Visor": 0.0015, "Pescoco baixo": 0.0012, "Pescoco alto": 0.0012}
+# v8.3 (30/11/2026): cascas do tronco e da cabeça de 1,8 para 1,3 a 1,4 mm, com nervuras (+10% de área)
+PAREDE = {"Corpo": 0.0013 * 1.10, "Cabeca": 0.0014 * 1.10, "Visor": 0.0015, "Pescoco baixo": 0.0012, "Pescoco alto": 0.0012}
 SERVO_STS, SERVO_MICRO, DISCO = 0.061, 0.011, 0.003
 CABOS = {"tronco": 0.040, "pescoco": 0.006, "cabeca": 0.008}  # o resto dos cabos vai junto com os servos
 CABOS_PERNA = 0.006  # por segmento da perna

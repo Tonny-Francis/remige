@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 P = json.loads((ROOT / "params.json").read_text())
 OUT = ROOT / "pecas"
-WALL = 0.002
+WALL = 0.0014  # casca da cabeça: v8.3 (30/11/2026) de 2 para 1,4 mm, para tirar peso; nervuras a desenhar
 FIT = 0.0003  # folga de encaixe por lado
 HORN_STS = {"r": 0.0125, "holes_r": 0.008, "hole": 0.0011, "center": 0.0025}
 HORN_SCS = {"r": 0.007, "holes_r": 0.0045, "hole": 0.0008, "center": 0.0015}
@@ -669,7 +669,7 @@ def foot_pieces(report: dict) -> None:
     side = axis.cross(along)
     e, Ls, W, H = S["shaft_from_end"], S["length"], S["width"], S["height"]
     w = 0.0025
-    sole_t = 0.006
+    sole_t = 0.004  # v8.3 (30/11/2026): de 6 para 4 mm, mais 2 a 3 mm de TPU por baixo
     # sola: contorno elíptico do pé, fundo plano (a TPU da sola vai colada por baixo)
     fc = Vector((x, F["forward"], 0))
     ring = [fc + Vector((F["width"] / 2 * math.cos(a), F["length"] / 2 * math.sin(a), 0))
@@ -686,6 +686,18 @@ def foot_pieces(report: dict) -> None:
     boot = hull("bota", pts + foot_rect)
     pe = union(sole, boot)
     pe.name = "pe"
+    # alívio de peso: bolsões na sola (fundo de 1,2 mm, borda de 2,5 mm) fora da bota, e o
+    # vão entre a sola e a ponta do servo dentro da bota (paredes de 2,5 mm)
+    bx0, bx1 = min(p.x for p in pts) - 0.002, max(p.x for p in pts) + 0.002
+    by0, by1 = min(p.y for p in pts) - 0.002, max(p.y for p in pts) + 0.002
+    ring_in = [fc + Vector(((F["width"] / 2 - 0.0025) * math.cos(a), (F["length"] / 2 - 0.0025) * math.sin(a), 0))
+               for a in [2 * math.pi * i / 64 for i in range(64)]]
+    bolso = hull("bolsoes", [p for q in ring_in for p in (q + Vector((0, 0, 0.0012)), q + Vector((0, 0, sole_t + 0.001)))])
+    cut(bolso, box("bota na sola", ((bx0 + bx1) / 2, (by0 + by1) / 2, sole_t / 2), (bx1 - bx0, by1 - by0, 0.02)))
+    vao_top = low - 0.0025 + (ankle.z - e * along.z - low) * 0.0  # abaixo do ponto mais baixo da ponta do servo
+    vao = box("vao bota", ((bx0 + bx1) / 2, (by0 + by1) / 2, (0.0012 + max(vao_top, 0.0042)) / 2 + 0.0006),
+              (bx1 - bx0 - 0.009, by1 - by0 - 0.009, max(vao_top, 0.0042) - 0.0012))
+    cut(pe, bolso, vao)
     case = box("caixa servo", ankle + axis * 0 + along * ((Ls - 2 * e) / 2 + 0.02),
                (H + 2 * FIT, Ls + 0.04, W + 2 * FIT), rot=Matrix((axis, along, side)).transposed().to_4x4())
     cut(pe, case)
