@@ -1,0 +1,73 @@
+{
+  "andando": {
+    "eficaz_nm": 0.02389630940898573,
+    "p99_nm": 0.08413279091399684,
+    "pico_nm": 0.11688666717757368
+  },
+  "peso_fora_do_eixo": {
+    "pior_nm": 0.004132453677099704,
+    "pose": {
+      "pescoco": -30,
+      "acenar": 40,
+      "inclinar": -25,
+      "girar": -60
+    }
+  },
+  "quedas_sts3215": {
+    "duro/baixa": {
+      "n": 24,
+      "mediana_nm": 3.045,
+      "p90_nm": 12.149,
+      "max_nm": 15.06
+    },
+    "duro/alta": {
+      "n": 24,
+      "mediana_nm": 5.02,
+      "p90_nm": 16.694,
+      "max_nm": 18.44
+    },
+    "para_choque/baixa": {
+      "n": 24,
+      "mediana_nm": 1.4100000000000001,
+      "p90_nm": 4.682,
+      "max_nm": 5.39
+    },
+    "para_choque/alta": {
+      "n": 24,
+      "mediana_nm": 1.535,
+      "p90_nm": 5.815999999999999,
+      "max_nm": 6.71
+    }
+  },
+  "quedas_micro": {
+    "duro/baixa": {
+      "n": 24,
+      "mediana_nm": 0.755,
+      "p90_nm": 3.022,
+      "max_nm": 4.15
+    },
+    "duro/alta": {
+      "n": 24,
+      "mediana_nm": 1.545,
+      "p90_nm": 10.296,
+      "max_nm": 12.15
+    },
+    "para_choque/baixa": {
+      "n": 24,
+      "mediana_nm": 0.405,
+      "p90_nm": 1.035,
+      "max_nm": 1.5
+    },
+    "para_choque/alta": {
+      "n": 24,
+      "mediana_nm": 0.485,
+      "p90_nm": 3.5909999999999993,
+      "max_nm": 4.4
+    }
+  },
+  "travas_nm": {
+    "STS3215 12 V (11,1 V)": 2.72,
+    "STS3032 6 V": 0.44,
+    "SCS0009 6 V": 0.226
+  }
+}

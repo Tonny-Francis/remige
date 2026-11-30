@@ -829,6 +829,32 @@ de 180 g não foi atingida só com cascas: o que sobra de grande na cabeça é o
 pancada nas quedas de lado e o microservo ainda não tem ficha conferida. **Decidido em 30/11/2026: mantém o STS3215 no girar
 da cabeça** (cabeça fica em ~218 g).
 
+**Vale trocar o girar da cabeça por um microservo? (`sim/girar_cabeca.py`, 30/11/2026)**
+
+Fichas (lojas; a ficha da fábrica não foi aberta): SCS0009, 2,3 kg·cm (0,23 N·m) a 6 V,
+engrenagem metálica 1:416, ~13 g, 4 a 7,4 V; STS3032, 4,5 kg·cm (0,44 N·m) a 6 V, engrenagem
+metálica, ~20 g, 4,8 a 6 V, mesmo protocolo do STS3215.
+
+| O que a junta pede | Torque | STS3032 (0,44) | STS3215 12 V (2,72) |
+|---|---|---|---|
+| Andando com o roteiro de humores (eficaz / pico) | 0,02 / 0,12 N·m | sobra 3,8× | sobra 23× |
+| Peso fora do eixo (cabeça acenando e inclinada no limite) | 0,004 N·m | — | — |
+| Queda, contato duro (mediana / p90) | micro 0,8–1,5 / 3–10 · STS 3–5 / 12–17 N·m | 2–3× / 7–23× a trava | 1–2× / 4–6× a trava |
+| Queda com para-choque de 8 mm (mediana / p90) | micro 0,4–0,5 / 1,0–3,6 · STS 1,4–1,5 / 4,7–5,8 N·m | ~1× / 2–8× | ~0,5× / 1,7–2,1× |
+
+(As duas faixas são as duas inércias de motor supostas.) Conclusões:
+
+- **No uso normal o microservo sobra:** o centro de massa da cabeça fica quase no eixo de girar,
+  então o peso quase não puxa; o que pesa é acelerar a cabeça.
+- **Nas quedas ele não aguenta:** mesmo com para-choque, a pancada passa várias vezes a trava
+  dele; o STS3215 fica perto da trava. A resistência das engrenagens a pancada é desconhecida
+  nos dois.
+- **Achado novo:** o girar da cabeça leva pancada forte nas quedas de lado (p90 de 12 a 17
+  N·m com contato duro). Ele entra na lista do limitador de torque (embreagem), junto com o
+  pescoço e o acenar.
+- **Decisão mantida: STS3215 no girar.** A troca economizaria ~35 a 45 g na cabeça (menos calor
+  no joelho), mas transforma a junta mais exposta a pancada de lado na mais fraca.
+
 **Mola e levantar (estimativa, sem simulação dinâmica):** com k = 0,3 N·m/rad e 0,35 N·m em pé,
 a mola empurra o joelho para esticar sempre que ele está dobrado para agachar (no fim do
 curso, ~0,76 N·m). Isso ajuda a levantar e a ficar agachado; custa torque ao dobrar o joelho
