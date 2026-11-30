@@ -51,6 +51,21 @@ VARIANTES = {
 LEVE = {"pe_L": 0.020, "pe_R": 0.020, "tronco": 0.047, "cabeca": 0.024}
 
 
+def fisica() -> dict:
+    """Mudanças no corpo sugeridas pelos treinos (30/11/2026), sobre a v8.3 atual."""
+    mola = {"knee_spring": {"k": 0.3, "torque_em_pe": 0.35}}
+    pe = {"foot": {"length": 0.095, "forward": 0.021}}  # 1 cm a mais, todo para a frente
+    cabeca = {"cabeca": 0.056}                           # 236 -> 180 g
+    return {
+        "v8.3 atual": ({}, 0.0, None),
+        "mola 0,35": (dict(mola), 0.0, None),
+        "cabeça 180 g": ({}, 0.0, cabeca),
+        "pé +1 cm": (dict(pe), 0.0, None),
+        "mola + cabeça": (dict(mola), 0.0, cabeca),
+        "mola + cabeça + pé": ({**mola, **pe}, 0.0, cabeca),
+    }
+
+
 def grade() -> dict:
     """Só parado: joelho × mola × peso, para escolher antes de treinar."""
     out = {}
@@ -75,6 +90,8 @@ def gerar(perna: dict, pasta: Path) -> Path:
         P["leg"]["knee"][0] = perna["knee_y"]
     if "knee_spring" in perna:
         P["leg"]["knee_spring"] = perna["knee_spring"]
+    if "foot" in perna:
+        P["leg"]["foot"].update(perna["foot"])
     pasta.mkdir(parents=True, exist_ok=True)
     ns["P"], ns["HERE"] = P, pasta  # ROOT fica: as massas vêm de fit/massas.json
     ns["visual"] = lambda xml: xml.replace("MALHAS_ASSET", "")
@@ -87,7 +104,7 @@ def montar(nome: str, pasta: Path):
     import andar
     import servo as servo_real
 
-    perna, dcm, *resto = {**VARIANTES, **grade()}[nome]  # nos processos filhos a grade é refeita
+    perna, dcm, *resto = {**VARIANTES, **grade(), **fisica()}[nome]  # nos processos filhos é refeito
     andar.MODEL = gerar(perna, pasta / nome.replace(" ", "_").replace("·", "-"))
     env = andar.Andar(seed=0, randomize=False, servo=None)
     env.m.body_ipos[env.torso][1] += dcm
@@ -177,8 +194,11 @@ def main_parado() -> None:
 
 
 def main() -> None:
+    global VARIANTES
     if "--parado" in sys.argv:
         return main_parado()
+    if "--fisica" in sys.argv:
+        VARIANTES = fisica()
     politica = str(Path(sys.argv[1]).resolve())
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 20
     with ProcessPoolExecutor(min(8, len(VARIANTES))) as ex:
@@ -190,7 +210,7 @@ def main() -> None:
     print(f"\n{'variante':<26}" + "".join(f"{c[1]:>18}" for c in cols))
     for r in res:
         print(f"{r['variante']:<26}" + "".join(f"{r[k]:>18.{d}f}" for k, _, d in cols))
-    out = HERE / "provas" / "variantes_desenho.json"
+    out = HERE / "provas" / ("variantes_fisica.json" if "--fisica" in sys.argv else "variantes_desenho.json")
     out.write_text(json.dumps({"politica": sys.argv[1], "n_por_comando": n, "variantes": res},
                               ensure_ascii=False, indent=2) + "\n")
     print(f"\nsalvo em {out.relative_to(ROOT)}")

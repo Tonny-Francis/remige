@@ -797,6 +797,30 @@ Limite estimado de calor: 1 W por junta. Nenhuma mudança sozinha resolve; a com
   impressa de 82 para 62 cm³. As nervuras das cascas ainda não estão desenhadas: a massa delas
   é estimada (+10% de área).
 
+## Mudanças no corpo sugeridas pelos treinos (30/11/2026)
+
+`sim/variantes_desenho.py <política> 30 --fisica`: cada variante parada (sem política) e
+andando com a política da rodada 9 aos 50 min (treinada no corpo atual), servo 12 V.
+
+| Variante | Joelho parado | Joelho andando | Incl. andando | Só empurrões |
+|---|---|---|---|---|
+| v8.3 atual | 0,25 N·m · 0,82 W | 0,44 · 1,60 W | 6,7° | 11% |
+| mola 0,35 | **0,14 · 0,48 W** | **0,39 · 1,38 W** | 7,4° | 17% |
+| cabeça 180 g | 0,20 · 0,64 W | 0,37 · 1,28 W | 8,1° | 35% |
+| pé +1 cm | 0,25 · 0,82 W | 0,43 · 1,59 W | 6,7° | 14% |
+| mola + cabeça | **0,09 · 0,35 W** | **0,34 · 1,16 W** | 8,8° | 44% |
+| mola + cabeça + pé | 0,09 · 0,35 W | 0,34 · 1,16 W | 8,8° | 43% |
+
+- **Calor: sinal claro.** Mola mais forte e cabeça mais leve tiram calor do joelho parado e
+  andando; juntas, −27% andando e o joelho parado fica em 0,35 W.
+- **Empurrões e inclinação pioram, mas isso não vale como conclusão:** a política foi
+  treinada no corpo atual e qualquer mudança de massa a tira do lugar (foi o mesmo com o
+  centro de massa para trás). Só um treino no corpo novo diz se a robustez volta.
+- **Pé +1 cm: nenhum efeito.** Descartado.
+- Recomendação: mola de 0,35 N·m (barata, efeito claro) e cabeça mais leve, com uma rodada
+  de treino para conferir os empurrões. A mola mais forte ainda precisa de conferência no
+  levantar (o estudo do levantar ignora a mola).
+
 ## Decisões do usuário (29/11/2026)
 
 | Pergunta | Decisão | Consequência no projeto |
