@@ -439,7 +439,9 @@ def hip_pieces(report: dict) -> None:
 
     # --- A: yaw -> roll
     top_z0 = rz1 + FIT + 0.0005
-    top_z1 = yaw_at.z - 0.0005
+    BR = HS.get("bearing")  # v8.3: cubo que passa pelo rolamento do yaw, entre a placa e o disco
+    hub_h = BR["w"] + 0.001 if BR else 0.0
+    top_z1 = yaw_at.z - 0.0005 - hub_h
     plate = box("A topo", ((rx0 + rx1) / 2, (ry0 + ry1) / 2 - w / 2, (top_z0 + top_z1) / 2),
                 (rx1 - rx0 + 2 * (FIT + w), ry1 - ry0 + w + FIT, top_z1 - top_z0))
     disc = cyl("A disco", Vector((yaw_at.x, yaw_at.y, (top_z0 + top_z1) / 2)), HORN_STS["r"] + 0.0015, top_z1 - top_z0, "z", 48)
@@ -450,9 +452,13 @@ def hip_pieces(report: dict) -> None:
     ]
     lips = [box("A trava", (x, (ry0 + ry1) / 2, rz0 + 0.0006), (0.0012 + w, ry1 - ry0, 0.0012))
             for x in (rx0 - FIT - w / 2 + 0.0006, rx1 + FIT + w / 2 - 0.0006)]
-    A = union(plate, disc, *walls, *lips)
+    extra = []
+    if BR:
+        extra.append(cyl("A cubo", Vector((yaw_at.x, yaw_at.y, (top_z1 + yaw_at.z - 0.0005) / 2)),
+                         BR["id"] / 2 - 0.0001, yaw_at.z - 0.0005 - top_z1, "z", 64))
+    A = union(plate, disc, *walls, *lips, *extra)
     A.name = "quadril_A"
-    cut(A, horn_holes(Vector((yaw_at.x, yaw_at.y, (top_z0 + top_z1) / 2)), "z", 0.01),
+    cut(A, horn_holes(Vector((yaw_at.x, yaw_at.y, (top_z0 + yaw_at.z) / 2)), "z", 0.03),
         cyl("cabos", Vector(((rx0 + rx1) / 2 + 0.01, (ry0 + ry1) / 2, top_z0)), 0.003, 0.02, "z", 16))
 
     # --- B: roll -> pitch
@@ -642,6 +648,85 @@ def preview(head: list, neck: list, ants: list) -> None:
         bpy.ops.render.render(write_still=True)
 
 
+# ---------------------------------------------------------------- tronco
+
+
+def torso_pieces(report: dict) -> list:
+    """Estrutura do tronco (v8.3): onde os servos de yaw e o da base do pescoço se prendem.
+
+    - Duas sapatas, uma por lado, entre a placa do suporte A e o servo de yaw. Cada uma
+      leva um rolamento (6804) por baixo: o cubo do suporte A gira nele e o disco do servo
+      só transmite torque. Em cima, um berço localiza o servo; ele aparafusa pela ponta
+      longe do eixo (os furos perto do eixo caem no vão do rolamento).
+    - Duas travessas (frente e trás) ligam as sapatas, contornando a bateria no meio.
+    - Uma torre na travessa da frente sobe até o servo da base do pescoço e o apoia por baixo,
+      entre as placas do garfo do pescoço.
+    Furos de fixação na carcaça e na bateria ficam para a v2, com as peças na mão."""
+    L = P["leg"]
+    HS = L["hip_stack"]
+    BR = HS["bearing"]
+    t = 0.0025
+    pads, cutters = [], []
+    sy0_all, sy1_all = [], []
+    for sx in (-1, 1):
+        x = sx * L["hip_x"]
+        yaw_at = Vector((x, L["hip"][0] + HS["yaw_horn"][0], L["hip"][1] + HS["yaw_horn"][1]))
+        hub_h = BR["w"] + 0.001
+        z0 = yaw_at.z - 0.0005 - hub_h + 0.0005   # logo acima da placa do suporte A
+        z1 = yaw_at.z + S["horn_thickness"] - 0.0003  # logo abaixo do corpo do servo
+        r_out = BR["od"] / 2 + t
+        sy0 = yaw_at.y - S["shaft_from_end"]       # corpo do servo: do eixo para a frente
+        sy1 = yaw_at.y + S["length"] - S["shaft_from_end"]
+        sy0_all.append(yaw_at.y - r_out)
+        sy1_all.append(sy1 + FIT + t)
+        pad = box(f"sapata {sx}", (x, (yaw_at.y - r_out + sy1 + FIT + t) / 2, (z0 + z1) / 2),
+                  (2 * r_out - 0.0012, sy1 + FIT + t - (yaw_at.y - r_out), z1 - z0))  # mais estreita que o anel: sem faces tangentes
+        ring = cyl(f"anel {sx}", Vector((x, yaw_at.y, (z0 + z1) / 2)), r_out, z1 - z0, "z", 64)
+        # berço do servo: paredes em volta do corpo, 10 mm de altura
+        hw = S["width"] / 2 + FIT
+        bz0, bz1 = z1 - 0.001, z1 + 0.010  # entra 1 mm na sapata
+        wy0 = yaw_at.y + S["horn_radius"] + 0.003  # paredes começam depois do vão do disco
+        walls = [box(f"berco lado {sx}{k}", (x + k * (hw + t / 2), (wy0 + sy1 + FIT) / 2, (bz0 + bz1) / 2), (t, sy1 + FIT - wy0, bz1 - bz0))
+                 for k in (-1, 1)]
+        walls.append(box(f"berco ponta {sx}", (x, sy1 + FIT + t / 2, (bz0 + bz1) / 2), (2 * hw + 2 * t, t, bz1 - bz0)))
+        pads.append(union(pad, ring, *walls))
+        # rolamento por baixo, aba em cima com furo que deixa o disco girar
+        cutters += [cyl(f"rolamento {sx}", Vector((x, yaw_at.y, z0 + BR["w"] / 2 - 0.0005)), BR["od"] / 2 + 0.0001, BR["w"] + 0.001, "z", 96),
+                    cyl(f"vao disco {sx}", Vector((x, yaw_at.y, z1)), S["horn_radius"] + 0.0015, 0.02, "z", 64),
+                    *[cyl(f"parafuso {sx}{k}", Vector((x + k * (S["width"] / 2 - 0.0035), sy1 - 0.0035, z1)), 0.0011, 0.02, "z", 16)
+                      for k in (-1, 1)]]
+    z0, z1 = pads[0].bound_box[0][2], 0.0
+    zs = [v.co.z for v in pads[0].data.vertices]
+    zf0 = min(zs) + 0.0003  # travessas um pouco acima do fundo das sapatas: sem faces coincidentes
+    zf1 = zf0 + 0.006
+    xin = L["hip_x"] + BR["od"] / 2 + t
+    y_front0 = max(sy1_all) - 0.008
+    front = box("travessa frente", (0, y_front0 + 0.004, (zf0 + zf1) / 2), (2 * L["hip_x"], 0.008, zf1 - zf0))  # termina dentro das sapatas: a carcaça estreita na frente
+    y_back = min(sy0_all) - 0.022
+    back = box("travessa tras", (0, y_back + 0.004, (zf0 + zf1) / 2), (2 * xin, 0.008, zf1 - zf0))
+    sides = [box(f"longarina {sx}", (sx * L["hip_x"], (y_back + min(sy0_all)) / 2 + 0.002, (zf0 + zf1) / 2),
+                 (0.012, min(sy0_all) - y_back + 0.004, zf1 - zf0)) for sx in (-1, 1)]
+    # torre do pescoço: do meio da travessa da frente até embaixo do servo da base
+    N = P["neck"]
+    nb = Vector((0, *N["base"]))
+    xh = N["radius"] + 0.004
+    sx0, sx1 = xh - S["horn_thickness"] - S["height"], xh - S["horn_thickness"]
+    ny0, ny1 = nb.y - (S["length"] - S["shaft_from_end"]), nb.y + S["shaft_from_end"]
+    nz0 = nb.z - S["width"] / 2 - FIT
+    cx0, cx1 = sx0 + 0.0005, sx1 - 0.0005   # entre as placas do garfo
+    tz0, tz1 = zf1 - 0.0012, nz0 - 0.0012
+    tower = box("torre", ((cx0 + cx1) / 2, y_front0 + 0.004, (tz0 + tz1) / 2), (cx1 - cx0 - 0.0004, 0.008, tz1 - tz0))
+    cradle = box("berco pescoco", ((cx0 + cx1) / 2, (ny0 + ny1) / 2, nz0 - t / 2), (cx1 - cx0, ny1 - ny0, t))
+    rear_wall = box("berco pescoco tras", ((cx0 + cx1) / 2, ny0 - FIT - t / 2, nz0 + 0.004), (cx1 - cx0, t, 0.008 + t))
+    chassi = union(pads[0], pads[1], front, back, *sides, tower, cradle, rear_wall)
+    chassi.name = "chassi"
+    cut(chassi, *cutters, cyl("cabos", Vector((0, y_front0 + 0.004, (zf0 + zf1) / 2)), 0.004, 0.03, "y", 24))
+    export(chassi, "tronco", "chassi", report,
+           "v8.3. Imprimir com as sapatas na mesa (rolamentos 6804 entram por baixo, sob pressão). "
+           "Medidas do servo e dos furos a conferir com as peças na mão.")
+    return [chassi]
+
+
 def main() -> None:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -651,6 +736,7 @@ def main() -> None:
     ants = antenna(report)
     sweep_report(report)
     hip_pieces(report)
+    torso_pieces(report)
     if "--render" in argv:
         preview(head, neck, ants)
     (OUT / "relatorio.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

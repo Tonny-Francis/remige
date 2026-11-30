@@ -627,6 +627,30 @@ def build() -> dict[str, list[bpy.types.Object]]:
         arms += up + fo
         P.setdefault("_arm_pts", {})[side] = (sh, el, hand)
     P["_arm_objs"] = arms
+
+    # Peças estruturais impressas (blender/pecas.py gera os STL; rode-o antes): o que prende
+    # pernas e pescoço ao tronco. Ficam na pose de referência, no osso que as carrega.
+    printed = material("Peca impressa", c["shell_dark"], rough=0.6)
+    for bone, fname, name in (
+        ("body", "tronco/chassi.stl", "Chassi"),
+        ("body", "quadril/quadril_A_dir.stl", "Suporte quadril A.R"),
+        ("body", "quadril/quadril_A_esq.stl", "Suporte quadril A.L"),
+        ("body", "quadril/quadril_B_dir.stl", "Suporte quadril B.R"),
+        ("body", "quadril/quadril_B_esq.stl", "Suporte quadril B.L"),
+        ("neck", "pescoco/pescoco.stl", "Suporte pescoco"),
+        ("head", "pescoco/suporte_roll.stl", "Suporte roll"),
+        ("head", "pescoco/prato_yaw.stl", "Prato yaw"),
+    ):
+        path = BODY / "pecas" / fname
+        if not path.exists():
+            print(f"aviso: {fname} não existe; rode blender/pecas.py", file=sys.stderr)
+            continue
+        bpy.ops.wm.stl_import(filepath=str(path), global_scale=0.001)
+        o = bpy.context.object
+        o.name = name
+        o.data.materials.clear()
+        o.data.materials.append(printed)
+        add(bone, link(o))
     return parts
 
 

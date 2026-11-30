@@ -681,6 +681,27 @@ com `sim/variantes_desenho.py` (política da rodada 5, servo 12 V).
 - se não couber, **3,5 cm**, e estudar o levantar com dinâmica (o empurrão da cabeça e do
   pescoço para sair de deitado reto até 75°), que o estudo estático não vê.
 
+## Estrutura do tronco e mancal do quadril (v8.3, 29/11/2026)
+
+Atende D-G1 (mancal no yaw) e parte de D-G5 (estrutura interna):
+
+- `params.json → leg.hip_stack.bearing`: rolamento **6804-2RS** em cada yaw. O suporte A
+  ganhou um cubo de 8 mm que passa pelo rolamento e aparafusa no disco do servo; o servo de
+  yaw subiu 8 mm. O peso da perna e as pancadas passam pelo rolamento para a estrutura, não
+  pelo eixo do servo.
+- `pecas/tronco/chassi.stl`: duas sapatas com os rolamentos e o berço dos servos de yaw,
+  travessas na frente e atrás (contornando a bateria) e uma torre que apoia o servo da base
+  do pescoço entre as placas do garfo. 54,6 cm³ de PETG, malha fechada.
+- Conferido: tudo cabe (fit_check), nenhuma colisão com as peças internas, o quadril gira
+  inteiro com 3,2 mm de folga, a estrutura fica dentro da carcaça com 1,5 mm de parede, e ele
+  ainda senta na base de carga. A física da simulação não muda (os eixos são os mesmos).
+- Os suportes do quadril, as peças do pescoço e a estrutura agora aparecem no render e na
+  janela da simulação.
+
+Falta: fixação da estrutura na carcaça e da bateria, peças estruturais de coxa, canela e pé,
+a mesma ideia (rolamento ou eixo apoiado dos dois lados) nas outras juntas, e conferir as
+medidas do servo e dos furos com as peças na mão.
+
 ## Decisões do usuário (29/11/2026)
 
 | Pergunta | Decisão | Consequência no projeto |

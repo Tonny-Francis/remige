@@ -1,6 +1,6 @@
 {
   "_doc": "Medidas do droid da Valentina (B-cad), em metros. Fonte única: o Blender, as peças e o modelo do MuJoCo saem daqui. Eixos: x para a direita do droid, y para a frente, z para cima; z=0 é o chão. Pontos [frente, altura] ficam no plano do meio. v4 (2026-11-28): pato-droid, na linha dos bípedes da Disney e do Microduck sem copiar nenhum: corpo de ovo com rabinho, pescoço em S coberto, cabeça comprida com visor e dois olhos de tela redonda, pés de pato, braços opcionais. v5 (2026-11-28): sem braços; tronco facetado montado por cortes transversais; juntas viram servos visíveis (caixa do servo de referência com o disco de saída no eixo de cada junta); cabeça e pescoço chanfrados. v6 (2026-11-28): cabeça expressiva: olhos maiores (dois GC9A01 de 1,28\") com lente abaulada, antenas articuladas como orelhas (microservo na base), faixa de LED sob o visor, grade de som nas laterais e câmera entre os olhos. v7 (2026-11-28): tronco de droid sem rabinho, fundo plano com a bobina, janela do ToF no peito e volumes internos.",
-  "version": 8.2,
+  "version": 8.3,
   "leg": {
     "hip_x": 0.04,
     "hip": [
@@ -28,10 +28,10 @@
       "forward": 0.016
     },
     "hip_stack": {
-      "_doc": "v8 (2026-11-28): pelve. Em cada lado, de cima para baixo: servo de yaw dentro do tronco (disco para baixo), servo de roll deitado embaixo dele com o eixo para a frente e o corpo para fora (fica à vista, como um ombro do quadril), servo de pitch preso ao roll, com o disco no eixo da coxa. Medidas relativas ao ponto 'hip' [frente, altura]. Faixas em graus, usadas pelo fit_check para o espaço de movimento. roll_range = [para dentro, para fora].",
+      "_doc": "v8 (2026-11-28): pelve. Em cada lado, de cima para baixo: servo de yaw dentro do tronco (disco para baixo), servo de roll deitado embaixo dele com o eixo para a frente e o corpo para fora (fica à vista, como um ombro do quadril), servo de pitch preso ao roll, com o disco no eixo da coxa. Medidas relativas ao ponto 'hip' [frente, altura]. Faixas em graus, usadas pelo fit_check para o espaço de movimento. roll_range = [para dentro, para fora]. v8.3 (29/11/2026, revisão de engenharia): o yaw gira num rolamento 6804 preso na estrutura do tronco; um cubo no suporte A passa pelo rolamento e aparafusa no disco do servo, que só transmite torque. O servo de yaw subiu 8 mm (altura do cubo).",
       "yaw_horn": [
         0.005,
-        0.05
+        0.058
       ],
       "roll_horn": [
         0.0255,
@@ -41,7 +41,13 @@
       "roll_range": [
         10,
         20
-      ]
+      ],
+      "bearing": {
+        "ref": "6804-2RS",
+        "id": 0.02,
+        "od": 0.032,
+        "w": 0.007
+      }
     }
   },
   "body": {

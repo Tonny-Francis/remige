@@ -26,8 +26,21 @@ blender -b -P blender/pecas.py -- --render  # também renderiza a cabeça montad
 
 | Arquivo | Qtd | O que faz |
 |---|---|---|
-| `quadril/quadril_A_dir.stl`, `quadril_A_esq.stl` | 1 de cada | aparafusa no disco do yaw e segura o servo de roll deitado |
+| `quadril/quadril_A_dir.stl`, `quadril_A_esq.stl` | 1 de cada | aparafusa no disco do yaw (pelo cubo que gira no rolamento do chassi) e segura o servo de roll deitado |
 | `quadril/quadril_B_dir.stl`, `quadril_B_esq.stl` | 1 de cada | aparafusa no disco do roll e abraça o servo de pitch |
+
+## Tronco: estrutura (v8.3)
+
+| Arquivo | Qtd | O que faz |
+|---|---|---|
+| `tronco/chassi.stl` | 1 | Prende os dois servos de yaw do quadril e o servo da base do pescoço. Em cada lado, um rolamento **6804-2RS** (20 × 32 × 7 mm) entra por baixo; o cubo do suporte A passa por ele e aparafusa no disco do servo. Assim o servo só gira a perna: o peso e as pancadas vão para o rolamento e para a estrutura. Imprimir com as sapatas na mesa. |
+
+O servo de yaw aparafusa pelos dois furos da ponta longe do eixo (os perto do eixo caem no
+vão do rolamento) e fica encaixado no berço. Os furos de fixação na carcaça ficam para a v2,
+com as peças na mão.
+
+Ordem para gerar tudo: `blender/pecas.py` (STL) → `blender/build_droid.py` (render, que
+importa estes STL) → `blender/exportar_malhas.py` e `sim/gerar_mjcf.py` (simulação).
 
 ## Material e configuração
 

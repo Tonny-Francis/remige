@@ -47,6 +47,15 @@ def body_of(o) -> str | None:
             return f"pelve_roll_{sd}"
     if n.startswith("Servo cabeca pitch"):
         return "pescoco"
+    for sd in ("L", "R"):  # suportes impressos do quadril (blender/pecas.py)
+        if n.startswith(f"Suporte quadril A.{sd}"):
+            return f"pelve_yaw_{sd}"
+        if n.startswith(f"Suporte quadril B.{sd}"):
+            return f"pelve_roll_{sd}"
+    if n.startswith("Suporte roll"):
+        return "acenar"
+    if n.startswith("Prato yaw"):
+        return "roll_cabeca"
     return BONE.get(o.parent_bone)
 
 

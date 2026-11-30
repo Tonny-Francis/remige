@@ -144,6 +144,15 @@ construir, junto com os portões.
   quedas. Andando também piora um pouco, porque o limite antigo cortava ações que agora
   passam. É o treino que precisa ensinar as duas coisas: espera-se que piore no começo.
 
+- **Pernas em "V invertido" (29/11/2026, visto pelo usuário na janela):** parado, a política
+  abre o quadril ~8 a 9° de cada lado (pés a 14 a 15 cm, contra 8 cm da pose de referência),
+  nas duas políticas, a da rodada 5 e a de partida da 6. Não é proibido pela física (o quadril
+  abre até 20°) e quase não força o servo (0,03 a 0,10 N·m), mas como o tornozelo só dobra para
+  a frente e para trás, **o pé inclina junto: 9° em média, 16° no p95, apoiado na borda**. No
+  robô real isso é pouca área de apoio, escorregar no porcelanato e desgaste da borda da sola.
+  Próximo ajuste do treino: punir pé inclinado de lado quando apoiado e afastamento dos pés
+  acima de ~10 cm parado.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso
