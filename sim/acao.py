@@ -17,3 +17,15 @@ SCALE_ATE_RODADA5 = {"hip_yaw": 0.10, "hip_roll": 0.15, "hip_pitch": 0.50, "knee
 
 def vetor(escala: dict) -> list[float]:
     return [escala[n.rsplit("_", 1)[0]] for n in LEGS]
+
+
+# Variações sorteadas a cada episódio de treino (Mac e MJX). Rodada 10 (30/11/2026): alinhadas
+# com a prova de estresse (sim/prova.py), que cobrava coisas que o treino nunca via.
+VARIACAO = {
+    "atrito": (0.3, 1.5),        # multiplica o atrito do pé; prova: 0,4 a 1,5
+    "massa": (0.8, 1.2),         # cada corpo, sorteado à parte; prova: ±20% no tronco
+    "kp": (0.85, 1.15),          # rigidez de cada servo
+    "imu_ruido": 0.04,           # desvio-padrão do ruído da IMU, a cada passo (era 0,02)
+    "imu_vies": 0.02,            # desvio-padrão de um erro fixo da IMU, por episódio (novo)
+    "juntas_ruido": 0.01745,     # 1° de erro na leitura de cada junta (novo)
+}

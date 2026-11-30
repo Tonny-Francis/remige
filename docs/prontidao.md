@@ -204,6 +204,17 @@ construir, junto com os portões.
   em todas as políticas: vale olhar se é a prova); o calor só se resolve de vez com a medição
   do servo.
 
+- **Preparação da rodada 10 (30/11/2026), sem GPU:**
+  - **"Pernas se tocando" era da prova, não da política.** As 4 tentativas (sempre as
+    mesmas) tocavam em t = 0,02 s: o sorteio da pose inicial às vezes começava com os pés
+    sobrepostos (3 a 8 mm). A variação da pose inicial agora é limitada a ±0,04 rad (Mac e
+    MJX). Com isso, a rodada 9 aos 50 min passa em **9 de 12** (pernas se tocando: 0%).
+  - **O treino passa a ver o que a prova de estresse cobra** (`sim/acao.py → VARIACAO`):
+    servo até 30% mais fraco (era 15%), massa de **cada corpo** ±20% (era só o tronco ±15%),
+    atrito ×0,3 a 1,5, IMU com erro fixo por episódio e ruído 0,04 (era só ruído 0,02) e 1° de
+    erro na leitura das juntas. Antes, cada perturbação sozinha derrubava pouco, mas todas
+    juntas derrubavam 53%: a prova cobrava coisas que o treino nunca tinha visto.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso

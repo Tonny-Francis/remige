@@ -67,7 +67,7 @@ BATERIAS = {
 }
 
 # Treino: o que se sorteia a cada episódio e o custo do calor (iguais no Mac e no MJX).
-TREINO = {"variante": "12v", "tensao": (10.5, 12.6), "forca": (0.85, 1.0), "tensao_fixa": 11.1}
+TREINO = {"variante": "12v", "tensao": (10.5, 12.6), "forca": (0.70, 1.0), "tensao_fixa": 11.1}  # força: era 0,85 (a prova vai a 0,70)
 CALOR_EMA_S = 2.0    # média móvel da perda no cobre, como uma inércia térmica curta
 CALOR_LIMITE_W = 1.0  # por junta: 35 °C + 25 K/W × 1 W = 60 °C em regime [E]
 PESO_CALOR = 0.07     # pontos por W de perda instantânea, somada nas juntas (0,05 até a 7; 0,10 na 8)

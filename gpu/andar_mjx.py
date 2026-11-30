@@ -100,8 +100,11 @@ class AndarMJX(Env):
             g, w * 0.25, info["cmd"] * jnp.array([5.0, 5.0, 1.0]), relogio,
             data.qpos[self.qpos_ids], data.qvel[self.qvel_ids] * 0.05, info["last"], info["last2"],
         ])
-        noise = jax.random.normal(rng, (6,)) * 0.02 * self.randomize_obs
-        return o.at[:6].add(noise)
+        V = acao.VARIACAO
+        k1, k2 = jax.random.split(rng)
+        imu = (info["imu_vies"] + jax.random.normal(k1, (6,)) * V["imu_ruido"]) * self.randomize_obs
+        juntas = jax.random.normal(k2, (10,)) * V["juntas_ruido"] * self.randomize_obs
+        return o.at[:6].add(imu).at[11:21].add(juntas)
 
     def _phase(self, info):
         return jnp.mod(info["phase0"] + info["t"] / GAIT_S, 1.0)
@@ -128,7 +131,7 @@ class AndarMJX(Env):
         rng, k_q, k_c, k_p, k_ph, k_o, k_d = jax.random.split(rng, 7)
         rng, k_b = jax.random.split(rng)
         tensao, forca = self._bateria(k_b)
-        qpos = jnp.array(self.mj.qpos0).at[self.qpos_ids].add(jax.random.normal(k_q, (10,)) * 0.03)
+        qpos = jnp.array(self.mj.qpos0).at[self.qpos_ids].add(jnp.clip(jax.random.normal(k_q, (10,)) * 0.03, -0.04, 0.04))
         data = mjx.make_data(self.sys).replace(qpos=qpos)
         data = mjx.forward(self.sys, data)
         cmd, next_cmd = self._new_cmd(k_c, 0.0)
@@ -140,6 +143,7 @@ class AndarMJX(Env):
             "push_until": jnp.zeros(()) - 1.0, "push": jnp.zeros(3),
             "prev_torso": data.xpos[self.torso], "prev_feet": data.geom_xpos[self.feet],
             "tensao": tensao, "forca": forca, "calor": jnp.zeros(10),
+            "imu_vies": jax.random.normal(jax.random.fold_in(k_b, 7), (6,)) * acao.VARIACAO["imu_vies"],
         }
         obs = self._obs(data, info, k_o)
         metrics = {"fwd": jnp.zeros(()), "cmd_fwd": cmd[0], "quedas": jnp.zeros(()), "calor_w": jnp.zeros(())}
@@ -160,6 +164,7 @@ class AndarMJX(Env):
         info["tensao"] = jnp.where(auto, tensao, info["tensao"])
         info["forca"] = jnp.where(auto, forca, info["forca"])
         info["calor"] = jnp.where(auto, 0.0, info["calor"])
+        info["imu_vies"] = jnp.where(auto, jax.random.normal(jax.random.fold_in(k_b, 7), (6,)) * acao.VARIACAO["imu_vies"], info["imu_vies"])
         for k, v0 in (("target", 0.0), ("last", 0.0), ("last2", 0.0), ("vel_f", 0.0), ("t", 0.0), ("push_until", -1.0), ("next_push", 3.0), ("next_cmd", 5.0)):
             info[k] = jnp.where(auto, v0, info[k])
         prev_torso, prev_feet = data.xpos[self.torso], data.geom_xpos[self.feet]
@@ -254,26 +259,30 @@ class AndarMJX(Env):
 
 
 def randomization_fn(env: AndarMJX):
-    """Atrito do chão, massa do tronco e força dos servos, sorteados por robô."""
+    """Atrito do chão, massa de cada corpo e rigidez dos servos, sorteados por robô (acao.VARIACAO)."""
     feet, torso, acts = env.feet, env.torso, env.act_ids
 
     def fn(sys, rng):
         @jax.vmap
         def one(key):
             k1, k2, k3 = jax.random.split(key, 3)
-            f = jax.random.uniform(k1, minval=0.3, maxval=1.2)  # porcelanato com poeira a borracha
+            V = acao.VARIACAO
+            f = jax.random.uniform(k1, minval=V["atrito"][0], maxval=V["atrito"][1])  # porcelanato com poeira a borracha
             friction = sys.geom_friction.at[feet, 0].set(sys.geom_friction[feet, 0] * f)
-            mass = sys.body_mass.at[torso].set(sys.body_mass[torso] * jax.random.uniform(k2, minval=0.85, maxval=1.15))
-            kp = sys.actuator_gainprm[acts, 0] * jax.random.uniform(k3, (acts.shape[0],), minval=0.85, maxval=1.15)
+            km = jax.random.uniform(k2, (sys.body_mass.shape[0],), minval=V["massa"][0], maxval=V["massa"][1])
+            mass = sys.body_mass * km
+            inertia = sys.body_inertia * km[:, None]
+            kp = sys.actuator_gainprm[acts, 0] * jax.random.uniform(k3, (acts.shape[0],), minval=V["kp"][0], maxval=V["kp"][1])
             gain = sys.actuator_gainprm.at[acts, 0].set(kp)
             bias = sys.actuator_biasprm.at[acts, 1].set(-kp)
-            return friction, mass, gain, bias
+            return friction, mass, inertia, gain, bias
 
-        friction, mass, gain, bias = one(rng)
+        friction, mass, inertia, gain, bias = one(rng)
         in_axes = jax.tree_util.tree_map(lambda x: None, sys)
-        in_axes = in_axes.tree_replace({"geom_friction": 0, "body_mass": 0, "actuator_gainprm": 0, "actuator_biasprm": 0})
-        sys = sys.tree_replace({"geom_friction": friction, "body_mass": mass, "actuator_gainprm": gain,
-                                "actuator_biasprm": bias})
+        in_axes = in_axes.tree_replace({"geom_friction": 0, "body_mass": 0, "body_inertia": 0,
+                                        "actuator_gainprm": 0, "actuator_biasprm": 0})
+        sys = sys.tree_replace({"geom_friction": friction, "body_mass": mass, "body_inertia": inertia,
+                                "actuator_gainprm": gain, "actuator_biasprm": bias})
         return sys, in_axes
 
     return fn

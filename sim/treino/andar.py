@@ -78,6 +78,9 @@ class Andar(gym.Env):
         self.gyro = self.m.sensor("giro").adr[0]
         # valores nominais, para a variação de cada episódio
         self.mass0 = float(self.m.body_mass[self.torso])
+        self.masses0 = self.m.body_mass.copy()
+        self.inertia0 = self.m.body_inertia.copy()
+        self.imu_vies = np.zeros(6)
         self.fric0 = self.m.geom_friction[[self.feet["L"], self.feet["R"]], 0].copy()
         self.kp0 = self.m.actuator_gainprm[self.act_ids, 0].copy()
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (51,), np.float32)
@@ -99,11 +102,15 @@ class Andar(gym.Env):
     def _randomize(self) -> None:
         if not self.randomize:
             return
-        self.m.body_mass[self.torso] = self.mass0 * self.rng.uniform(0.85, 1.15)
-        f = self.rng.uniform(0.3, 1.2)  # porcelanato com poeira a borracha
+        V = acao.VARIACAO
+        k = self.rng.uniform(*V["massa"], len(self.masses0))  # cada corpo pesa um pouco diferente
+        self.m.body_mass[:] = self.masses0 * k
+        self.m.body_inertia[:] = self.inertia0 * k[:, None]
+        self.imu_vies = self.rng.normal(0, V["imu_vies"], 6)  # IMU montada um pouco torta
+        f = self.rng.uniform(*V["atrito"])  # porcelanato com poeira a borracha
         for i, g in enumerate((self.feet["L"], self.feet["R"])):
             self.m.geom_friction[g, 0] = self.fric0[i] * f
-        kp = self.kp0 * self.rng.uniform(0.85, 1.15, len(self.kp0))
+        kp = self.kp0 * self.rng.uniform(*V["kp"], len(self.kp0))
         self.m.actuator_gainprm[self.act_ids, 0] = kp
         self.m.actuator_biasprm[self.act_ids, 1] = -kp
 
@@ -126,7 +133,9 @@ class Andar(gym.Env):
             self.servos.reset()
         self.calor = np.zeros(10)
         mujoco.mj_resetData(self.m, self.d)
-        self.d.qpos[self.qpos_ids] += self.rng.normal(0, 0.03, 10)
+        # pose inicial um pouco diferente a cada vez; limitada a ±0,04 rad: com mais que isso os pés
+        # podiam começar sobrepostos (eram as "pernas se tocando" da prova, sempre em t = 0,02 s)
+        self.d.qpos[self.qpos_ids] += np.clip(self.rng.normal(0, 0.03, 10), -0.04, 0.04)
         mujoco.mj_forward(self.m, self.d)
         self.z0 = float(self.d.xpos[self.torso][2])
         self.last = np.zeros(10)
@@ -167,7 +176,9 @@ class Andar(gym.Env):
             self.last2,
         ])
         if self.randomize:
-            o[:6] += self.rng.normal(0, 0.02, 6)  # IMU de verdade tem ruído
+            V = acao.VARIACAO
+            o[:6] += self.imu_vies + self.rng.normal(0, V["imu_ruido"], 6)  # IMU: erro fixo e ruído
+            o[11:21] += self.rng.normal(0, V["juntas_ruido"], 10)  # leitura e folga das juntas
         return o.astype(np.float32)
 
     def standing(self) -> bool:
