@@ -1,18 +1,19 @@
-MIT License
+Rémige: código (scripts do Blender, simulação, treino, firmware, ferramentas)
 
 Copyright (c) 2026 Tonny Francis
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
+Este código é licenciado sob a PolyForm Noncommercial License 1.0.0:
+https://polyformproject.org/licenses/noncommercial/1.0.0
 
-The above copyright notice and this permission notice shall be included in all copies or substantial
-portions of the Software.
+Em resumo (o texto da licença é o que vale): você pode usar, estudar, modificar e
+compartilhar para fins não comerciais (uso pessoal, estudo, pesquisa, hobby, ensino).
+Qualquer uso comercial, incluindo vender o robô, kits, peças ou serviços baseados neste
+código, precisa de autorização prévia e por escrito do autor.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
-EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-USE OR OTHER DEALINGS IN THE SOFTWARE.
+Required Notice: Copyright (c) 2026 Tonny Francis (https://github.com/Tonny-Francis/remige)
+
+Versões publicadas até 29/11/2026 saíram sob a licença MIT; a partir do commit que
+adicionou este arquivo, vale a licença acima.
+
+Componentes de terceiros mantêm as próprias licenças (por exemplo, os assets do Poly Haven
+em assets/polyhaven, CC0, e as bibliotecas usadas pelo firmware).

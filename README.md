@@ -106,8 +106,13 @@ estão em `params.json → servos`.
 
 ## Licença
 
-- **Código** (scripts do Blender, verificador, firmware, ferramentas): [MIT](LICENSE).
-- **Hardware** (desenho do corpo: `params.json`, peças geradas, carcaça, placas, ficha): [CERN-OHL-P-2.0](LICENSE-HARDWARE).
+**Uso não comercial.** O Rémige é aberto para estudar, montar e modificar, mas não pode ser
+vendido nem usado comercialmente sem autorização do autor.
+
+- **Código** (scripts do Blender, simulação, treino, firmware, ferramentas): [PolyForm Noncommercial 1.0.0](LICENSE).
+- **Hardware e desenho** (`params.json`, peças geradas, carcaça, placas, ficha, renders e vídeos): [CC BY-NC-SA 4.0](LICENSE-HARDWARE).
+
+Até 29/11/2026 o projeto saiu sob MIT e CERN-OHL-P; as versões a partir daí seguem as licenças acima.
 
 ## Créditos
 
