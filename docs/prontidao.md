@@ -185,6 +185,25 @@ construir, junto com os portões.
   partir da política dos 27 min da rodada 8): bônus por passo em pé de 0,5 para 2, queda de
   10 para 50, calor moderado (0,07 por W, 1,0 acima de 1 W) e simetria 0,3.
 
+- **Rodada 9 (30/11/2026):** a correção funcionou (não desandou: episódios de ~18 s até o
+  fim), mas o resultado empatou com a rodada 7. Cópias a cada 15 min, todas testadas:
+
+  | | Passa | Quedas | Inclinação | Calor [E] | Joelho dir./esq. | Estresse | Só empurrões |
+  |---|---|---|---|---|---|---|---|
+  | Rodada 7 | 8/12 | 0% | 6,6° | 77 °C | 1,69/1,31 W | 60% | 20% |
+  | Rodada 8, 27 min | 8/12 | 0% | 7,4° | 73 °C | 1,54/1,17 W | 50% | 27% |
+  | Rodada 9, 20 min | 8/12 | 0% | 6,4° | 80 °C | 1,79/1,24 W | 62% | 20% |
+  | Rodada 9, 35 min | 8/12 | 0% | 7,3° | 77 °C | 1,66/1,22 W | 52% | 30% |
+  | **Rodada 9, 50 min** | 8/12 | 0% | 6,7° | 75 °C | 1,60/1,31 W | 53% | **15%** |
+  | Rodada 9, final | 8/12 | 0% | 7,1° | 74 °C | 1,56/1,22 W | 53% | 33% |
+
+  Escolhida a dos **50 min** (melhor contra empurrões, calor e inclinação no meio): virou o
+  `gpu/pesos_iniciais.npz`. Conclusões: ajustar pesos da recompensa já rende pouco; a perna
+  direita continua mais carregada (a punição de simetria não basta: o próximo passo é treinar
+  com a situação espelhada); as "pernas se tocando" dão sempre 1,3% (as mesmas 4 tentativas
+  em todas as políticas: vale olhar se é a prova); o calor só se resolve de vez com a medição
+  do servo.
+
 ### Fichas dos servos conferidas (29/11/2026): três alertas
 
 - **Tensão:** o STS3215 de 7,4 V trabalha de 4 a 7,4 V e se protege fora disso
